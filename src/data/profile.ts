@@ -43,7 +43,7 @@ export const SITE = {
   url: 'https://razvioverflow.github.io',
   avatar: '/images/profile.webp',
   description:
-    'Razvan Raducu Teodorescu (Razvi / RazviOverflow): Malware Analyst at Group-IB, Ph.D. in Cybersecurity, open-source malware analysis tool builder, and reverse engineering & binary exploitation educator.',
+    'Razvan Raducu Teodorescu (Razvi / RazviOverflow): Malware Analyst at Group-IB, Ph.D. in Cybersecurity, focused on reverse engineering and binary exploitation.',
   bioShort:
     "I'm Razvan (Razvi / RazviOverflow), a Malware Analyst at Group-IB and Ph.D. in Cybersecurity driven by curiosity. I enjoy taking binaries apart to see how they work under the hood and how they break.",
   bioFull:
@@ -139,7 +139,7 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     company: 'Universidad de León',
     location: 'León, Spain',
-    role: 'Security Researcher (RIASC & SCAYLE)',
+    role: 'Security Researcher',
     period: 'Feb. 2018 - Aug. 2020',
     bullets: [
       'Deployed, configured, and maintained Elastic Stack (Elasticsearch, Logstash, Kibana, Beats) and Graylog with custom alerting mechanisms to centralize security telemetry at SCAYLE (Supercomputing Center of Castile and León).',
