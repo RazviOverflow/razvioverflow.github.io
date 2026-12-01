@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/microcorruption-levels-image.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>Microcorruption - New Orleans | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="Microcorruption - New Orleans" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Microcorruption New Orleans level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<meta property="og:description" content="Microcorruption New Orleans level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<link rel="canonical" href="http://localhost:4000/microcorruption/new-orleans.html" />
+<meta property="og:url" content="http://localhost:4000/microcorruption/new-orleans.html" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/microcorruption-levels-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2018-09-11T00:00:00+02:00" />
+<script type="application/ld+json">
+{"description":"Microcorruption New Orleans level explained in detail. We will see how to solve the level and understand the underlying concepts.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/microcorruption/new-orleans.html","image":"http://localhost:4000/images/microcorruption-levels-image.png","headline":"Microcorruption - New Orleans","dateModified":"2018-09-11T00:00:00+02:00","datePublished":"2018-09-11T00:00:00+02:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/microcorruption/new-orleans.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">Microcorruption - New Orleans</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 11 Sep 2018. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/microcorruption"><nobr>microcorruption</nobr></a>
+                
+                  
+                  <a href="/tags/new orleans"><nobr>new orleans</nobr></a>
+                
+                  
+                  <a href="/tags/assembly"><nobr>assembly</nobr></a>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/walkthrough"><nobr>walkthrough</nobr></a>
+                
+                  
+                  <a href="/tags/debug"><nobr>debug</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p>After completing the tutorial tutorial level, explained in detail <a href="/microcorruption/tutorial">here</a>, we are tossed into the wild. New Orleans is the first level that no longer guides the process of debugging and reversing nor holds our hand or gives us fancy hints. We are now facing the assembly code all by ourselves. Let’s break it!</p>
+
+<p>As we will always do, the first thing to inspect is our <code class="highlighter-rouge">main</code> function because that’s where our program starts. <em>(This may change in the future)</em></p>
+
+<p>New Orleans’ main has the following code:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>438 &lt;main&gt;
+4438:  3150 9cff      add	#0xff9c, sp
+443c:  b012 7e44      call	#0x447e &lt;create_password&gt;
+4440:  3f40 e444      mov	#0x44e4 "Enter the password to continue", r15
+4444:  b012 9445      call	#0x4594 &lt;puts&gt;
+4448:  0f41           mov	sp, r15
+444a:  b012 b244      call	#0x44b2 &lt;get_password&gt;
+444e:  0f41           mov	sp, r15
+4450:  b012 bc44      call	#0x44bc &lt;check_password&gt;
+4454:  0f93           tst	r15
+4456:  0520           jnz	#0x4462 &lt;main+0x2a&gt;
+4458:  3f40 0345      mov	#0x4503 "Invalid password; try again.", r15
+445c:  b012 9445      call	#0x4594 &lt;puts&gt;
+4460:  063c           jmp	#0x446e &lt;main+0x36&gt;
+4462:  3f40 2045      mov	#0x4520 "Access Granted!", r15
+4466:  b012 9445      call	#0x4594 &lt;puts&gt;
+446a:  b012 d644      call	#0x44d6 &lt;unlock_door&gt;
+446e:  0f43           clr	r15
+4470:  3150 6400      add	#0x64, sp
+</code></pre></div></div>
+
+<p>The structure is almost identical to previous level main. A string gets printed, user inserts his/her password, the password is checked and depending on that check result, which is stored in <code class="highlighter-rouge">r15</code>, it either unlocks the door or jumps over it and executes until <code class="highlighter-rouge">__stop_progExec__</code> is reached and program ends with no success.</p>
+
+<p>Nevertheless, there is a little but very important difference. At address <code class="highlighter-rouge">0x4450</code> there is a call to <code class="highlighter-rouge">create_password</code> function. Let’s find out what <code class="highlighter-rouge">create_password</code> is up to.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>447e &lt;create_password&gt;
+447e:  3f40 0024      mov	#0x2400, r15
+4482:  ff40 6600 0000 mov.b	#0x66, 0x0(r15)
+4488:  ff40 6900 0100 mov.b	#0x69, 0x1(r15)
+448e:  ff40 7300 0200 mov.b	#0x73, 0x2(r15)
+4494:  ff40 3500 0300 mov.b	#0x35, 0x3(r15)
+449a:  ff40 6100 0400 mov.b	#0x61, 0x4(r15)
+44a0:  ff40 6b00 0500 mov.b	#0x6b, 0x5(r15)
+44a6:  ff40 2900 0600 mov.b	#0x29, 0x6(r15)
+44ac:  cf43 0700      mov.b	#0x0, 0x7(r15)
+44b0:  3041           ret
+</code></pre></div></div>
+
+<p>First of all, at instruction <code class="highlighter-rouge">0x447e</code>, the program is placing the hex number 0x2400 into <code class="highlighter-rouge">r15</code>. At this point you may feel a little confused about when a value is a simply number, an integer, or a memoy address. It does not matter. It is just data being placed into a register. Data is represented in bits that form bytes and those bytes are placed either in the stack, heap, registers, etc… They are simply bytes. The difference comes at the time of reading, using, interpreting and manipulating those bytes. For example, if you would now do a <em>mov r15, sp</em>, sp content would automatically be 0x2400 and that would be treated as a memory address since sp is a pointer that points (wow) to some memory location.</p>
+
+<p>The next 8 instructions, from <code class="highlighter-rouge">0x4482</code> to <code class="highlighter-rouge">0x44ac</code>, are moving bytes intro addresses relatives to <code class="highlighter-rouge">r15</code>. This is called relative offset addressing. You can read about it <a href="https://stackoverflow.com/questions/21207778/what-does-0x0r15-mean">here</a> and about general relative addressing <a href="https://www.webopedia.com/TERM/R/relative_address.html">here</a>. Relative addressing is coded in the way of <gold>x</gold><red>(baseAddr)</red>. It essentially means retrieving <red>(baseAddr)</red>’s value, adding <gold>x</gold> to it and treating it as memory address. Since <code class="highlighter-rouge">r15</code> is 0x2400, instruction at <code class="highlighter-rouge">0x4482</code> will place #0x66 into address 0x2400, instruction at <code class="highlighter-rouge">0x4488</code> will place #0x69 into address 0x2401 and so forth.</p>
+
+<p>You will notice, however, the instruction being used is <code class="highlighter-rouge">mov.b</code> rather than <code class="highlighter-rouge">mov</code>. In MSP430 family, <red>.b</red> suffix is oposite to <purple>.w or no suffix</purple>. You can read more about it in this <a href="https://stackoverflow.com/questions/37533375/mov-vs-mov-b-assembly-language-instruction">Microcorruption-related post</a>.</p>
+
+<p>We do also have a very useful <a href="https://www.ti.com/sc/docs/products/micro/msp430/userguid/as_5.pdf">excerpt from MSP430’s manual</a> which provides us a very handy instruction’s set overview.</p>
+
+<p align="center">
+<img src="/images/microcorruption-new-orleans-instruction-overview.png" />
+</p>
+
+<p>So, what <code class="highlighter-rouge">create_password</code> does is placing a sequence of 8 bytes starting from <code class="highlighter-rouge">0x2400</code> all the way to <code class="highlighter-rouge">0x2407</code>. <strong><em>(Plase note that the bytes placed at these addresses may differ. I guess they are randomly generated based on every single user’s name.)</em></strong></p>
+
+<p>In order to check that, we can place a breakpoint at <code class="highlighter-rouge">0x44b0</code>, right before <code class="highlighter-rouge">create_password</code> finishes, execute te program and inspect memory contents at that very moment.</p>
+
+<p align="center">
+<img src="/images/microcorruption-new-orleans-bp0.png" />
+</p>
+
+<p>You will notice that when the program reaches the breakpoint, at address <code class="highlighter-rouge">0x2400</code> there will be indeed the aforementioned bytes.</p>
+
+<p align="center">
+<img src="/images/microcorruption-new-orleans-bp1.png" />
+</p>
+
+<p>You will notice in the <orange>Live Memory Dump</orange> window that at the right there is a column mainly composed by dots. Well, that column is the ASCII representation of the bytes you see selected. You can see the word “fis5ak)”. That’s because bytes 66, 69, 73, etc… have a printable ASCII character. In order to find all ASCII characters and their respective octal, hexadecimal, decimal, etc… representation you can insert <em>man ascii</em> in a Unix-like system shell or simply google it. If you look closely, the word “fis5ak” has only 7 characters while function <code class="highlighter-rouge">create_password</code> moves 8 bytes starting from address <code class="highlighter-rouge">0x2400</code>. That’s because the last byte is the null trailing byte that marks the end of a char sequence, also called a string, and it is not ASCII printable. You can see the full ASCII printable characters <a href="http://facweb.cs.depaul.edu/sjost/it212/documents/ascii-pr.htm">here</a>.</p>
+
+<p>If we look back at <code class="highlighter-rouge">main</code> for a moment, we can see <code class="highlighter-rouge">unlock_door</code> gets called at address <code class="highlighter-rouge">0x446a</code> and it’s executed based upon the result of instruction at address <code class="highlighter-rouge">0x4544</code> which is set by <code class="highlighter-rouge">check_password</code>. Let’s find out what does <code class="highlighter-rouge">check_password</code> do.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>44bc &lt;check_password&gt;
+44bc:  0e43           clr	r14
+44be:  0d4f           mov	r15, r13
+44c0:  0d5e           add	r14, r13
+44c2:  ee9d 0024      cmp.b	@r13, 0x2400(r14)
+44c6:  0520           jne	#0x44d2 &lt;check_password+0x16&gt;
+44c8:  1e53           inc	r14
+44ca:  3e92           cmp	#0x8, r14
+44cc:  f823           jne	#0x44be &lt;check_password+0x2&gt;
+44ce:  1f43           mov	#0x1, r15
+44d0:  3041           ret
+44d2:  0f43           clr	r15
+44d4:  3041           ret
+</code></pre></div></div>
+
+<p>The first thing we see is some registers work. It clears out <code class="highlighter-rouge">r14</code> <em>(that is, it performs <code class="highlighter-rouge">r14 = 0</code>)</em>, it moves content of <code class="highlighter-rouge">r15</code> into <code class="highlighter-rouge">r13</code> and adds <code class="highlighter-rouge">r14</code> to <code class="highlighter-rouge">r13</code> into <code class="highlighter-rouge">r13</code> <em>(<code class="highlighter-rouge">r13 += r14</code>)</em>. In order to know what <code class="highlighter-rouge">r15</code> value is at this point, we can either set a breakpoint at instruction <code class="highlighter-rouge">0x44be</code> for example, or simply look at the code itself. The <code class="highlighter-rouge">main</code> function, before calling <code class="highlighter-rouge">check_password</code>, operates <code class="highlighter-rouge">mov sp, r15</code> at <code class="highlighter-rouge">0x444e</code>. This means that <code class="highlighter-rouge">r15</code> points at the address where our input is living in memory <em>(stack)</em>.</p>
+
+<p>At address <code class="highlighter-rouge">0x44c2</code> we see there is a byte comparison. <code class="highlighter-rouge">cmp.b @r13, 0x2400(r14)</code> is simply performing, in human language, <strong><em>(compare the byte stored at address saved in r13 with contents of the address stored at r14 with 0x2400 offset)</em></strong>. Remember the <code class="highlighter-rouge">cmp</code> instruction what really does inside is <code class="highlighter-rouge">0x2400(r14) - @r13</code> and sets the flags accordingly without saving the result.</p>
+
+<p>If result of the comparison is other than zero, that is, the bytes are not equal, <code class="highlighter-rouge">jne</code> at <code class="highlighter-rouge">0x44c6</code> will get executed jumping all the way down to <code class="highlighter-rouge">0x44d2</code> finishing the function. If the result is zero, if the bytes are equal, <code class="highlighter-rouge">r14</code> will be incremented by one.</p>
+
+<p>At instruction <code class="highlighter-rouge">0x44ca</code> there is <code class="highlighter-rouge">cmp #0x8, r14</code> which compares the value of r14 with hexadecimal number 0x8. If the two values are not equal, it jumps back to <code class="highlighter-rouge">0x44be</code> starting a new iteration of the loop. IF they indeed are equal, hexadecimal 0x1 is placed into <code class="highlighter-rouge">r15</code> and exits the function. <em>(Remember that <code class="highlighter-rouge">r15</code> must be different from zero after <code class="highlighter-rouge">check_password</code> so main can call <code class="highlighter-rouge">unlock_door</code>)</em></p>
+
+<h3 id="solution">Solution</h3>
+
+<p>In other words, <code class="highlighter-rouge">check_password</code> is checking byte per byte the user input against the password created by <code class="highlighter-rouge">create_password</code> that was previously stored at address <code class="highlighter-rouge">0x2400</code>. Please note how <code class="highlighter-rouge">r14</code> gets incremented by one with every character from user’s input that matches the bytes at ‘0x2400’. That’s the way the function iterates over the stored bytes, with relative addressing. Think it that way:</p>
+
+<blockquote>
+  <p>Suppose r15 is 0x4000. <br />
+Repeat until r14 ix 0x8<br />
+<strong>Iteration 1.</strong>  <br />
+r14 = 0x0. r13 = r15 + r14 (0x4000 + 0x0). Byte at 0x4000 equals to byte at 0x2400(0)? If so, r14 += 0x1 and go to Iteration 2.<br />
+<strong>Iteration 2.</strong> <br />
+r14 = 0x1. r13 = 0x4000 + 0x1. Byte ate 0x4001 equals to byte at 0x2400(1)? If so, r14 += 0x1 and go to Iteration 3. <br />
+…</p>
+</blockquote>
+
+<p>Notice how <code class="highlighter-rouge">0x2400(1)</code> is exactly the same as <code class="highlighter-rouge">1(0x2400)</code>. That’s what relative addressing is.</p>
+
+<p>So, the <gold>solution </gold> is pretty straight forward. We must provide as input the exact 7 bytes <em>(because the null trailing byte in implicit to gets function)</em> <code class="highlighter-rouge">create_password</code> is placing into memory.</p>
+
+<p>Input can be either inserted as text or hexadecimal encoded.</p>
+
+<p align="center">
+<img src="/images/microcorruption-new-orleans-solution0.png" />
+</p>
+
+<p align="center">
+<img src="/images/microcorruption-new-orleans-solution1.png" />
+</p>
+
+<p align="center">
+<img src="/images/microcorruption-new-orleans-solved.png" />
+</p>
+
+<h3 id="recap">Recap</h3>
+
+<p>In this level we’ve seen how important is to read the code seeking for hardcoded values, what ASCII is and what .b suffix means in the context of MSP430 assembly language.</p>
+
+<h2 id="more-levels">More levels</h2>
+<ul>
+  <li>Click <a href="/microcorruption/sydney">here</a> to see next level (Sydney).</li>
+  <li>Click <a href="/microcorruption/tutorial">here</a> to see previous level (Tutorial).</li>
+  <li>Click <a href="/microcorruption">here</a> to see levels index.</li>
+</ul>
+
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/microcorruption/new-orleans.html";
+      this.page.identifier = "/microcorruption/new-orleans.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

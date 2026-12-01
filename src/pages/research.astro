@@ -1,0 +1,402 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import {
+  COMMUNITY_REPOS,
+  INDUSTRY_ARTICLES,
+  OPEN_SOURCE_TOOLS,
+  PUBLICATIONS,
+  SIDE_PROJECTS,
+} from '../data/research';
+
+const typeBadge: Record<string, { label: string; cls: string }> = {
+  journal: { label: 'Journal', cls: 'bg-[var(--accent-soft)] text-[var(--accent)]' },
+  dataset: { label: 'Dataset', cls: 'bg-[var(--emerald-soft)] text-[var(--emerald)]' },
+  conference: { label: 'Conference', cls: 'bg-[var(--amber-soft)] text-[var(--amber)]' },
+  preprint: { label: 'Under Review', cls: 'bg-[var(--surface-subtle)] text-[var(--text-muted)]' },
+  industry: { label: 'Threat Research', cls: 'bg-[var(--accent-soft)] text-[var(--accent)]' },
+};
+
+const toc = [
+  { id: 'malware-articles', label: 'Malware Analysis Articles', count: INDUSTRY_ARTICLES.length },
+  { id: 'publications', label: 'Peer-Reviewed Publications & Datasets', count: PUBLICATIONS.length },
+  { id: 'tools', label: 'Open-Source Tools', count: OPEN_SOURCE_TOOLS.length },
+  { id: 'community', label: 'Community Resources', count: COMMUNITY_REPOS.length },
+  { id: 'side-projects', label: 'Side Projects', count: SIDE_PROJECTS.length },
+];
+---
+
+<BaseLayout
+  title="Research & Open-Source Tools"
+  description="Peer-reviewed cybersecurity publications, Windows malware datasets (WinMET), Group-IB threat research, and open-source analysis tools (MalGraphIQ, MALVADA, WBC) by Razvan Raducu (RazviOverflow)."
+  wide={true}
+>
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_230px]">
+    <!-- Main Column -->
+    <div class="min-w-0">
+      <!-- Header -->
+      <section class="pb-8 border-b border-[var(--border)]">
+        <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">Research & Engineering</p>
+        <h1 class="mt-1 text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+          Publications & Open-Source Tools
+        </h1>
+        <p class="mt-3 text-base text-[var(--text-muted)] max-w-2xl leading-relaxed">
+          My research focuses on Windows behavioral malware detection, dynamic execution trace modeling,
+          sandbox resilience, and reproducible security datasets, bridging academic methods with real-world malware analysis.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2.5">
+          <a
+            href="https://scholar.google.com/citations?user=b5WlLegAAAAJ&hl=en&oi=ao"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <Icons name="scholar" class="w-4 h-4" />
+            <span>Google Scholar</span>
+            <Icons name="external" class="w-3 h-3" />
+          </a>
+          <a
+            href="https://orcid.org/0000-0002-8938-755X"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <Icons name="orcid" class="w-4 h-4" />
+            <span>ORCID: 0000-0002-8938-755X</span>
+            <Icons name="external" class="w-3 h-3" />
+          </a>
+          <a
+            href="https://www.group-ib.com/author/razvan-raducu/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <Icons name="globe" class="w-4 h-4" />
+            <span>Group-IB Author Page</span>
+            <Icons name="external" class="w-3 h-3" />
+          </a>
+          <a
+            href="https://github.com/RazviOverflow/PhD"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <Icons name="github" class="w-4 h-4" />
+            <span>Ph.D. Dissertation & Artifacts</span>
+            <Icons name="external" class="w-3 h-3" />
+          </a>
+        </div>
+
+        <!-- Mobile Quick-Jump Pills -->
+        <div class="mt-5 flex flex-wrap gap-1.5 lg:hidden">
+          {toc.map((item) => (
+            <a
+              href={`#${item.id}`}
+              class="px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text-muted)] border border-[var(--border)] hover:text-[var(--accent)]"
+            >
+              {item.label}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Industry Malware Analysis Articles -->
+      <section id="malware-articles" class="py-10 border-b border-[var(--border)] scroll-mt-20">
+        <h2 class="text-xl font-bold text-[var(--text)] mb-4">Malware Analysis Articles</h2>
+        <div class="space-y-4">
+          {INDUSTRY_ARTICLES.map((art) => (
+            <a
+              href={art.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card card-hover p-5 block border-l-4 border-l-[var(--accent)]"
+            >
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--accent-soft)] text-[var(--accent)]">
+                  {art.venue}
+                </span>
+                <span class="text-xs font-mono text-[var(--text-subtle)]">{art.year}</span>
+              </div>
+              <h3 class="text-base sm:text-lg font-semibold text-[var(--text)] flex items-start justify-between gap-3">
+                <span>{art.title}</span>
+                <Icons name="external" class="w-4 h-4 shrink-0 text-[var(--text-subtle)] mt-1" />
+              </h3>
+              {art.summary && <p class="mt-2 text-sm text-[var(--text-muted)]">{art.summary}</p>}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Peer-Reviewed Publications & Datasets (High Visibility) -->
+      <section id="publications" class="py-10 border-b border-[var(--border)] scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <h2 class="text-xl font-bold text-[var(--text)]">Peer-Reviewed Publications & Datasets</h2>
+          <div class="flex flex-wrap gap-1.5" id="pub-filters">
+            {[
+              { key: 'all', label: 'All' },
+              { key: 'journal', label: 'Journals' },
+              { key: 'dataset', label: 'Datasets' },
+              { key: 'conference', label: 'Conferences' },
+            ].map((f, i) => (
+              <button
+                type="button"
+                data-filter={f.key}
+                class:list={[
+                  'pub-filter-btn px-3 py-1 rounded-lg text-xs font-mono border transition-colors cursor-pointer',
+                  i === 0
+                    ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/40'
+                    : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text)]',
+                ]}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="space-y-4" id="pub-list">
+          {PUBLICATIONS.map((pub, idx) => {
+            const badge = typeBadge[pub.type] ?? typeBadge.journal;
+            return (
+              <article class="card p-5 pub-item" data-type={pub.type}>
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <div class="flex items-center gap-2">
+                    <span class:list={['px-2 py-0.5 rounded text-[11px] font-mono', badge.cls]}>
+                      {badge.label}
+                    </span>
+                    <span class="text-xs font-medium text-[var(--text-muted)]">{pub.venue}</span>
+                  </div>
+                  <span class="text-xs font-mono text-[var(--text-subtle)]">{pub.year}</span>
+                </div>
+
+                <h3 class="text-base font-semibold text-[var(--text)] leading-snug">
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:text-[var(--accent)] transition-colors"
+                  >
+                    {pub.title}
+                  </a>
+                </h3>
+
+                {pub.summary && (
+                  <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">{pub.summary}</p>
+                )}
+
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                  <a
+                    href={pub.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface-subtle)] text-[var(--accent)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
+                  >
+                    <span>{pub.doi ? `DOI: ${pub.doi}` : 'View Resource'}</span>
+                    <Icons name="external" class="w-3 h-3" />
+                  </a>
+
+                  {pub.bibtex && (
+                    <button
+                      type="button"
+                      data-bib-target={`bib-${idx}`}
+                      class="bib-toggle-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text-muted)] hover:text-[var(--text)] border border-[var(--border)] transition-colors cursor-pointer"
+                    >
+                      <span>BibTeX</span>
+                    </button>
+                  )}
+                </div>
+
+                {pub.bibtex && (
+                  <div id={`bib-${idx}`} class="hidden mt-3 relative">
+                    <pre class="p-3.5 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-mono text-[var(--text-muted)] overflow-x-auto">{pub.bibtex}</pre>
+                    <button
+                      type="button"
+                      data-copy-bib={pub.bibtex}
+                      class="bib-copy-btn absolute top-2 right-2 px-2 py-1 rounded text-[11px] font-mono bg-[var(--surface)] text-[var(--text-muted)] hover:text-[var(--accent)] border border-[var(--border)] cursor-pointer"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                )}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- Open-Source Malware Analysis Tools -->
+      <section id="tools" class="py-10 border-b border-[var(--border)] scroll-mt-20">
+        <h2 class="text-xl font-bold text-[var(--text)] mb-5">Open-Source Malware Analysis Tools & Artifacts</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {OPEN_SOURCE_TOOLS.map((tool) => (
+            <div class="card p-5 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-base font-semibold text-[var(--text)]">{tool.name}</h3>
+                  <span class="text-xs font-mono text-[var(--text-subtle)] shrink-0">{tool.period}</span>
+                </div>
+                <p class="text-xs font-mono text-[var(--emerald)] mt-0.5">{tool.tagline}</p>
+                <p class="mt-3 text-sm text-[var(--text-muted)] leading-relaxed">{tool.description}</p>
+                <div class="mt-3 flex flex-wrap gap-1.5">
+                  {tool.tags.map((t) => (
+                    <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--surface-subtle)] text-[var(--text-muted)] border border-[var(--border)]">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-[var(--border)] flex flex-wrap gap-2">
+                {tool.repos.map((r) => (
+                  <a
+                    href={r.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text)] hover:text-[var(--accent)] border border-[var(--border)] transition-colors"
+                  >
+                    <span>{r.label}</span>
+                    <Icons name="external" class="w-3 h-3" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Community Resources & Curated Lists -->
+      <section id="community" class="py-10 border-b border-[var(--border)] scroll-mt-20">
+        <h2 class="text-xl font-bold text-[var(--text)] mb-5">Community Resources & Learning Repositories</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {COMMUNITY_REPOS.map((repo) => (
+            <div class="card p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-base font-semibold text-[var(--text)]">{repo.name}</h3>
+                  <span class="text-xs font-mono text-[var(--text-subtle)] shrink-0">{repo.period}</span>
+                </div>
+                <p class="text-xs font-mono text-[var(--emerald)] mt-0.5">{repo.tagline}</p>
+                <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">{repo.description}</p>
+              </div>
+              <div class="pt-3 border-t border-[var(--border)] flex flex-wrap gap-2">
+                {repo.repos.map((r) => (
+                  <a
+                    href={r.url}
+                    target={r.url.startsWith('http') ? '_blank' : undefined}
+                    rel={r.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text)] hover:text-[var(--accent)] border border-[var(--border)] transition-colors"
+                  >
+                    <span>{r.label}</span>
+                    {r.url.startsWith('http') && <Icons name="external" class="w-3 h-3" />}
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Side Projects -->
+      <section id="side-projects" class="pt-10 scroll-mt-20">
+        <h2 class="text-xl font-bold text-[var(--text)] mb-5">Side Projects</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {SIDE_PROJECTS.map((proj) => (
+            <div class="card p-5 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-base font-semibold text-[var(--text)]">{proj.name}</h3>
+                  <span class="text-xs font-mono text-[var(--text-subtle)] shrink-0">{proj.period}</span>
+                </div>
+                <p class="text-xs font-mono text-[var(--emerald)] mt-0.5">{proj.tagline}</p>
+                <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">{proj.description}</p>
+              </div>
+              <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap gap-1.5">
+                  {proj.tags.map((t) => (
+                    <span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--surface-subtle)] text-[var(--text-muted)] border border-[var(--border)]">
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  {proj.repos.map((r) => (
+                    <a
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text)] hover:text-[var(--accent)] border border-[var(--border)] transition-colors"
+                    >
+                      <span>{r.label}</span>
+                      <Icons name="external" class="w-3 h-3" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Sticky Lateral Index -->
+    <aside class="hidden lg:block">
+      <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2">
+        <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-3">
+          On this page
+        </p>
+        <ul class="space-y-2 text-xs border-l border-[var(--border)] pl-3">
+          {toc.map((item) => (
+            <li>
+              <a
+                href={`#${item.id}`}
+                class="flex items-center justify-between gap-2 py-0.5 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+              >
+                <span>{item.label}</span>
+                <span class="text-[10px] font-mono text-[var(--text-subtle)]">{item.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    // Filter publications
+    document.querySelectorAll('.pub-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.pub-filter-btn').forEach((b) => {
+          b.className =
+            'pub-filter-btn px-3 py-1 rounded-lg text-xs font-mono border transition-colors cursor-pointer bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text)]';
+        });
+        btn.className =
+          'pub-filter-btn px-3 py-1 rounded-lg text-xs font-mono border transition-colors cursor-pointer bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/40';
+
+        document.querySelectorAll('.pub-item').forEach((el) => {
+          const t = el.getAttribute('data-type');
+          el.classList.toggle('hidden', filter !== 'all' && t !== filter);
+        });
+      });
+    });
+
+    // Toggle BibTeX blocks
+    document.querySelectorAll('.bib-toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-bib-target') || '');
+        target?.classList.toggle('hidden');
+      });
+    });
+
+    // Copy BibTeX
+    document.querySelectorAll('.bib-copy-btn').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const bib = btn.getAttribute('data-copy-bib') || '';
+        await navigator.clipboard.writeText(bib);
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = 'Copy'), 1500);
+      });
+    });
+  </script>
+</BaseLayout>

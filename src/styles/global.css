@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Harmonized Light Mode (Crisp Slate + Brand Violet & Warm Gold) */
+:root {
+  --bg: #faf9fc;
+  --surface: #ffffff;
+  --surface-subtle: #f3f0f9;
+  --border: #e5dff0;
+  --border-strong: #cfc4e3;
+  --text: #151021;
+  --text-muted: #4b425e;
+  --text-subtle: #6e6385;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-soft: rgba(124, 58, 237, 0.1);
+  --emerald: #7c3aed;
+  --emerald-soft: rgba(124, 58, 237, 0.1);
+  --amber: #b45309;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+}
+
+/* Royal Synthwave Dark Mode (Deep Midnight Violet + Brand Violet + Sunset Gold) */
+html.dark {
+  --bg: #0f0a19;
+  --surface: #171026;
+  --surface-subtle: #211736;
+  --border: #332454;
+  --border-strong: #5b3e96;
+  --text: #f5f2fc;
+  --text-muted: #b9abd4;
+  --text-subtle: #8878a8;
+  --accent: #fbbf24;
+  --accent-hover: #fde047;
+  --accent-soft: rgba(251, 191, 36, 0.16);
+  --emerald: #c084fc;
+  --emerald-soft: rgba(192, 132, 252, 0.17);
+  --amber: #fbbf24;
+  --amber-soft: rgba(251, 191, 36, 0.16);
+}
+
+@layer base {
+  html {
+    font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.dark body {
+    background-image:
+      radial-gradient(ellipse 80% 42% at 50% -10%, rgba(168, 85, 247, 0.22), transparent 65%),
+      radial-gradient(ellipse 50% 30% at 88% 0%, rgba(251, 191, 36, 0.1), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  code, pre, kbd, .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+/* Shiki dual-theme code blocks */
+html.dark .astro-code,
+html.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--surface) !important;
+}
+
+html:not(.dark) .astro-code {
+  background-color: #f4f1fa !important;
+  border: 1px solid var(--border);
+}
+
+.astro-code {
+  border-radius: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  position: relative;
+}
+
+/* Code copy wrapper */
+.code-block-wrapper {
+  position: relative;
+  margin: 1.25rem 0;
+}
+
+.code-block-wrapper pre {
+  margin: 0 !important;
+}
+
+.code-copy-btn {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  padding: 0.25rem 0.55rem;
+  font-size: 0.72rem;
+  font-family: "JetBrains Mono", monospace;
+  border-radius: 0.4rem;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  z-index: 2;
+}
+
+.code-block-wrapper:hover .code-copy-btn,
+.code-copy-btn:focus {
+  opacity: 1;
+}
+
+.code-copy-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Responsive video container for legacy & How2Stack YouTube embeds */
+.video-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1.25rem 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.video-container iframe,
+.video-container .video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* Prose refinements for long technical writeups */
+.prose-writeup {
+  color: var(--text);
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.prose-writeup h1,
+.prose-writeup h2,
+.prose-writeup h3,
+.prose-writeup h4 {
+  color: var(--text);
+  font-weight: 650;
+  scroll-margin-top: 5.5rem;
+}
+
+.prose-writeup h2 {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.45rem;
+  margin-top: 2.25rem;
+}
+
+.prose-writeup a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: rgba(192, 132, 252, 0.55);
+  text-underline-offset: 3px;
+}
+
+.prose-writeup a:hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
+}
+
+.prose-writeup img {
+  border-radius: 0.65rem;
+  border: 1px solid var(--border);
+  margin: 1.25rem auto;
+  max-width: 100%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+.prose-writeup blockquote {
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
+  padding: 0.75rem 1.1rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+.prose-writeup :not(pre) > code {
+  background: var(--emerald-soft);
+  color: #6d28d9;
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  padding: 0.12rem 0.38rem;
+  border-radius: 0.35rem;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+html.dark .prose-writeup :not(pre) > code {
+  color: #d8b4fe;
+  border-color: rgba(192, 132, 252, 0.3);
+  background: rgba(168, 85, 247, 0.14);
+}
+
+.prose-writeup :not(pre) > code::before,
+.prose-writeup :not(pre) > code::after {
+  content: none;
+}
+
+.prose-writeup strong {
+  color: var(--text);
+}
+
+/* Backwards compatibility for custom inline color tags used in legacy writeups */
+.prose-writeup red { color: #f87171; font-weight: 500; }
+.prose-writeup blue { color: #38bdf8; font-weight: 500; }
+.prose-writeup yellow { color: #fbbf24; font-weight: 500; }
+.prose-writeup purple { color: #c084fc; font-weight: 500; }
+.prose-writeup green { color: #34d399; font-weight: 500; }
+.prose-writeup gold { color: #f59e0b; font-weight: 500; }
+.prose-writeup orange { color: #fb923c; font-weight: 500; }
+.prose-writeup white { color: var(--text); font-weight: 600; }
+
+html:not(.dark) .prose-writeup red { color: #dc2626; }
+html:not(.dark) .prose-writeup blue { color: #0284c7; }
+html:not(.dark) .prose-writeup yellow { color: #b45309; }
+html:not(.dark) .prose-writeup purple { color: #7e22ce; }
+html:not(.dark) .prose-writeup green { color: #047857; }
+html:not(.dark) .prose-writeup gold { color: #b45309; }
+html:not(.dark) .prose-writeup orange { color: #c2410c; }
+
+/* Subtle utility card */
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+html.dark .card {
+  border-color: rgba(168, 85, 247, 0.24);
+}
+
+.card-hover:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -12px rgba(124, 58, 237, 0.2);
+}
+
+html.dark .card-hover:hover {
+  border-color: rgba(251, 191, 36, 0.58);
+  box-shadow: 0 10px 30px -12px rgba(168, 85, 247, 0.35), 0 0 0 1px rgba(251, 191, 36, 0.15);
+}

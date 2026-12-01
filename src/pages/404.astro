@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="404: Page Not Found" noindex={true}>
+  <div class="py-20 text-center max-w-lg mx-auto">
+    <p class="text-sm font-mono text-[var(--accent)]">0x404 · SEGFAULT</p>
+    <h1 class="mt-2 text-4xl font-bold text-[var(--text)]">Page not found</h1>
+    <p class="mt-3 text-sm text-[var(--text-muted)]">
+      That address isn't mapped in memory. Try searching with <kbd class="px-1.5 py-0.5 rounded bg-[var(--surface-subtle)] border border-[var(--border)] font-mono text-xs">Ctrl K</kbd> or jump back home.
+    </p>
+    <div class="mt-6 flex flex-wrap justify-center gap-3">
+      <a href="/" class="px-4 py-2 rounded-lg text-sm font-medium bg-[var(--accent)] text-white dark:text-slate-950 hover:bg-[var(--accent-hover)] transition-colors">
+        Back to Home
+      </a>
+      <a href="/writeups" class="px-4 py-2 rounded-lg text-sm font-medium bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors">
+        Browse Writeups
+      </a>
+    </div>
+  </div>
+</BaseLayout>

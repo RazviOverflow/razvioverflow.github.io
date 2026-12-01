@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/tryhackme/logo_0.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>TryHackMe - Dear QA | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="TryHackMe - Dear QA" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="TryHackMe Dear QA (Binary Exploitation, PWN) challenge explained in detail. We will see how to solve the challenge and understand the underlying concepts." />
+<meta property="og:description" content="TryHackMe Dear QA (Binary Exploitation, PWN) challenge explained in detail. We will see how to solve the challenge and understand the underlying concepts." />
+<link rel="canonical" href="http://localhost:4000/tryhackme/dearqa.html" />
+<meta property="og:url" content="http://localhost:4000/tryhackme/dearqa.html" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/tryhackme/logo_0.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2022-02-28T00:00:00+01:00" />
+<script type="application/ld+json">
+{"description":"TryHackMe Dear QA (Binary Exploitation, PWN) challenge explained in detail. We will see how to solve the challenge and understand the underlying concepts.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/tryhackme/dearqa.html","image":"http://localhost:4000/images/tryhackme/logo_0.png","headline":"TryHackMe - Dear QA","dateModified":"2022-02-28T00:00:00+01:00","datePublished":"2022-02-28T00:00:00+01:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/tryhackme/dearqa.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">TryHackMe - Dear QA</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 28 Feb 2022. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/tryhackme"><nobr>tryhackme</nobr></a>
+                
+                  
+                  <a href="/tags/dear qa"><nobr>dear qa</nobr></a>
+                
+                  
+                  <a href="/tags/dearqa"><nobr>dearqa</nobr></a>
+                
+                  
+                  <a href="/tags/assembly"><nobr>assembly</nobr></a>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/walkthrough"><nobr>walkthrough</nobr></a>
+                
+                  
+                  <a href="/tags/debug"><nobr>debug</nobr></a>
+                
+                  
+                  <a href="/tags/reverse engineering"><nobr>reverse engineering</nobr></a>
+                
+                  
+                  <a href="/tags/exploiting"><nobr>exploiting</nobr></a>
+                
+                  
+                  <a href="/tags/pwn"><nobr>pwn</nobr></a>
+                
+                  
+                  <a href="/tags/binary exploitation"><nobr>binary exploitation</nobr></a>
+                
+                  
+                  <a href="/tags/buffer overflow"><nobr>buffer overflow</nobr></a>
+                
+                  
+                  <a href="/tags/bof"><nobr>bof</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <style>
+	/* Responsive iframe */ 
+	.video-container {
+	    position: relative;
+	    width: 100%;
+	    height: 0;
+	    padding-bottom: 56.25%;
+	}
+	.video {
+	    position: absolute;
+	    top: 0;
+	    left: 0;
+	    width: 100%;
+	    height: 100%;
+	}
+</style>
+
+<p>TryHackMe Dear QA (Binary Exploitation, PWN) challenge explained in detail. We will see how to solve the challenge and understand the underlying concepts. We revisit the very foundations of a Buffer Overflow vulnerability in order to hijack the binary’s execution flow.</p>
+
+<div class="video-container">
+	<iframe width="840" height="478" src="https://www.youtube.com/embed/XIBwx2ZEuwI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" class="video" allowfullscreen=""></iframe>
+</div>
+
+<h2 id="more-challenges">More challenges</h2>
+<ul>
+  <li>Click <a href="/tryhackme">here</a> to see TryHackMe index.</li>
+</ul>
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/tryhackme/dearqa.html";
+      this.page.identifier = "/tryhackme/dearqa.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

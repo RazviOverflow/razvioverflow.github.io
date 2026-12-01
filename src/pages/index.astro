@@ -1,0 +1,397 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import { SITE, SOCIAL_LINKS, EXPERIENCE } from '../data/profile';
+import { INDUSTRY_ARTICLES, OPEN_SOURCE_TOOLS, PUBLICATIONS } from '../data/research';
+import { TROPHIES } from '../data/trophies';
+import { HOW2STACK_MODULES } from '../data/how2stack';
+
+const featuredIds = ['cyber-arena-2025', 'huntress-ctf-2025', 'locked-shields', 'nahamcon-2022-osint'];
+const featuredTrophies = featuredIds
+  .map((id) => TROPHIES.find((t) => t.id === id))
+  .filter((t): t is NonNullable<typeof t> => Boolean(t))
+  .map((t) => ({ ...t, preview: t.images[0] }));
+
+const totalVideos = HOW2STACK_MODULES.reduce((acc, m) => acc + m.videos.length, 0);
+const latestPubs = PUBLICATIONS.slice(1, 5);
+---
+
+<BaseLayout description={SITE.description}>
+  <!-- Hero Section (al-folio + Astro Sphere hybrid) -->
+  <section class="pb-12 border-b border-[var(--border)]">
+    <div class="flex flex-col-reverse md:flex-row items-start md:items-center justify-between gap-8">
+      <div class="flex-1 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[var(--emerald-soft)] text-[var(--emerald)] border border-[var(--emerald)]/25">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--emerald)]"></span>
+          <span>Malware Analyst @ Group-IB · Ph.D. in Cybersecurity</span>
+        </div>
+
+        <div>
+          <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--text)]">
+            {SITE.fullName}
+          </h1>
+          <p class="mt-2 text-lg sm:text-xl text-[var(--accent)] font-mono">
+            @{SITE.handle} <span class="text-[var(--text-subtle)] text-sm">· {SITE.tagline}</span>
+          </p>
+        </div>
+
+        <p class="text-base text-[var(--text-muted)] leading-relaxed max-w-2xl">
+          {SITE.bioFull}
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="/cv"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--accent)] text-white dark:text-slate-950 hover:bg-[var(--accent-hover)] transition-colors"
+          >
+            <span>About & CV</span>
+            <Icons name="arrow-right" class="w-4 h-4" />
+          </a>
+          <a
+            href="/research"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors"
+          >
+            <span>Research & Tools</span>
+          </a>
+          <a
+            href="/trophy-room"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--border-strong)] transition-colors"
+          >
+            <Icons name="trophy" class="w-4 h-4 text-[var(--amber)]" />
+            <span>Trophy Room</span>
+          </a>
+        </div>
+
+        <!-- Complete Social / Academic Link Bar -->
+        <div class="pt-3 flex flex-wrap gap-2">
+          {SOCIAL_LINKS.map((link) => (
+            <a
+              href={link.url}
+              target={link.url.startsWith('http') ? '_blank' : undefined}
+              rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:text-[var(--accent)] hover:border-[var(--accent)]/50 transition-colors"
+            >
+              <Icons name={link.icon} class="w-3.5 h-3.5" />
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Profile Portrait -->
+      <div class="shrink-0">
+        <div class="relative w-44 h-48 sm:w-56 sm:h-64 md:w-64 md:h-72 rounded-2xl overflow-hidden border-2 border-[var(--border-strong)] shadow-xl bg-[var(--surface)]">
+          <img
+            src={SITE.avatar}
+            alt={`${SITE.fullName} (${SITE.handle})`}
+            width="256"
+            height="288"
+            class="w-full h-full object-cover object-top"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Malware Research & Selected Publications -->
+  <section class="py-12 border-b border-[var(--border)]">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-[var(--text)]">Malware Research & Publications</h2>
+        <p class="text-sm text-[var(--text-muted)] mt-1">
+          Threat research, peer-reviewed papers, and open Windows malware telemetry datasets.
+        </p>
+      </div>
+      <a href="/research" class="text-sm font-medium text-[var(--accent)] hover:underline shrink-0 inline-flex items-center gap-1">
+        <span>View all</span>
+        <Icons name="arrow-right" class="w-3.5 h-3.5" />
+      </a>
+    </div>
+
+    <!-- Industry Malware Highlight -->
+    {INDUSTRY_ARTICLES.map((art) => (
+      <a
+        href={art.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="card card-hover p-5 sm:p-6 block mb-5 border-l-4 border-l-[var(--accent)]"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--accent-soft)] text-[var(--accent)]">
+            {art.venue}
+          </span>
+          <span class="text-xs font-mono text-[var(--text-subtle)]">{art.year}</span>
+        </div>
+        <h3 class="text-lg font-semibold text-[var(--text)] flex items-start justify-between gap-3">
+          <span>{art.title}</span>
+          <Icons name="external" class="w-4 h-4 shrink-0 text-[var(--text-subtle)] mt-1" />
+        </h3>
+        {art.summary && (
+          <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">{art.summary}</p>
+        )}
+      </a>
+    ))}
+
+    <!-- Selected Academic Publications -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {latestPubs.map((pub) => (
+        <a
+          href={pub.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="card card-hover p-5 flex flex-col justify-between gap-3"
+        >
+          <div>
+            <div class="flex items-center justify-between gap-2 text-xs font-mono mb-2">
+              <span class="text-[var(--emerald)]">{pub.venue}</span>
+              <span class="text-[var(--text-subtle)]">{pub.year}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-semibold text-[var(--text)] leading-snug">
+              {pub.title}
+            </h3>
+          </div>
+          {pub.doi && (
+            <span class="text-xs font-mono text-[var(--text-subtle)] truncate">
+              DOI: {pub.doi}
+            </span>
+          )}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Open-Source Tools -->
+  <section class="py-12 border-b border-[var(--border)]">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-[var(--text)]">Open-Source Security Tools</h2>
+        <p class="text-sm text-[var(--text-muted)] mt-1">
+          Windows behavioral detection systems, CAPEv2 sandbox pipelines, and MITRE MBC taxonomies.
+        </p>
+      </div>
+      <a href="/research#tools" class="text-sm font-medium text-[var(--accent)] hover:underline shrink-0 inline-flex items-center gap-1">
+        <span>All tools</span>
+        <Icons name="arrow-right" class="w-3.5 h-3.5" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {OPEN_SOURCE_TOOLS.map((tool) => (
+        <div class="card p-5 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-semibold text-[var(--text)]">{tool.name}</h3>
+              <span class="text-xs font-mono text-[var(--text-subtle)] shrink-0">{tool.period}</span>
+            </div>
+            <p class="text-xs font-mono text-[var(--accent)] mt-0.5">{tool.tagline}</p>
+            <p class="mt-2.5 text-sm text-[var(--text-muted)] leading-relaxed">
+              {tool.description}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--border)]">
+            {tool.repos.map((r) => (
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text)] hover:text-[var(--accent)] border border-[var(--border)] transition-colors"
+              >
+                <span>{r.label}</span>
+                <Icons name="external" class="w-3 h-3" />
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Videos, How2Stack & Community Tutorials -->
+  <section class="py-12 border-b border-[var(--border)]">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-[var(--text)]">Videos, Courses & Writeups</h2>
+        <p class="text-sm text-[var(--text-muted)] mt-1">
+          Hands-on malware analysis walkthroughs, stack exploitation video tutorials, and detailed CTF writeups.
+        </p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <a href="/videos" class="text-sm font-medium text-[var(--accent)] hover:underline inline-flex items-center gap-1">
+          <span>All videos</span>
+          <Icons name="arrow-right" class="w-3.5 h-3.5" />
+        </a>
+        <a href="/writeups" class="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors hidden sm:inline">
+          All writeups
+        </a>
+      </div>
+    </div>
+
+    <!-- Visual Featured Video Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+      <!-- Featured Video 1: Huntress CTF 2025 Malware Challenges -->
+      <a href="/videos#huntress-2025" class="card card-hover overflow-hidden group flex flex-col">
+        <div class="relative aspect-video bg-black overflow-hidden">
+          <img
+            src="https://i.ytimg.com/vi/xYrpUQj44FU/hqdefault.jpg"
+            alt="Solving All Malware Challenges (Huntress CTF 2025)"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+            <span class="w-12 h-12 rounded-full bg-[var(--accent)] text-white dark:text-slate-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+              <Icons name="play" class="w-5 h-5 ml-0.5" />
+            </span>
+          </div>
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-black/75 text-[var(--accent)] border border-[var(--accent)]/40">
+            Malware Analysis
+          </span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[var(--text)] leading-snug">
+              Solving All Malware Challenges (Huntress CTF 2025)
+            </h3>
+            <p class="mt-1.5 text-xs text-[var(--text-muted)] leading-relaxed">
+              Full walkthrough of 8 malware challenges: ClickFix, REMCOS, PHP C2, AutoIt, NetSupport, and .NET Telestealer.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-[var(--accent)] pt-1">Watch walkthrough →</span>
+        </div>
+      </a>
+
+      <!-- Featured Video 2: How2Stack -->
+      <a href="/how2stack" class="card card-hover overflow-hidden group flex flex-col">
+        <div class="relative aspect-video bg-black overflow-hidden">
+          <img
+            src="https://i.ytimg.com/vi/TTCz3kMutSs/hqdefault.jpg"
+            alt="How2Stack Binary Exploitation Video Course"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+            <span class="w-12 h-12 rounded-full bg-[var(--emerald)] text-slate-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+              <Icons name="play" class="w-5 h-5 ml-0.5" />
+            </span>
+          </div>
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-black/75 text-[var(--emerald)] border border-[var(--emerald)]/40">
+            Course · {totalVideos} Videos
+          </span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[var(--text)] leading-snug">
+              How2Stack: Binary Exploitation
+            </h3>
+            <p class="mt-1.5 text-xs text-[var(--text-muted)] leading-relaxed">
+              Structured stack exploitation curriculum: BOF, ret2win, Shellcode, Format Strings, Canary/PIE, ROP, ret2libc & mprotect.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-[var(--accent)] pt-1">Start course →</span>
+        </div>
+      </a>
+
+      <!-- Featured Video 3: TryHackMe PWN101 -->
+      <a href="/tryhackme/pwn101" class="card card-hover overflow-hidden group flex flex-col">
+        <div class="relative aspect-video bg-black overflow-hidden">
+          <img
+            src="https://i.ytimg.com/vi/8FEYdpZdftQ/hqdefault.jpg"
+            alt="TryHackMe PWN101 Complete Video Series"
+            loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+            <span class="w-12 h-12 rounded-full bg-[var(--emerald)] text-slate-950 flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
+              <Icons name="play" class="w-5 h-5 ml-0.5" />
+            </span>
+          </div>
+          <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-black/75 text-[var(--emerald)] border border-[var(--emerald)]/40">
+            Playlist · 11 Videos
+          </span>
+        </div>
+        <div class="p-4 flex-1 flex flex-col justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-[var(--text)] leading-snug">
+              TryHackMe: PWN101 Series
+            </h3>
+            <p class="mt-1.5 text-xs text-[var(--text-muted)] leading-relaxed">
+              Every challenge from pwn101 to pwn110 explained step-by-step with register, stack, and mitigation breakdowns.
+            </p>
+          </div>
+          <span class="text-xs font-mono text-[var(--accent)] pt-1">Watch series →</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Compact Legacy Writeup Quick-Links -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <a href="/247ctf" class="card card-hover p-3.5 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--text)]">247CTF Pwnable</h3>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">Stack diagrams & pwntools</p>
+        </div>
+        <Icons name="arrow-right" class="w-4 h-4 text-[var(--text-subtle)] shrink-0" />
+      </a>
+      <a href="/microcorruption" class="card card-hover p-3.5 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--text)]">Microcorruption</h3>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">8 MSP430 assembly levels</p>
+        </div>
+        <Icons name="arrow-right" class="w-4 h-4 text-[var(--text-subtle)] shrink-0" />
+      </a>
+      <a href="/ctfwriteups" class="card card-hover p-3.5 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--text)]">CTF Writeups</h3>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">8 live CTF competitions</p>
+        </div>
+        <Icons name="arrow-right" class="w-4 h-4 text-[var(--text-subtle)] shrink-0" />
+      </a>
+      <a href="/starthacking" class="card card-hover p-3.5 flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-semibold text-[var(--text)]">Start Hacking</h3>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">Curated wargames directory</p>
+        </div>
+        <Icons name="arrow-right" class="w-4 h-4 text-[var(--text-subtle)] shrink-0" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Trophy Room Teaser -->
+  <section class="pt-12">
+    <div class="flex items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight text-[var(--text)] flex items-center gap-2">
+          <Icons name="trophy" class="w-5 h-5 text-[var(--amber)]" />
+          <span>Trophy Room</span>
+        </h2>
+        <p class="text-sm text-[var(--text-muted)] mt-1">
+          CTF podiums, NATO Locked Shields, conference diplomas, and event swag collected along the way.
+        </p>
+      </div>
+      <a href="/trophy-room" class="text-sm font-medium text-[var(--accent)] hover:underline shrink-0 inline-flex items-center gap-1">
+        <span>Enter Trophy Room</span>
+        <Icons name="arrow-right" class="w-3.5 h-3.5" />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+      {featuredTrophies.map((t) => (
+        <a href={`/trophy-room#${t.id}`} class="card card-hover overflow-hidden group">
+          <div class="aspect-[4/3] overflow-hidden bg-[var(--surface-subtle)]">
+            <img
+              src={t.preview.src}
+              alt={t.preview.caption}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+          </div>
+          <div class="p-3">
+            <p class="text-[11px] font-mono text-[var(--amber)] truncate">{t.placement}</p>
+            <p class="text-xs font-semibold text-[var(--text)] truncate mt-0.5">{t.title}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

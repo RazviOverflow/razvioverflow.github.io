@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/CTF/RIFTCTF2020/CTF_Logo.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>RIFTCTF 2020 | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="RIFTCTF 2020" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="RIFT CTF 2020 challenge writeups." />
+<meta property="og:description" content="RIFT CTF 2020 challenge writeups." />
+<link rel="canonical" href="http://localhost:4000/ctfwriteups/RIFTCTF2020/" />
+<meta property="og:url" content="http://localhost:4000/ctfwriteups/RIFTCTF2020/" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/CTF/RIFTCTF2020/CTF_Logo.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2020-03-21T00:00:00+01:00" />
+<script type="application/ld+json">
+{"description":"RIFT CTF 2020 challenge writeups.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/ctfwriteups/RIFTCTF2020/","image":"http://localhost:4000/images/CTF/RIFTCTF2020/CTF_Logo.png","headline":"RIFTCTF 2020","dateModified":"2020-03-21T00:00:00+01:00","datePublished":"2020-03-21T00:00:00+01:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/ctfwriteups/RIFTCTF2020/"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">RIFTCTF 2020</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 21 Mar 2020. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/writeup"><nobr>writeup</nobr></a>
+                
+                  
+                  <a href="/tags/riftctf"><nobr>riftctf</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p align="center">
+  <img src="/images/CTF/RIFTCTF2020/CTF.jpg" width="500" />
+</p>
+
+<p>Main event page: <a href="https://technovate.iiitnr.ac.in/">https://technovate.iiitnr.ac.in/</a><br />
+Main CTF page: <a href="http://riftctf.iiitnr.ac.in:8000/">http://riftctf.iiitnr.ac.in:8000/</a></p>
+
+<p>RIFTCTF 2020 was the first CTF organized by the IIIT Naya Raipur as part of their <a href="https://technovate.iiitnr.ac.in/">Technovate 2020</a> event. There were some problems with the infrastucture and some challenges were not working as intended. In addition, the flag format was unclear in most of the challenges what led us to a lot of guessing. <em>Guessing is not nice :P</em>. However, it’s not all bad news, the challenges we managed to solve were pretty enjoyable (we also enjoyed those we didn’t solve) and we learned throughout the process which, as always, is main objective.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/scoreboard.png" width="500" />
+</p>
+
+<p>I’d like to thank <a href="https://twitter.com/ManuSanchez54">Kashmir54</a> and <a href="https://twitter.com/DavidHunter98">liti0s</a> for participating along with me.</p>
+
+<p>The CTF had several categories. In this page you will find the following writeups:</p>
+<ul>
+  <li>Reverse Engineering:
+    <ul>
+      <li>Chall 1 and Chall 2.</li>
+    </ul>
+  </li>
+  <li>Forensics:
+    <ul>
+      <li>Chall 2.</li>
+    </ul>
+  </li>
+  <li>Crypto:
+    <ul>
+      <li>Crypto 0x0001, 0x0004, 0x0005 and 0x0007.</li>
+    </ul>
+  </li>
+  <li>OSINT:
+    <ul>
+      <li>Osint 0x004 and 0x0005.</li>
+    </ul>
+  </li>
+</ul>
+
+<h1 id="reverse-engineering">Reverse Engineering</h1>
+<h2 id="chall-1">Chall 1</h2>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev1_0.png" />
+</p>
+
+<p>This challenge was pretty easy since the password was hardcoded, that is, it was stored as plain ASCII in the .rodata section of the EFL. Using <code class="highlighter-rouge">strings</code> or any other null-terminated strings finder gives you the flag.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev1_1.png" />
+</p>
+
+<p>Or you could inspect full contents of the ELF section with <code class="highlighter-rouge">objdump</code>.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev1_2.png" />
+</p>
+
+<p>The flag is: riftCTF{tr4c1ng-mAkes-17-SUPeR-345Y}</p>
+
+<h2 id="chall-2">Chall 2</h2>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev2_0.png" />
+</p>
+
+<p>I used <code class="highlighter-rouge">Cutter</code> to reverse the binary. The <code class="highlighter-rouge">main</code> calls <code class="highlighter-rouge">fcn.00001165</code> with some parameters and prints <em>Correct password</em> if the return value of the call is 0.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev2_1.png" />
+</p>
+
+<p>In case you’re wondering why there are no function names: it’s because the binary is <a href="https://en.wikipedia.org/wiki/Stripped_binary">stripped</a>.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev2_3.png" />
+</p>
+
+<p>Looking at the code of <code class="highlighter-rouge">fcn.00001165</code> we can see it performs a bitwise XOR with 0x55 and every character of the user input. <em>Notices that I renamed some variables so it is easier to understand.</em>. Then it XORs again with every each character of the original expected password. Then it performs a bitwise OR with the first 32 bits of i, that is, it performs OR with itself. That’s the way the compiler checks if the result of each iteration of XORs is equal to 0.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev2_2.png" />
+</p>
+
+<p>Maybe looking at the disassembly code and not the decompiled one is easier to understand what’s happening here.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev2_5.png" />
+</p>
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev2_4.png" />
+</p>
+
+<p>Basically the program is checking whether the result of XORing each character from the user input with 0x55 equals to the second parameter received by the function. That is, the expected password. Looking at how the main calls <code class="highlighter-rouge">fcn.00001165</code>, we can see the second passed parameter is “'&lt;3!\x16\x01\x13.!'a6&lt;;2\n1ef&amp;;!\n"e'&gt;\n4;,\x18e'ff(“. So, given the properties of XOR, in order to get the correct password we must XOR each character from the previous string with 0x55.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/rev2_6.png" />
+</p>
+
+<p>The flag is: riftCTF{tr4cing_d03snt_w0rk_anyM0r33}</p>
+
+<h1 id="forensics">Forensics</h1>
+<h2 id="forensics-2">Forensics 2</h2>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/forensics2_0.png" />
+</p>
+
+<p>This challenge was as simple as analyzing the .zip file and extracting its contents.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/forensics2_1.png" />
+</p>
+
+<p>The flag is: riftCTF{Y0u-M4st33r3-THE_ZIP_FILE-\x50\x4B\x01\x02}</p>
+
+<h1 id="crypto">Crypto</h1>
+<h2 id="crypto-1">Crypto 1</h2>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto1_0.png" />
+</p>
+
+<p>The flag was just a message encoded multiple times as base64.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto1_1.png" />
+</p>
+
+<p>The flag is: riftCTF{Its_4LL_ab0ut_BaS3}</p>
+
+<h2 id="crypto-4">Crypto 4</h2>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto4_0.png" />
+</p>
+
+<p>The challenge included the following image:</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto4_1.png" />
+</p>
+
+<p>The flags correspond to the <a href="https://en.wikipedia.org/wiki/International_maritime_signal_flags">International Maritime Signal Flags</a>.</p>
+
+<p>The flag translated to riftctf{justa7r1but3t0armedforces} but it was incorrect. After asking some CTF organizers, turns out the flag was riftCTF{just_a_7r1but3_t0_armedforces}.</p>
+
+<h2 id="crypto-5">Crypto 5</h2>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto5_0.png" />
+</p>
+
+<p>The challenge included the following image:</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto5_1.png" />
+</p>
+
+<p>It is dagger alphabet. You must just translate the message.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto5_2.png" />
+</p>
+
+<p>The flag is: riftctfbonjourelliot</p>
+
+<h1 id="crypto-7">Crypto 7</h1>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto7_0.png" />
+</p>
+
+<p>The challenge included the following image:</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/crypto7_1.png" />
+</p>
+
+<p>It’s a strange alphabet (yet another substitution algorithm). You can use <a href="https://www.dcode.fr/hylian-language-twilight-princess">https://www.dcode.fr/hylian-language-twilight-princess</a> to decode it.</p>
+
+<p>The flag is: riftctf{survival_of_the_fittest} (separate words with “_”)</p>
+
+<h1 id="oint">OINT</h1>
+<h2 id="osint-4">Osint 4</h2>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/osint4_0.png" />
+</p>
+
+<p>The challenge included the following image:</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/osint4_1.png" width="400" />
+</p>
+
+<p>After researching for some time I found out it is a Ford Ka 2nd generation.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/osint4_2.png" width="600" />
+</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/osint4_3.png" width="400" />
+</p>
+
+<p>The flag is: Fordka 2008 <em>I know, it makes no sense. According to the challenge description it should’ve been Ford 2008.</em></p>
+
+<h2 id="osint-5">Osint 5</h2>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/osint5_0.png" />
+</p>
+
+<p>In this challenge you had to find the country where the IP is hosted in.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/osint5_1.png" />
+</p>
+
+<p>The IP is indeed a network camera. You can find the country simply by asking <code class="highlighter-rouge">whois</code> about the ip.</p>
+
+<p align="center">
+  <img src="/images/CTF/RIFTCTF2020/osint5_2.png" />
+</p>
+
+<p>The flag is: The flag is: riftctf{Belgium}</p>
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/ctfwriteups/RIFTCTF2020/index.html";
+      this.page.identifier = "/ctfwriteups/RIFTCTF2020/index.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

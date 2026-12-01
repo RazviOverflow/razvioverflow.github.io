@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/microcorruption-levels-image.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>Microcorruption - Sydney | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="Microcorruption - Sydney" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Microcorruption Sydney level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<meta property="og:description" content="Microcorruption Sydney level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<link rel="canonical" href="http://localhost:4000/microcorruption/sydney.html" />
+<meta property="og:url" content="http://localhost:4000/microcorruption/sydney.html" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/microcorruption-levels-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2018-09-13T00:00:00+02:00" />
+<script type="application/ld+json">
+{"description":"Microcorruption Sydney level explained in detail. We will see how to solve the level and understand the underlying concepts.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/microcorruption/sydney.html","image":"http://localhost:4000/images/microcorruption-levels-image.png","headline":"Microcorruption - Sydney","dateModified":"2018-09-13T00:00:00+02:00","datePublished":"2018-09-13T00:00:00+02:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/microcorruption/sydney.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">Microcorruption - Sydney</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 13 Sep 2018. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/microcorruption"><nobr>microcorruption</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/assembly"><nobr>assembly</nobr></a>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/sydney"><nobr>sydney</nobr></a>
+                
+                  
+                  <a href="/tags/walkthrough"><nobr>walkthrough</nobr></a>
+                
+                  
+                  <a href="/tags/debug"><nobr>debug</nobr></a>
+                
+                  
+                  <a href="/tags/endianness"><nobr>endianness</nobr></a>
+                
+                  
+                  <a href="/tags/nuxi problem"><nobr>nuxi problem</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p>After solving the previous level called New Orleans, explained in detail <a href="/microcorruption/new-orleans">here</a>, our next objective in the list, and in the map, is called Sydney.</p>
+
+<p>In the manual that appears at the beginning, in the last paragraph, you can read the following statement:</p>
+<blockquote>
+  <p>This is  Software Revision 02.  We have received reports  that the
+    prior  version of  the  lock was  bypassable  without knowing  the
+    password. We have fixed this and removed the password from memory.</p>
+</blockquote>
+
+<p>So, apparently, there will be no more hardcoded password. Let’s find out!</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4438 &lt;main&gt;
+4438:  3150 9cff      add	#0xff9c, sp
+443c:  3f40 b444      mov	#0x44b4 "Enter the password to continue.", r15
+4440:  b012 6645      call	#0x4566 &lt;puts&gt;
+4444:  0f41           mov	sp, r15
+4446:  b012 8044      call	#0x4480 &lt;get_password&gt;
+444a:  0f41           mov	sp, r15
+444c:  b012 8a44      call	#0x448a &lt;check_password&gt;
+4450:  0f93           tst	r15
+4452:  0520           jnz	#0x445e &lt;main+0x26&gt;
+4454:  3f40 d444      mov	#0x44d4 "Invalid password; try again.", r15
+4458:  b012 6645      call	#0x4566 &lt;puts&gt;
+445c:  093c           jmp	#0x4470 &lt;main+0x38&gt;
+445e:  3f40 f144      mov	#0x44f1 "Access Granted!", r15
+4462:  b012 6645      call	#0x4566 &lt;puts&gt;
+4466:  3012 7f00      push	#0x7f
+446a:  b012 0245      call	#0x4502 &lt;INT&gt;
+446e:  2153           incd	sp
+4470:  0f43           clr	r15
+4472:  3150 6400      add	#0x64, sp
+</code></pre></div></div>
+
+<p>Inspecting <code class="highlighter-rouge">main</code> we can see there is no silly <code class="highlighter-rouge">create_password</code> as before. We still have <code class="highlighter-rouge">check_password</code> at instruction <code class="highlighter-rouge">0x444c</code> and afterwards a test on <code class="highlighter-rouge">r15</code> that determines whether the password is correct. Once again, we must insert such an input so that <code class="highlighter-rouge">r15</code> at instruction <code class="highlighter-rouge">0x4450</code> has whatever value but zero. Let’s check what <code class="highlighter-rouge">check_password</code> is all about.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>448a &lt;check_password&gt;
+448a:  bf90 782e 0000 cmp	#0x2e78, 0x0(r15)
+4490:  0d20           jnz	$+0x1c
+4492:  bf90 3d67 0200 cmp	#0x673d, 0x2(r15)
+4498:  0920           jnz	$+0x14
+449a:  bf90 3d33 0400 cmp	#0x333d, 0x4(r15)
+44a0:  0520           jne	#0x44ac &lt;check_password+0x22&gt;
+44a2:  1e43           mov	#0x1, r14
+44a4:  bf90 635e 0600 cmp	#0x5e63, 0x6(r15)
+44aa:  0124           jeq	#0x44ae &lt;check_password+0x24&gt;
+44ac:  0e43           clr	r14
+44ae:  0f4e           mov	r14, r15
+44b0:  3041           ret
+</code></pre></div></div>
+
+<p>There are 4 <code class="highlighter-rouge">cmp</code> comparing some argument against some contents of memory addresses relatives to <code class="highlighter-rouge">r15</code>. Remember at this point <code class="highlighter-rouge">r15</code> points at the address, its value is a memory address, where our input is stored because in the <code class="highlighter-rouge">main</code> function, right before calling <code class="highlighter-rouge">check_password</code>, there is a <code class="highlighter-rouge">mov sp, r15</code> at <code class="highlighter-rouge">0x444a</code>.</p>
+
+<p>You may notice after the comparisons there is always a jump instruction. The first two of them take as argument an <red>expression</red> rather than an address. The expression, when evaluated, will result into a memory address. The expression is a <green>sum</green> where one of the operands is ‘<blue>$</blue>’. In the context of MSP430 assembly language, ‘<blue>$</blue>’ means <em><gold>the current position</gold></em>. That is, ‘<blue>$</blue>’ retrieves the address where <gold>PC</gold> <em>(Program Counter)</em>, also known as <gold>IP</gold> <em>(Instruction Pointer)</em>, points right now. When the CPU is about to execute the instruction at address <code class="highlighter-rouge">0x4490</code>, PC has that exact value. When solving the expression <code class="highlighter-rouge">$+0x1c</code>, ‘<blue>$</blue>’ will be replaced by PC’s value at that very moment so <code class="highlighter-rouge">$+0x1c</code> will become <code class="highlighter-rouge">0x4490+0x1c</code>. The instruction will then be <code class="highlighter-rouge">jnz #0x44ac</code> <em>(because 0x4490+0x1c = 0x44ac)</em>. The jump after the next comparison at <code class="highlighter-rouge">0x4498</code> will jump to the same address. At that address, <code class="highlighter-rouge">0x44ac</code>, there is <code class="highlighter-rouge">clr r14</code> and afterwards the function finishes. Remember <code class="highlighter-rouge">clr r14</code> is equivalent to <code class="highlighter-rouge">mov #0, r14</code> and that’s exactly what we do not want. You can read more bout <blue>$</blue> <a href="https://stackoverflow.com/a/20411716">here</a>.</p>
+
+<p>Instruction at address <code class="highlighter-rouge">0x448a</code> is <code class="highlighter-rouge">cmp #0x2e78, 0x0(r15)</code>. Unlike the last level, this time there is no <red>.b</red> suffix to <code class="highlighter-rouge">cmp</code> instruction. Remember that <purple>.w suffix or no suffix</purple> means <orange>word</orange>. <em>(In the context of MSP430 microcontroller family)</em></p>
+
+<p align="center">
+<img src="/images/microcorruption-new-orleans-instruction-overview.png" />
+</p>
+
+<p>When we talk about “<orange>word</orange>” in the context of computing, we are talking about the <orange>word</orange> unit of information which is equivalent to 16 bits. In case you are unfamiliar with this very matter, you can read more <a href="https://en.wikipedia.org/wiki/Units_of_information">here</a>. Please note that you must make sure you clearly understand it since <yellow>this topic is one of the main foundations which computing is build upon</yellow>. Just to mention some, we have bits. 4 bits are sometimes called nibble or half a byte. 8 bits form a byte. 2 bytes form a word. 2 words form a double word. 2 doublewords form a quadword and so on.</p>
+
+<p align="center">
+<img src="/images/data-representations.jpg" />
+</p>
+
+<p>Back to the code, instruction at <code class="highlighter-rouge">0x448a</code> is comparing two bytes. <code class="highlighter-rouge">0x2e78</code> with values at <code class="highlighter-rouge">r15</code> and <code class="highlighter-rouge">r15+1</code>. The “+1” is implicit to the <code class="highlighter-rouge">cmp</code> instruction because that’s exactly what working with <orange>words</orange> means, taking two bytes at a time. If values at <code class="highlighter-rouge">r15</code> and <code class="highlighter-rouge">r15+1</code> are <code class="highlighter-rouge">0x2e78</code>, when perfomring the comparison the result will be 0, the ZF will be set and <code class="highlighter-rouge">jnz</code> won’t be taken.</p>
+
+<p>At address <code class="highlighter-rouge">0x4492</code> we have <code class="highlighter-rouge">cmp #0x673d, 0x2(r15)</code>. Just like before, it is checking if values at memory <code class="highlighter-rouge">r15+2</code> and <code class="highlighter-rouge">r15+3</code> are equal to <code class="highlighter-rouge">0x673d</code>.</p>
+
+<p>The same rule applies to comparisons at <code class="highlighter-rouge">0x449a</code> and <code class="highlighter-rouge">0x44a4</code>.</p>
+
+<p>What <code class="highlighter-rouge">check_password</code> does is checking if there is indeed:</p>
+<ul>
+  <li><code class="highlighter-rouge">0x2e78</code> from <code class="highlighter-rouge">r15</code> to <code class="highlighter-rouge">r15+1</code></li>
+  <li><code class="highlighter-rouge">0x673d</code> from <code class="highlighter-rouge">r15+2</code> to <code class="highlighter-rouge">r15+3</code></li>
+  <li><code class="highlighter-rouge">0x333d</code> from <code class="highlighter-rouge">r15+4</code> to <code class="highlighter-rouge">r15+5</code></li>
+  <li><code class="highlighter-rouge">0x5e63</code> from <code class="highlighter-rouge">r15+6</code> to <code class="highlighter-rouge">r15+7</code></li>
+</ul>
+
+<p>That’s exactly 8 bytes long password. Since we already know that our input is stored at <code class="highlighter-rouge">r15</code> and that same <code class="highlighter-rouge">r15</code> is later used in <code class="highlighter-rouge">check_password</code>, it is logic to think that providing those exact bytes as inpute we can solve the level. So let’s do it. You can input hex encoded</p>
+
+<p align="center">
+<img src="/images/microcorruption-sydney-first-try.png" />
+</p>
+
+<p align="center">
+<img src="/images/microcorruption-sydney-first-try-failure.png" />
+</p>
+
+<p>Well, unexpected. What happened? Let’s breakpoint it at <code class="highlighter-rouge">0x444c</code> in <code class="highlighter-rouge">main</code>, right where <code class="highlighter-rouge">check_password</code> is called, in order to inspect memory content.</p>
+
+<p align="center">
+<img src="/images/microcorruption-sydney-bp0.png" />
+</p>
+
+<p>If you want to easily find where <code class="highlighter-rouge">r15</code> is pointing, you can write <code class="highlighter-rouge">track r15</code> and its marker will appear in Live Memory Dump box.</p>
+
+<p align="center">
+<img src="/images/microcorruption-sydney-bp1.png" />
+</p>
+
+<p>Everything looks allright. What could be happening? Lets debug it step by step using <code class="highlighter-rouge">s</code> command. Type <code class="highlighter-rouge">s</code> to jump to next instruction, inside <code class="highlighter-rouge">check_password</code> function. Inspecting memory with <code class="highlighter-rouge">read</code> or <code class="highlighter-rouge">r</code> commands also shows that apparently everything is right. Well, not everything is right.</p>
+
+<p>We must take into account <yellow>another main topic in computer architecture</yellow>. We’re talking about how data is represented into memory, also known as <strong><red>endianness</red></strong>.</p>
+
+<p>There are tons of articles, papers, videos, etc.. addressing endianness. To summarize it, I will quote <a href="https://en.wikipedia.org/wiki/Endianness">wikipedia’s article</a> about endianness. There are several ways in which bytes can be arranged into memory. There is little-endian, big-endian <em>(also known as netowrk-endian)</em>, middle-endian, etc… with the first 2 being the most common.</p>
+<ul>
+  <li>In <strong><yellow><u>big-endian</u></yellow></strong> the most significant byte, the byte containing the most significant bit <em>(the leftmost byte)</em>, is stored first, at the lowest address. The least significant byte, then, has the higher address.</li>
+  <li>In <strong><yellow><u>little-endian</u></yellow></strong> the least significant byte, <em>(the rightmost byte)</em> is stored first, at the lowest address. The most significant byte, then, has the higher address.</li>
+</ul>
+
+<p>As an example, let’s use the char sequence “RAZVI OVERFLOW”. Suppose each char is 1 byte and we are starting at address 0x00. Here is how a little-endian and big-endian architecture would store the data in memory.</p>
+
+<p align="center">
+<img src="/images/endianness.png" />
+</p>
+
+<p>Different endianness representations problems are sometimes rrefered to as <em>the nuxi problem</em>. <a href="https://betterexplained.com/articles/understanding-big-and-little-endian-byte-order/">Here</a> is a very good read about endianness and the nuxi problem.</p>
+
+<h3 id="solution">Solution</h3>
+
+<p>Since MSP430 is <strong>little endian</strong>, as stated <a href="https://en.wikipedia.org/wiki/TI_MSP430#MSP430_CPU">here</a>, and it has 16-bit addressing, we must convert to little-endian each pair of byte. If it’d have been a 32-bit processor, we’d have to convert each 4 bytes and so on…</p>
+
+<p>So, instead of inserting <code class="highlighter-rouge">2e78 673d 333d 5e63</code> we must input <code class="highlighter-rouge">782e 3d67 3d33 635e</code> <em>(without spaces)</em> in order for the little-endian machine to read and interpet the data as we expect to.</p>
+
+<p align="center">
+<img src="/images/microcorruption-sydney-second-try.png" />
+</p>
+
+<p>And we’re successfull :)</p>
+
+<p align="center">
+<img src="/images/microcorruption-sydney-solved.png" />
+</p>
+
+<h3 id="recap">Recap</h3>
+
+<p>In this level we’ve seen the use of <blue>$</blue> in expressions to specify relative addresses as argument to <code class="highlighter-rouge">jmp</code> instruction, we’ve seen several data representations such as bit, nibble, byte, word… and the very important concept called endianness.</p>
+
+<h2 id="more-levels">More levels</h2>
+<ul>
+  <li>Click <a href="/microcorruption/hanoi">here</a> to see next level (Hanoi).</li>
+  <li>Click <a href="/microcorruption/new-orleans">here</a> to see previous level (New Orleans).</li>
+  <li>Click <a href="/microcorruption">here</a> to see levels index.</li>
+</ul>
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/microcorruption/sydney.html";
+      this.page.identifier = "/microcorruption/sydney.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

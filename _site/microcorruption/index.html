@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/microcorruption-base-image.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>Microcorruption | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="Microcorruption" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Microcorruption tutorial, solutions and walkthrough. All the levels are explained in great detail for all of us to understand the underlying idea. These are not mere tutorials showing how to unlock the door but rather writeups explaining why the door is being unlocked." />
+<meta property="og:description" content="Microcorruption tutorial, solutions and walkthrough. All the levels are explained in great detail for all of us to understand the underlying idea. These are not mere tutorials showing how to unlock the door but rather writeups explaining why the door is being unlocked." />
+<link rel="canonical" href="http://localhost:4000/microcorruption/" />
+<meta property="og:url" content="http://localhost:4000/microcorruption/" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/microcorruption-base-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2018-09-04T00:00:00+02:00" />
+<script type="application/ld+json">
+{"description":"Microcorruption tutorial, solutions and walkthrough. All the levels are explained in great detail for all of us to understand the underlying idea. These are not mere tutorials showing how to unlock the door but rather writeups explaining why the door is being unlocked.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/microcorruption/","image":"http://localhost:4000/images/microcorruption-base-image.png","headline":"Microcorruption","dateModified":"2018-09-04T00:00:00+02:00","datePublished":"2018-09-04T00:00:00+02:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/microcorruption/"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">Microcorruption</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 04 Sep 2018. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/microcorruption"><nobr>microcorruption</nobr></a>
+                
+                  
+                  <a href="/tags/assembly"><nobr>assembly</nobr></a>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/walkthrough"><nobr>walkthrough</nobr></a>
+                
+                  
+                  <a href="/tags/debug"><nobr>debug</nobr></a>
+                
+                  
+                  <a href="/tags/reverse engineering"><nobr>reverse engineering</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p><img src="/images/microcorruption-index.png" alt="microcorruption" /></p>
+
+<p>Welcome to Microcorruption tutorial and walkthrough. <a href="https://microcorruption.com">Microcorruption</a> is an online, embedded debugger that starts from scratch and introduces the very foundations of memory corruption. It simulates (<em>very well</em>) the behavior of Texas Instruments’ <a href="http://www.ti.com/microcontrollers/msp430-ultra-low-power-mcus/overview.html">MSP430</a> 16-bit microcontroller. Personally I think Microcorruption is a very good ctf practice site overall, especially for beginners since it helps structuring low-level thinking, reading assembly language and getting used to low-level debugging.</p>
+
+<p>All the levels below listed are explained in great detail for all of us to understand the underlying idea. These are not mere tutorials showing how to unlock the door but rather writeups explaining why the door is being unlocked.</p>
+
+<ul>
+  <li><a href="/microcorruption/tutorial">Tutorial</a></li>
+  <li><a href="/microcorruption/new-orleans">New Orleans</a></li>
+  <li><a href="/microcorruption/sydney">Sydney</a></li>
+  <li><a href="/microcorruption/hanoi">Hanoi</a></li>
+  <li><a href="/microcorruption/cusco">Cusco</a></li>
+  <li><a href="/microcorruption/reykjavik">Reykjavik</a></li>
+  <li><a href="/microcorruption/whitehorse">Whitehorse</a></li>
+  <li><a href="/microcorruption/montevideo">Montevideo</a></li>
+</ul>
+
+
+
+        
+      </section>
+    </div>
+  </body>
+</html>

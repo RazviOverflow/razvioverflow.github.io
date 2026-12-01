@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/microcorruption-levels-image.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>Microcorruption - Hanoi | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="Microcorruption - Hanoi" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Microcorruption Hanoi level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<meta property="og:description" content="Microcorruption Hanoi level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<link rel="canonical" href="http://localhost:4000/microcorruption/hanoi.html" />
+<meta property="og:url" content="http://localhost:4000/microcorruption/hanoi.html" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/microcorruption-levels-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2018-09-17T00:00:00+02:00" />
+<script type="application/ld+json">
+{"description":"Microcorruption Hanoi level explained in detail. We will see how to solve the level and understand the underlying concepts.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/microcorruption/hanoi.html","image":"http://localhost:4000/images/microcorruption-levels-image.png","headline":"Microcorruption - Hanoi","dateModified":"2018-09-17T00:00:00+02:00","datePublished":"2018-09-17T00:00:00+02:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/microcorruption/hanoi.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">Microcorruption - Hanoi</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 17 Sep 2018. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/microcorruption"><nobr>microcorruption</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/assembly"><nobr>assembly</nobr></a>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/hanoi"><nobr>hanoi</nobr></a>
+                
+                  
+                  <a href="/tags/walkthrough"><nobr>walkthrough</nobr></a>
+                
+                  
+                  <a href="/tags/debug"><nobr>debug</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p>In this new level some things have changed over the previous ones. If you read the manual that pops up at the beginning, you can notice that, towards the end, it states:</p>
+
+<blockquote>
+  <p>There  is no  default  password  on the  LockIT  Pro HSM-1.   Upon
+    receiving the  LockIT Pro,  a new  password must  be set  by first
+    connecting the LockitPRO HSM to  output port two, connecting it to
+    the LockIT Pro App, and entering a new password when prompted, and
+    then restarting the LockIT Pro using the red button on the back.</p>
+</blockquote>
+
+<p>That’s essentially telling us the password is checked by other device we have no access to.</p>
+
+<p>If you were to execute the program, you will notice there is a message remembering the password must be between 8 and 16 characters.</p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi0.png" />
+</p>
+
+<p>So let’s explore the code and find out what’s happening! This time, main has no other task rather than calling <code class="highlighter-rouge">login</code> function.</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4438 &lt;main&gt;
+4438:  b012 2045      call	#0x4520 &lt;login&gt;
+443c:  0f43           clr	r15
+</code></pre></div></div>
+
+<p>Exploring <code class="highlighter-rouge">login</code>’s code we can make some assumptions:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4520 &lt;login&gt;
+4520:  c243 1024      mov.b	#0x0, &amp;0x2410
+4524:  3f40 7e44      mov	#0x447e "Enter the password to continue.", r15
+4528:  b012 de45      call	#0x45de &lt;puts&gt;
+452c:  3f40 9e44      mov	#0x449e "Remember: passwords are between 8 and 16 characters.", r15
+4530:  b012 de45      call	#0x45de &lt;puts&gt;
+4534:  3e40 1c00      mov	#0x1c, r14
+4538:  3f40 0024      mov	#0x2400, r15
+453c:  b012 ce45      call	#0x45ce &lt;getsn&gt;
+4540:  3f40 0024      mov	#0x2400, r15
+4544:  b012 5444      call	#0x4454 &lt;test_password_valid&gt;
+4548:  0f93           tst	r15
+454a:  0324           jz	$+0x8
+454c:  f240 2600 1024 mov.b	#0x26, &amp;0x2410
+4552:  3f40 d344      mov	#0x44d3 "Testing if password is valid.", r15
+4556:  b012 de45      call	#0x45de &lt;puts&gt;
+455a:  f290 9100 1024 cmp.b	#0x91, &amp;0x2410
+4560:  0720           jne	#0x4570 &lt;login+0x50&gt;
+4562:  3f40 f144      mov	#0x44f1 "Access granted.", r15
+4566:  b012 de45      call	#0x45de &lt;puts&gt;
+456a:  b012 4844      call	#0x4448 &lt;unlock_door&gt;
+456e:  3041           ret
+4570:  3f40 0145      mov	#0x4501 "That password is not correct.", r15
+4574:  b012 de45      call	#0x45de &lt;puts&gt;
+4578:  3041           ret
+</code></pre></div></div>
+
+<p>First of all, at address <code class="highlighter-rouge">0x453c</code> there is a call to <code class="highlighter-rouge">getsn</code>. This time it is calling <code class="highlighter-rouge">getsn</code> instead of <code class="highlighter-rouge">get_password</code> we’ve seen in previous levels. <em>(Even though <code class="highlighter-rouge">get_password</code> was in turn calling <code class="highlighter-rouge">getsn</code> inside, but that’s none of our concern)</em> When using <code class="highlighter-rouge">getsn</code> one must pass two argmuments, the buffer where data must be stored and the number of bytes to be copied into it. This reminds us somehow of glibc’s <a href="https://linux.die.net/man/3/fgets">fgets</a>. <em>(Remember we are in MSP430 context)</em>. So judging by the previous <code class="highlighter-rouge">mov</code> instructions at addresses <code class="highlighter-rouge">0x4534</code> and <code class="highlighter-rouge">0x4538</code>, we can assume that our input will be stored at address <code class="highlighter-rouge">0x2400</code> and a maximum of <code class="highlighter-rouge">0x1c</code> (28 decimal) bytes will be copied. This means that our input will be stored from <code class="highlighter-rouge">0x2400</code> all the way up to <code class="highlighter-rouge">0x241b</code>. So the message being printed at the beginning of execution has no meaning. Passwords can be whatever length with a maximum of 28 characters. <strong><red>The moral is to never trust what printed instructions say and always test the program beyond them.</red></strong></p>
+
+<p>At address <code class="highlighter-rouge">0x4544</code> a call to <code class="highlighter-rouge">test_password_valid</code> is made. The function’s title is pretty self explanatory. We can see that right before the call, there is a <code class="highlighter-rouge">mov #0x2400, r15</code>. That’s because it is passing as argument to <code class="highlighter-rouge">test_password_valid</code> the address the password to check is stored at.</p>
+
+<p>When <code class="highlighter-rouge">test_password_valid</code> finishes, there is a <code class="highlighter-rouge">tst r15</code> <em>(check if it’s zero)</em> at address <code class="highlighter-rouge">0x4548</code>. If it is zero, it jumps to <code class="highlighter-rouge">0x4552</code> <em>(using the ‘<blue>$</blue>’ operator explained in the previous level)</em> otherwise it doesn’t take the jump executing <code class="highlighter-rouge">mov.b #0x26, &amp;0x2410</code>. This instruction is simply putting the byte 0x26 into memory address &amp;0x2410. Please note the ‘<purple>&amp;</purple>’ operand before a hex number denotes <strong><yellow>"at that memory address"</yellow></strong>.</p>
+
+<p>At address <code class="highlighter-rouge">0x455a</code> a comparison is being made. <code class="highlighter-rouge">cmp.b #0x91, &amp;0x2410</code> is checking whether the value 0x91 is at memory address 0x2410. If it indeed is, it unlock the door. Otherwise it prints out “The password is not correct” and finishes the execution.</p>
+
+<p>So, <red>as an early analysis</red> we could say that, in order to unlock the level, we must input something that after calling <code class="highlighter-rouge">test_password_valid</code> places into <code class="highlighter-rouge">r15</code> zero. This way, we jump over instruction <code class="highlighter-rouge">0x454c</code> which places <code class="highlighter-rouge">0x26</code> into memory address <code class="highlighter-rouge">0x2410</code>. Then we must get, somehow, the value <code class="highlighter-rouge">0x91</code> to be into memory address <code class="highlighter-rouge">0x2410</code>. Unlocking the level definitely depends on <code class="highlighter-rouge">0x91</code> being at memory address <code class="highlighter-rouge">0x2410</code> or not. We shall, then, explore how <code class="highlighter-rouge">test_password_valid</code>’s code looks like.</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4454 &lt;test_password_valid&gt;
+4454:  0412           push	r4
+4456:  0441           mov	sp, r4
+4458:  2453           incd	r4
+445a:  2183           decd	sp
+445c:  c443 fcff      mov.b	#0x0, -0x4(r4)
+4460:  3e40 fcff      mov	#0xfffc, r14
+4464:  0e54           add	r4, r14
+4466:  0e12           push	r14
+4468:  0f12           push	r15
+446a:  3012 7d00      push	#0x7d
+446e:  b012 7a45      call	#0x457a &lt;INT&gt;
+4472:  5f44 fcff      mov.b	-0x4(r4), r15
+4476:  8f11           sxt	r15
+4478:  3152           add	#0x8, sp
+447a:  3441           pop	r4
+447c:  3041           ret
+</code></pre></div></div>
+<p>Strange. Based upon my analysis there is nothing related to placing <code class="highlighter-rouge">0x91</code> into <code class="highlighter-rouge">0x2410</code> <strong><red>but</red></strong> we can definitely learn something. If you look closely, you will notice at address <code class="highlighter-rouge">0x446e</code> there is a <code class="highlighter-rouge">call #0x457a &lt;INT&gt;</code>. That’s a call to system’s interruption function. Right above it, the previous instruction, is pushing <code class="highlighter-rouge">0x7d</code> value into the stack. That’s because <code class="highlighter-rouge">INT</code> <em>(interruption)</em> function must know what interruption to execute. How can we actually know what <code class="highlighter-rouge">0x7d</code> interruption means? Pretty simple, we must look for it in the <a href="https://microcorruption.com/manual.pdf">LockIT Pro Manual</a> that was already mentioned at the very first level, <a href="/microcorruption/tutorial">Tutorial</a>.</p>
+
+<p>At page 7 of the Manual we can see INT declaration.</p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi-manual0.png" />
+</p>
+
+<p>From pages 8 to 10 we can see all interruptions the system can execute. In this very case, <code class="highlighter-rouge">0x7d</code> means as follows:</p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi-manual1.png" />
+</p>
+
+<p>So it takes two arguments. In our case <code class="highlighter-rouge">r14</code> is the password to test and <code class="highlighter-rouge">r15</code> is the location of the flag to overwrite is the password is correct. This definitely is related to solving the level since we already stated before that we need a zero in <code class="highlighter-rouge">r15</code> upon exiting <code class="highlighter-rouge">test_password_valid</code>. Knowing interruptions is very important and will be later used in future levels. Another example is <code class="highlighter-rouge">unlock_door</code> function.</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4448 &lt;unlock_door&gt;
+4448:  3012 7f00      push	#0x7f
+444c:  b012 7a45      call	#0x457a &lt;INT&gt;
+4450:  2153           incd	sp
+4452:  3041           ret
+</code></pre></div></div>
+<p>As you can see, <code class="highlighter-rouge">0x7f</code> is being pushed into the stack right before <code class="highlighter-rouge">INT</code> is being called.</p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi-manual2.png" />
+</p>
+
+<p>It takes no arguments, it simply unlocks the door.</p>
+
+<p>Coming back to unlocking the level, we do not have access to the code that decides what value must be placed into <code class="highlighter-rouge">r15</code> because it belongs to another piece of hardware.</p>
+
+<p>Well then, what are we ought to do? <strong>HEY, wait a second.</strong> We just saw that unlocking the level depends upon <code class="highlighter-rouge">0x91</code> value being or not at <code class="highlighter-rouge">0x2410</code> memory address. We also saw that, despite what the program says about password being between 8 and 16 chars, we control input from <code class="highlighter-rouge">0x2400</code> all the way up to <code class="highlighter-rouge">0x241b</code> which means <strong><gold>the flag that determines if the level is unlocked lives within the memory range we control via our input.</gold></strong> That is, we can insert the flag to unlock the level via our input no matter if the rest of the password is correct.</p>
+
+<p>The only unkown that remains is whether <code class="highlighter-rouge">r15</code> will be zero at <code class="highlighter-rouge">0x4544</code>. Remember we want it to be zero so the <code class="highlighter-rouge">0x91</code> we’re about to place at <code class="highlighter-rouge">0x2410</code> doesn’t get overwritten by the instruction at <code class="highlighter-rouge">0x454c</code>. Let us place a breakpoint right at <code class="highlighter-rouge">0x4548</code> and input some random chars and see what <code class="highlighter-rouge">r15</code>’s value is.</p>
+
+<p>We place the breakpoint.</p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi1.png" />
+</p>
+
+<p>We input some random characters. <em>(24 x A in my case)</em></p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi2.png" />
+</p>
+
+<p>And then we confirm <code class="highlighter-rouge">r15</code> is indeed zero when the breakpoint is hit. <strong>That’s fantastic!</strong></p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi3.png" />
+</p>
+
+<h3 id="solution">Solution</h3>
+
+<p>As we’ve seen before, in order to solve the level there must be a <code class="highlighter-rouge">0x91</code> at address <code class="highlighter-rouge">0x2410</code>. Since our input is stored from <code class="highlighter-rouge">0x2400</code> to <code class="highlighter-rouge">0x241b</code>, it is as easy as counting up bytes.</p>
+
+<p>We have to input 16 random bytes, from <code class="highlighter-rouge">0x2400</code> to <code class="highlighter-rouge">0x240f</code> and then <code class="highlighter-rouge">0x91</code>. Since <code class="highlighter-rouge">0x91</code> is not a printable ASCII character, we will hex encode our input.</p>
+
+<p>In my case my input was: <strong><yellow>4141414141414141414141414141414191</yellow></strong></p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi4.png" />
+</p>
+
+<p>And the level is solved! :D</p>
+
+<p align="center">
+<img src="/images/microcorruption-hanoi5.png" />
+</p>
+
+<h3 id="recap">Recap</h3>
+
+<p>In this level we’ve seen how important is to understand what functions are being used and what parameters do they take as well as knwoing the memory range we’re working into and system interruptions.</p>
+
+<h2 id="more-levels">More levels</h2>
+<ul>
+  <li>Click <a href="/microcorruption/cusco">here</a> to see next level (Cusco).</li>
+  <li>Click <a href="/microcorruption/sydney">here</a> to see previous level (Sydney).</li>
+  <li>Click <a href="/microcorruption">here</a> to see levels index.</li>
+</ul>
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/microcorruption/hanoi.html";
+      this.page.identifier = "/microcorruption/hanoi.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

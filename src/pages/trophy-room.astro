@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import { TROPHIES } from '../data/trophies';
+
+const categoryMeta: Record<string, { label: string; cls: string }> = {
+  award: { label: 'Competition / Award', cls: 'bg-[var(--amber-soft)] text-[var(--amber)]' },
+  swag: { label: 'Swag & Loot', cls: 'bg-[var(--emerald-soft)] text-[var(--emerald)]' },
+  diploma: { label: 'Diploma / Certificate', cls: 'bg-[var(--accent-soft)] text-[var(--accent)]' },
+};
+---
+
+<BaseLayout
+  title="Trophy Room"
+  description="CTF podiums, NATO Locked Shields badges, conference diplomas, and cybersecurity swag won by Razvan Raducu (RazviOverflow)."
+>
+  <!-- Header -->
+  <section class="pb-8 border-b border-[var(--border)]">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[var(--amber-soft)] text-[var(--amber)] border border-[var(--amber)]/25 mb-3">
+      <Icons name="trophy" class="w-3.5 h-3.5" />
+      <span>Honors, Diplomas & CTF Loot</span>
+    </div>
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+      Trophy Room
+    </h1>
+    <p class="mt-3 text-base text-[var(--text-muted)] max-w-2xl leading-relaxed">
+      A shelf of CTF wins, hackathon trophies, NATO Locked Shields badges, conference diplomas, and swag collected
+      alongside amazing teammates. Click any photo or diploma to inspect it full-size.
+    </p>
+
+    <!-- Filter Tabs -->
+    <div class="mt-6 flex flex-wrap gap-2" id="trophy-filters">
+      {[
+        { key: 'all', label: `All (${TROPHIES.length})` },
+        { key: 'award', label: 'Competitions & Awards' },
+        { key: 'swag', label: 'CTF Swag & Badges' },
+        { key: 'diploma', label: 'Diplomas & Certificates' },
+      ].map((tab, i) => (
+        <button
+          type="button"
+          data-filter={tab.key}
+          class:list={[
+            'trophy-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer',
+            i === 0
+              ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/40'
+              : 'bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text)]',
+          ]}
+        >
+          {tab.label}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- Trophy Showcase Grid -->
+  <section class="py-10 space-y-8" id="trophy-grid">
+    {TROPHIES.map((trophy) => (
+      <article
+        id={trophy.id}
+        data-categories={trophy.categories.join(',')}
+        class="trophy-card card p-5 sm:p-6 scroll-mt-24"
+      >
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-[var(--amber-soft)] text-[var(--amber)]">
+                {trophy.placement}
+              </span>
+              {trophy.categories.map((cat) => (
+                <span class:list={['px-2 py-0.5 rounded text-[11px] font-mono', categoryMeta[cat].cls]}>
+                  {categoryMeta[cat].label}
+                </span>
+              ))}
+            </div>
+            <h2 class="text-xl font-bold text-[var(--text)]">{trophy.title}</h2>
+            <p class="text-xs font-mono text-[var(--text-subtle)] mt-0.5">
+              {trophy.issuer} · {trophy.date}
+            </p>
+          </div>
+
+          {trophy.link && (
+            <a
+              href={trophy.link.url}
+              target={trophy.link.url.startsWith('http') ? '_blank' : undefined}
+              rel={trophy.link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--surface-subtle)] text-[var(--accent)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors shrink-0 self-start"
+            >
+              <span>{trophy.link.label}</span>
+              {trophy.link.url.startsWith('http') && <Icons name="external" class="w-3 h-3" />}
+            </a>
+          )}
+        </div>
+
+        <p class="mt-3 text-sm text-[var(--text-muted)] leading-relaxed">
+          {trophy.description}
+        </p>
+
+        <!-- Image Gallery inside each Trophy -->
+        <div
+          class:list={[
+            'mt-5 grid gap-4',
+            trophy.images.length > 1 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 max-w-2xl',
+          ]}
+        >
+          {trophy.images.map((img) => (
+            <figure class="group rounded-xl overflow-hidden border border-[var(--border)] bg-[var(--surface-subtle)]">
+              <button
+                type="button"
+                class="trophy-zoom-btn block w-full text-left cursor-zoom-in overflow-hidden"
+                data-src={img.src}
+                data-caption={img.caption}
+              >
+                <div class="aspect-[16/10] overflow-hidden bg-black/20 flex items-center justify-center">
+                  <img
+                    src={img.src}
+                    alt={img.caption}
+                    loading="lazy"
+                    class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                  />
+                </div>
+              </button>
+              <figcaption class="px-3.5 py-2.5 text-xs text-[var(--text-muted)] flex items-center justify-between gap-2">
+                <span>{img.caption}</span>
+                <span class="text-[10px] font-mono text-[var(--text-subtle)] shrink-0">Click to zoom</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <script is:inline>
+    // Trophy category filter
+    document.querySelectorAll('.trophy-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.trophy-filter-btn').forEach((b) => {
+          b.className =
+            'trophy-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer bg-[var(--surface)] text-[var(--text-muted)] border-[var(--border)] hover:text-[var(--text)]';
+        });
+        btn.className =
+          'trophy-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/40';
+
+        document.querySelectorAll('.trophy-card').forEach((card) => {
+          const cats = (card.getAttribute('data-categories') || '').split(',');
+          card.classList.toggle('hidden', filter !== 'all' && !cats.includes(filter));
+        });
+      });
+    });
+
+    // Lightbox trigger
+    document.querySelectorAll('.trophy-zoom-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        window.openLightbox?.(btn.getAttribute('data-src'), btn.getAttribute('data-caption'));
+      });
+    });
+  </script>
+</BaseLayout>

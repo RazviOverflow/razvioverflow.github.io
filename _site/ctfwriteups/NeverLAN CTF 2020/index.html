@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/CTF/neverlan_ctf_2020/0.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>NeverLAN CTF 2020 | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="NeverLAN CTF 2020" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="NeverLAN CTF 2020 challenge writeups." />
+<meta property="og:description" content="NeverLAN CTF 2020 challenge writeups." />
+<link rel="canonical" href="http://localhost:4000/ctfwriteups/NeverLAN%20CTF%202020/" />
+<meta property="og:url" content="http://localhost:4000/ctfwriteups/NeverLAN%20CTF%202020/" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/CTF/neverlan_ctf_2020/0.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2020-02-15T00:00:00+01:00" />
+<script type="application/ld+json">
+{"description":"NeverLAN CTF 2020 challenge writeups.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/ctfwriteups/NeverLAN%20CTF%202020/","image":"http://localhost:4000/images/CTF/neverlan_ctf_2020/0.png","headline":"NeverLAN CTF 2020","dateModified":"2020-02-15T00:00:00+01:00","datePublished":"2020-02-15T00:00:00+01:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/ctfwriteups/NeverLAN%20CTF%202020/"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">NeverLAN CTF 2020</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 15 Feb 2020. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/writeup"><nobr>writeup</nobr></a>
+                
+                  
+                  <a href="/tags/neverlan"><nobr>neverlan</nobr></a>
+                
+                  
+                  <a href="/tags/never"><nobr>never</nobr></a>
+                
+                  
+                  <a href="/tags/lan"><nobr>lan</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/0.png" />
+</p>
+
+<p>Main event page: <a href="https://neverlanctf.com/">https://neverlanctf.com/</a><br />
+Main CTF page: <a href="https://ctf.neverlanctf.com/">https://ctf.neverlanctf.com/</a></p>
+
+<p>Some friends and I participated in NeverLAN CTF 2020, an online CTF with entry-level challenges. The CTF overall was pretty nice, even though there were some technical difficulties and we were somewhat penalized because of the time zone. I enjoyed the experience and learned a lot. That’s the most important part and where the fun really is, learning in the process. The prize or actual number one of the competition is secondary.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/scoreboard.png" />
+</p>
+
+<p>We solved all challenges but two of them and finished the CTF in 59th place. It’s not that bad if we consider that the first 32 teams are all #1, with the maximum possible score. Shout-outs to my teammates n0rus (Alhuerthor), <a href="https://twitter.com/DavidHunter98">@DavidHunter98</a> and <a href="@daniel_uroz">urzu</a>, and also to <a href="https://twitter.com/ManuSanchez54">Kashmir54</a>, who helped me with some challenges. Also thanks to <a href="https://twitter.com/riftwhitehat">Xh4h</a> who couldn’t participate this time due to personal reasons.</p>
+
+<p>The CTF had several categories including reverse engineering, crypto, pcacp, forensics, programming, recon, web, <em>chicken little</em> and trivia. We solved a lot of challenges but, unfortunately, couldn’t document them all. The writeups you can find in this page are:</p>
+
+<ul>
+  <li>Pre-CTF challenges: <a href="https://prectf.neverlanctf.com/">https://prectf.neverlanctf.com/</a>
+    <ul>
+      <li>Web: Cookie monster, Javascript password &amp; What the header</li>
+      <li>Crpyto: Base64, Morse Madness &amp; Crypto Box</li>
+    </ul>
+  </li>
+  <li>CTF challenges:
+    <ul>
+      <li>Reverse Engineering: Adobe Payroll &amp; Script Kiddie</li>
+      <li>Forensics: Listen to this</li>
+      <li>chicken Little: 1, 2, 3, 4, 5, 6 &amp; 7</li>
+      <li>Trivia: Milk Please!, Professional guessing, Base 2^6, I hate CVEs, Rick Rolled by NASA??</li>
+      <li>Programming: BitsnBytes</li>
+      <li>Recon: The big stage, The Link</li>
+      <li>Web: Stop the Bot, SQL Breaker, SQL Breaker 2, Browser Bias</li>
+      <li>Crypto: Pigsfly, Base not 64, Dont Take All Knight, The Invisibles, Baby RSA, My own encoding</li>
+    </ul>
+  </li>
+</ul>
+
+<h1 id="pre-ctf-challenges">Pre-CTF challenges</h1>
+<h2 id="cookie-monster">Cookie Monster</h2>
+
+<p>When you enter the challenge, you are redirected to https://prectf.neverlanctf.com/challenges/CookieMonster/. The page contains the following message: “He’s my favorite Red guy”.</p>
+
+<p>You can use your browser’s development tools in order to inspect the cookies, given the name of the challenge. You’ll find a cookie named “Red_Guy’s_Name” whose value, by default, is “NameGoesHere”</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/prectf_1.png" />
+</p>
+
+<p>You will have to use a bit of intuition. Since the name of the challenge is “Cookie Monster” and they are talking about “Red” guy, with capital R… there is only one possibility: Sesame Street.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/prectf_2.png" width="300" />
+</p>
+
+<p>Change cookie’s value from “NameHoesHere” to “Elmo” and reload the page. The server will respond you with the flag.</p>
+
+<p>The flag is: flag{C00kies_4r3_the_b3st}</p>
+
+<h2 id="javascript-password">Javascript password</h2>
+
+<p>When you enter the challenge, you are redirected to https://prectf.neverlanctf.com/challenges/JavascriptPassword/. The page asks you about some password unguessable.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/prectf_4.png" />
+</p>
+
+<p>You can inspect the source code with your browser’s development tools or simply pressing CTRL+U (Google Chrome). You’ll notice there is an embedded JavaScript code.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/prectf_5.png" />
+</p>
+
+<p>The flag is hardcoded after the sequence of if(true)s. You can also test it, submitting the text “Zesty Rules”. The page will give you the flag.</p>
+
+<p>The flag is: flag{server&gt;browser}</p>
+
+<h2 id="what-the-header">What the header</h2>
+
+<p>You are redirected to https://prectf.neverlanctf.com/challenges/WhatTheHeader/. The page says “You Already have what you need.”
+Given the name of the chall, one must inspect whatever headers there might be. 
+When inspecting the HTML body, a comment tells you that’s not the header you’re looking for.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/prectf_6.png" />
+</p>
+
+<p>You can also inspect HTTP headers using development tools. If you do so, you’ll notice there is a response header called “neverlanheader” that contains the flag.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/prectf_7.png" />
+</p>
+
+<p>The flag is: flag{much_cust0m_v3ry_h34der}</p>
+
+<h2 id="base64">Base64</h2>
+
+<p>This challenge is pretty self explanatory. You are given the following string: <code class="highlighter-rouge">ZmxhZ3tiYXNlNjRfaXNfZWFzeX0=</code>.</p>
+
+<p>Use whatever tool you consider to base64 decode the message.
+The flag is: flag{base64_is_easy}</p>
+
+<h2 id="morse-madness">Morse Madness</h2>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/prectf_8.png" />
+</p>
+
+<p>This challenge is also pretty self explanatory. Morse decode the text in order to get the flag. “hen you decode it, you will get something similar to “flag beep-b00p”. Please bear in mind the format of previous flags: flag{lowercase}</p>
+
+<p>The flag is: flag{beep-b00p}</p>
+
+<h2 id="crypto-box">Crypto Box</h2>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/prectf_9.png" />
+</p>
+
+<p>In this chall you will have to find out what cipher algorithm was used to encrpyt the flag. You are already provided with the key. 
+I recommend you to always start with the easiest, classic ciphers. Since you’re provided with a key, there are not so many ciphers to test.</p>
+
+<p>Vigènere is the one you’re looking for. 
+The flag is: flag{can_you_crypto}</p>
+
+<h1 id="ctf-challenges">CTF Challenges</h1>
+<h1 id="reverse-engineering">Reverse Engineering</h1>
+<h2 id="adobe-payroll">Adobe Payroll</h2>
+<blockquote>
+  <p>We’ve forgotten the password to our payroll machine. Can you extract it?
+Your flag will be in the flag{flagGoesHere} syntax.</p>
+</blockquote>
+
+<p>The challenge is attached with a couple of files. One of them is a Windows PE (Portable Executable) binary and the other is a markdown file called “description” that tells you to take a look at “dotPeek” (a .NET disassembler). Since this is a .NET PE you can use dotPeek or any other disassembly tool you like. I used IDA.</p>
+
+<p>Looking at the imported funcionts you can easily realize there are interesting functions like <code class="highlighter-rouge">checkUsername</code> and <code class="highlighter-rouge">checkPassword</code>.</p>
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_0.png" />
+</p>
+
+<p>You can inspect their code individually. <code class="highlighter-rouge">checkUsername</code>:</p>
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_1.png" />
+</p>
+<p>It checkes whether the username is “admin”.</p>
+
+<p><code class="highlighter-rouge">checkPassword</code>:</p>
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_2.png" />
+</p>
+<p>It checks whether the password is “bmV2ZXJfZ29ubmFfZ2l2ZV95b3VfdXAh”.</p>
+
+<p>Using these credentials you can obtain the flag.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_3.png" />
+</p>
+
+<p>The flag is: flag{.net_is_pretty_easy_to_decompile}</p>
+
+<h2 id="script-kiddie">Script Kiddie</h2>
+<blockquote>
+  <p>It looks like a script kiddie was trying to build a crypto locker. See if you can get the database back?</p>
+</blockquote>
+
+<p>The challenge is attached with a file called “encrypted_db”. Inspecting its contents with <code class="highlighter-rouge">cat</code> you will see the file is pretty huge and its contets are of the likes of:<br />
+<em>(I’ll be using <code class="highlighter-rouge">| head</code> for the sake of screenshots)</em></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_4.png" />
+</p>
+
+<p>If you look closely you can realize it looks like hexadecimal text. In order to translate the text file contents from hexadecimal to ASCII text you can use <code class="highlighter-rouge">xxd</code> with <code class="highlighter-rouge">-r</code> (reverse) and <code class="highlighter-rouge">-p</code> (print) options.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_5.png" />
+</p>
+
+<p>That pretty much looks like Base64.
+Decode it using <code class="highlighter-rouge">base64 -d</code> and you’ll get quite a huge one-line JSON content</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_6.png" />
+</p>
+
+<p>You can copy the whole JSON file and parse it with a JSON beautifier tool and search for “flag”</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_7.png" />
+</p>
+
+<p>The flag is: flag{ENC0D1NG_D4TA_1S_N0T_ENCRY7I0N} <em>(Yes, looks like they misspelled encryp<strong>t</strong>ion)</em></p>
+
+<h1 id="forensics">Forensics</h1>
+<h2 id="listen-to-this">Listen to this</h2>
+<blockquote>
+  <p>You hear that?
+<em>Your flag will be in the normal flag{flagGoesHere] syntax</em>
+-ps This guy might be important</p>
+</blockquote>
+
+<p>The challenge includes an mp3 file called HiddenAudio.mp3. If you reproduce the audio, you’ll hear a guy talking and some beeps in the background. Inspecting the spectrogram with audactiy you can actually see (in the right track) that the beeps correspond to Morse code. Now the challenge is to isolate it.</p>
+
+<p>That’s how the spectrogram looks like the first time you open the audio:</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_8.png" />
+</p>
+
+<p>The first filter I applied was Vocal Reduction and Isolation</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_9.png" />
+</p>
+
+<p>If you select the period mode of view (right click in the frequencies indicator) you will be able to detect the frequencies where the Morse is (between 500 and 700 approx)</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_10.png" />
+</p>
+
+<p>The second filter I applied was “Equalization” using the following graph:<br />
+<em>(I’m applying decibels only to the frequencies related to morse code).</em></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_11.png" />
+</p>
+
+<p>After applying the filters, you should be able to easily identify the longs, shorts and spaces. Zooming properly will reveal you the data.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_12.png" />
+</p>
+
+<p>The morse is: <br />
+<code class="highlighter-rouge">.._./._../._/__./_../../_/.../._/_./_../_../._/..../.../.._./___/._./._../../.._././</code></p>
+
+<p>I translated it with cyberchef</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/ctf_13.png" />
+</p>
+
+<p>Flag is: DITSANDDAHSFORLIFE</p>
+
+<h1 id="chicken-little">Chicken Little</h1>
+<h2 id="chicken-little-1">Chicken Little 1</h2>
+
+<blockquote>
+  <p>Start here
+ssh neverlan@44.233.149.141 -p 3333 password: neverlan
+Flags might not be in the normal flag{} format
+Save the flag, as you will need it to start the next challenge</p>
+</blockquote>
+
+<p>This one is pretty straightforward:</p>
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_1_0.png" />
+</p>
+
+<p>The flag is: eat-chicken-not-cows</p>
+
+<h2 id="chicken-little-2">Chicken Little 2</h2>
+
+<blockquote>
+  <p>Start here
+level1@44.233.149.141 -p 3333
+The password is the flag from the previous challenge
+Flags might not be in the normal flag{} format
+Save the flag, as you will need it to start the next challenge</p>
+</blockquote>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_2_0.png" />
+</p>
+
+<p>Chickens like to <strong>hide</strong>. Inspect hidden files.
+The flag is: chrispy-or-breaded</p>
+
+<h2 id="chicken-little-3">Chicken Little 3</h2>
+
+<blockquote>
+  <p>Start here
+level2@44.233.149.141 -p 3333
+The password is the flag from the previous challenge
+Flags might not be in the normal flag{} format
+Save the flag, as you will need it to start the next challenge</p>
+</blockquote>
+
+<p>In this level you are told to follow the “BAWKs”. There was a file called “BAWKBAKW.txt” with thousands and thousands of lines with the word BAWK. <em>The file was somewhere around 18MB of size</em>.</p>
+
+<p>The flag was inside that file and in order to find it a simple search was needed. If you take a look at all the previous flags, all of them are preceded by the level. That is, <code class="highlighter-rouge">level1:flag</code>, <code class="highlighter-rouge">level2:flag</code>… So using <code class="highlighter-rouge">grep</code> or <code class="highlighter-rouge">egrep</code> and looking for <code class="highlighter-rouge">level3</code> the flag can be found.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_3_0.png" />
+</p>
+
+<p>The flag is which-came-first-the-chicken-or-the-bawk</p>
+
+<h2 id="chicken-little-4">Chicken Little 4</h2>
+
+<blockquote>
+  <p>Start here
+level3@44.233.149.141 -p 3333
+The password is the flag from the previous challenge
+Flags might not be in the normal flag{} format
+Save the flag, as you will need it to start the next challenge</p>
+</blockquote>
+
+<p>In this challenge there was a binary that contained the flag within it. In order to find the flag <code class="highlighter-rouge">strings</code> must be used <em>(luckily the flag was written in default single-7-bit-byte characters. More info about strings encoding <a href="http://man7.org/linux/man-pages/man1/strings.1.html">here</a>)</em></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_4_0.png" />
+</p>
+
+<p>The flag is: wut-those-werent-chickens</p>
+
+<h2 id="chicken-little-5">Chicken Little 5</h2>
+
+<blockquote>
+  <p>Start here
+level4@44.233.149.141 -p 3333
+The password is the flag from the previous challenge
+Flags might not be in the normal flag{} format
+Save the flag, as you will need it to start the next challenge</p>
+</blockquote>
+
+<p>This challenge had a gzip embedded within another file. Using <code class="highlighter-rouge">binwalk</code> it can be extracted.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_5_0.png" />
+</p>
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_5_1.png" />
+</p>
+
+<p>The flag is: is-the-sky-falling?</p>
+
+<h2 id="chicken-little-6">Chicken Little 6</h2>
+
+<blockquote>
+  <p>Start here
+level5@44.233.149.141 -p 3333
+The password is the flag from the previous challenge
+Flags might not be in the normal flag{} format
+Save the flag, as you will need it to start the next challeng</p>
+</blockquote>
+
+<p>This challenged had a .JPG file containing the flag. Since you cannot inspect the image remotely because you had no graphical environment, using <code class="highlighter-rouge">scp</code> you could copy the image to your machine and visualize it.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_6_0.png" />
+</p>
+
+<p><code class="highlighter-rouge">scp -P 3333 level@IP:/image/path /local/location/to/copy/image</code></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_6_1.png" />
+</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_6_2.png" />
+</p>
+
+<p>The flag is: i-was-right-all-along-it-was-falling</p>
+
+<h2 id="chicken-little-7">Chicken Little 7</h2>
+
+<blockquote>
+  <p>Start here
+level6@44.233.149.141 -p 3333
+The password is the flag from the previous challenge
+Flags might not be in the normal flag{} format
+Save the flag, as you will need it to start the next challenge</p>
+</blockquote>
+
+<p>When you connect the server tells you the password is less than 5 characters</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_7_0.png" />
+</p>
+
+<p>Since the level is talking about “cracking the password”, it is obviously a task for <strong>John the Ripper</strong> or <strong>Haschat</strong>.</p>
+
+<p>The hash from <code class="highlighter-rouge">/etc/shadow</code> is: <em>(you had permission to inspect it)</em></p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>level7:$6$Avlq2aF8$dHQkjNT0H/YH9EeL0N/uyGaizeW83stNbvD8/P0jbetBzhI5hQYbLwe/FpXYju11qQHKVxOPtwZQ3ZGdRAvo0.:18303:0:99999:7:::
+</code></pre></div></div>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_7_1.png" />
+</p>
+
+<p>Copy the hash to a new file. Only the hash.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_7_2.png" />
+</p>
+
+<p>Now we need a valid wordlist. Since we already know the password is less than 5 characters long, we can use <code class="highlighter-rouge">crunch</code> to generate a valid dictionary. More info about <a href="https://tools.kali.org/password-attacks/crunch">crunch</a>. <em>Please notice how I generated a wordlist from 1 to 5 characters long, but it’d have been enough from 1 to 4 since the server tells you the password is strictly less than 5 characters long.</em></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_7_3.png" />
+</p>
+
+<p>Now it’s time to use <code class="highlighter-rouge">hashcat</code>. Hashcat has a lot of options and algorithms, in order to know which one to use you can use hashcat help page. <code class="highlighter-rouge">hashcat --help</code>. Within the man page you can find all modes of operation and specifically the one we’re looking for. It is <code class="highlighter-rouge">$6 sha512crypt</code>.</p>
+
+<p>More info about hashcat <a href="https://hashcat.net/hashcat/">here</a>. You can find examples of every single hashing algortihm <a href="https://hashcat.net/wiki/doku.php?id=example_hashes">here</a>.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_7_4.png" />
+</p>
+
+<p>Run <code class="highlighter-rouge">hashcat</code> with <code class="highlighter-rouge">-m 1800</code> (hashing algorithm to break) and <code class="highlighter-rouge">-a 0</code> (attack type) to break the password. The bruteforcing was meant to be done locally, not remotely. I suspect a lot of people tried to break the password remotely thus saturating the AWS Instances.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/chicken_little_7_5.png" />
+</p>
+
+<p>The flag is: bawk</p>
+
+<h1 id="trivia">Trivia</h1>
+<h2 id="milk-please">Milk Please!</h2>
+
+<blockquote>
+  <p>Trivia Question: a reliable mechanism for websites to remember stateful information. Yummy!</p>
+</blockquote>
+
+<p>The flag is: cookie</p>
+
+<h2 id="professional-guessing">Professional guessing</h2>
+
+<blockquote>
+  <p>The process of attempting to gain Unauthorized access to restricted systems using common passwords or algorithms that guess passwords</p>
+</blockquote>
+
+<p>The flag is: password cracking</p>
+
+<h2 id="base-26">Base 2^6</h2>
+
+<blockquote>
+  <p>A group of binary-to-text encoding schemes that represent binary data in an ASCII string format by translating it into a radix-64 representation</p>
+</blockquote>
+
+<p>The flag is: base64</p>
+
+<h2 id="aaaaaaaaaaaa-i-have-cves">AAAAAAAAAAAA! I have CVE’s</h2>
+
+<blockquote>
+  <p>This CVE reminds me of some old school exploits. If is enabled in sudoers</p>
+</blockquote>
+
+<p>This question was not so simple. Since the title is a bunch of A’s it’s clearly a reference to buffer overflow exploitation.</p>
+
+<p>You have to use cve.mitre.org search engine for the term “buffer overflow” <a href="https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=buffer+overflow">https://cve.mitre.org/cgi-bin/cvekey.cgi?keyword=buffer+overflow</a>. Once you get the results, look for “sudoers”. The first occurrence is <a href="https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-18634">https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2019-18634</a>. Within the text you can read <code class="highlighter-rouge">...if pwfeedback is enabled…</code>.</p>
+
+<p>The flag is: pwfeedback</p>
+
+<h2 id="rick-rolled-by-the-nsa">Rick Rolled by the NSA??</h2>
+
+<p>This CVE Proof of concept Shows NSA.gov playing “Never Gonna Give You Up,” by 1980s heart-throb Rick Astley.</p>
+
+<p>The flag is: CVE-2020-0601</p>
+
+<h1 id="programming">Programming</h1>
+<h2 id="bitsnbytes">BitsnBytes</h2>
+
+<blockquote>
+  <p>https://challenges.neverlanctf.com:1150</p>
+</blockquote>
+
+<p>When you enter the site you can see the server responds with a simple SVG image. (https://challenges.neverlanctf.com:1150/svg.php)</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/bitsnbytes_0.png" />
+</p>
+
+<p>Since the title of the challenge is a hint, I translated the image into bits. Dark squares are translated into a 0 bit and clear squares into a 1 bit. The result is something like:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>01110100011010010110110101100101001000000110100001100001011100110110100000111010001110000011011000111001001110010011000000110001001101010110010101100100011000110110011000110000011001000110010000110010001101100110001101100011011000110011000100110111001110010110001101100001001100100110010100111000011001100011010001100001011001100011001001100101011000100011000000110110011000010110001101100100001101010011011101100011001100010011100001100101001101010110000101100100001101100011000101100011011001010011010101100001001101100011011000110110011000100011011100110100001101110011001
+</code></pre></div></div>
+
+<p>Now the bits are translated into bytes and then into ASCII text <em>(you can use online Cyberchef tool. “From binary” option)</em>. After translation the text was something like <code class="highlighter-rouge">time hash:someRandomHashValue</code>. There was nothing about it. When searching about what <code class="highlighter-rouge">time hash</code> is and how to decode it, nothing promising was found.</p>
+
+<p><strong>However</strong>, we notices that the image changed every 45 seconds or so. So we decided to create a Python script to automatically and constantly download the images and translate them into text. We left the script running for like 12 minutes and the flag appeared.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/bitsnbytes_1.png" />
+</p>
+
+<p>I saved the XML corresponding to the file. You can find it here: <a href="https://pastebin.com/46NK0ffC">https://pastebin.com/46NK0ffC</a></p>
+
+<p>The script used to download and translate the images is the following one:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/usr/bin/python3</span>
+<span class="c"># RazviOverflow</span>
+
+<span class="kn">from</span> <span class="nn">xml.dom</span> <span class="kn">import</span> <span class="n">minidom</span>
+<span class="kn">import</span> <span class="nn">requests</span>
+
+<span class="k">if</span> <span class="n">__name__</span> <span class="o">==</span> <span class="s">"__main__"</span><span class="p">:</span>
+    <span class="k">while</span> <span class="bp">True</span><span class="p">:</span>
+	    <span class="n">fname</span> <span class="o">=</span> <span class="s">'svg.php.svg'</span>
+	    <span class="n">url</span> <span class="o">=</span> <span class="s">'https://challenges.neverlanctf.com:1150/svg.php'</span>
+	    <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+	    <span class="c">#print(r.content)</span>
+	    <span class="nb">open</span><span class="p">(</span><span class="n">fname</span> <span class="p">,</span> <span class="s">'wb'</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">content</span><span class="p">)</span>
+	    <span class="n">svg_file</span> <span class="o">=</span> <span class="s">'svg.php.svg'</span>
+	    <span class="n">doc</span> <span class="o">=</span> <span class="n">minidom</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">svg_file</span><span class="p">)</span>  <span class="c"># parseString also exists</span>
+	    <span class="n">path_strings</span> <span class="o">=</span> <span class="p">[</span><span class="n">path</span><span class="o">.</span><span class="n">getAttribute</span><span class="p">(</span><span class="s">'style'</span><span class="p">)</span> <span class="k">for</span> <span class="n">path</span>
+	                    <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">getElementsByTagName</span><span class="p">(</span><span class="s">'rect'</span><span class="p">)]</span>
+	    <span class="n">doc</span><span class="o">.</span><span class="n">unlink</span><span class="p">()</span>
+
+	    <span class="n">bits_list</span> <span class="o">=</span> <span class="p">[]</span>
+	    <span class="k">for</span> <span class="n">fill</span> <span class="ow">in</span> <span class="n">path_strings</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">fill</span> <span class="o">==</span> <span class="s">'fill:#00ff00'</span><span class="p">:</span>
+                <span class="n">bits_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s">'0'</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">bits_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s">'1'</span><span class="p">)</span>
+
+	    <span class="n">final_bits_string</span> <span class="o">=</span> <span class="s">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">bits_list</span><span class="p">)</span>
+	    <span class="k">print</span><span class="p">(</span><span class="nb">bytes</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">final_bits_string</span><span class="p">[</span><span class="n">i</span> <span class="p">:</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">8</span><span class="p">],</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">final_bits_string</span><span class="p">),</span> <span class="mi">8</span><span class="p">)))</span>
+</code></pre></div></div>
+
+<p>The flag is: flag{its_all_ab0ut_timing}</p>
+
+<h1 id="recon">Recon</h1>
+<h2 id="the-big-stage">The big stage</h2>
+
+<blockquote>
+  <p>One time we keynoted @SaintCon… i think I remember hiding a flag in our pres.</p>
+</blockquote>
+
+<p>If you google for “Keynote saintcon” and look on images you’ll actually find the logo of neverlan ctf.<br />
+<a href="https://www.google.com/search?q=keynote+saintcon&amp;source=lnms&amp;tbm=isch&amp;sa=X&amp;ved=2ahUKEwjt3rfLosPnAhUK4BoKHWG-C_sQ_AUoAXoECAwQAw&amp;cshid=1581210259334867&amp;biw=1920&amp;bih=969">https://www.google.com/search?q=keynote+saintcon&amp;source=lnms&amp;tbm=isch&amp;sa=X&amp;ved=2ahUKEwjt3rfLosPnAhUK4BoKHWG-C_sQ_AUoAXoECAwQAw&amp;cshid=1581210259334867&amp;biw=1920&amp;bih=969</a></p>
+
+<p>If you follow it, you’ll reach one of neverlan’s twitter post. <br />
+<a href="https://twitter.com/neverlanctf/status/1044640438131388422">https://twitter.com/neverlanctf/status/1044640438131388422</a></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/thebigstage_0.png" />
+</p>
+
+<p>The post links you to a Google drive doc.<br />
+<a href="https://docs.google.com/presentation/d/1v_Pj4s5zVxBKXcq5ySPBwQVSXW2dhDm1jkKfU3AJx3w/edit#slide=id.g4276f19bda_0_48">Link to GDocs document</a></p>
+
+<p>If you look for “flag” you’ll eventually find it.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/thebigstage_1.png" />
+</p>
+
+<p>The flag is: flag{N3v3r_g0nna_g1v3_y0u_up}</p>
+
+<h2 id="the-link">The Link</h2>
+
+<blockquote>
+  <p>NeverLAN’s secret Track 2.</p>
+</blockquote>
+
+<p>If you visit neverlan dj’s page <a href="https://live.neverlanctf.com/">https://live.neverlanctf.com/</a>, you’ll notice there are actually 2 tracks. Click on “track 2” and you’ll find out it’s and embedded YouTube video. The track being played is:<br />
+<a href="https://www.youtube.com/watch?time_continue=3">https://www.youtube.com/watch?time_continue=3</a>.</p>
+
+<p>In order to get the flag you must scroll through the comments (order them by date, most recent first) and you will randomly encounter the flag.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/thelink_0.png" />
+</p>
+
+<p>The flag is: flag{10684524746ba936b43a82d84385dcf5}</p>
+
+<h1 id="web">Web</h1>
+<h2 id="stop-the-bot">Stop The Bot</h2>
+
+<blockquote>
+  <p>https://challenges.neverlanctf.com:1140</p>
+</blockquote>
+
+<p>Visiting the page you’ll find it looks like a normal page.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/stopthebot_0.png" />
+</p>
+
+<p>It talks about bots, so I intuitively tested robots.txt <a href="https://challenges.neverlanctf.com:1140/robots.txt">https://challenges.neverlanctf.com:1140/robots.txt</a>.</p>
+
+<p>You’ll find that <code class="highlighter-rouge">/flag.txt</code> is disallowed.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/stopthebot_1.png" />
+</p>
+
+<p>Simply visit <a href="https://challenges.neverlanctf.com:1140/flag.txt">https://challenges.neverlanctf.com:1140/flag.txt</a> to get the flag.</p>
+
+<p>Flag is: flag{n0_b0ts_all0w3d}</p>
+
+<p>Another alternative is to mirror the entire directory using, for example, wget -m https://challenges.neverlanctf.com:1140/. By doing so robots.txt will be downloaded.</p>
+
+<h2 id="sql-breaker">SQL Breaker</h2>
+
+<blockquote>
+  <p>https://challenges.neverlanctf.com:1160/</p>
+</blockquote>
+
+<p>When you enter the site <a href="https://challenges.neverlanctf.com:1160/">https://challenges.neverlanctf.com:1160/</a> you will see a login form. Since we already know it’s vulnerable to SQL Injection, it’s just a matter of tryouts in order to guess the engine behind. In this case it’s Mysql.</p>
+
+<p>In order to start session insert as user: <code class="highlighter-rouge">‘ OR ‘1’=’1’#</code>. Password can be whatever you want. We don’t care about it since “#” will comment the rest of the query so the result will be something like <code class="highlighter-rouge">SELECT * FROM users WHERE user = ‘’ OR ‘1’=’1’# AND password=’yourpassword’</code>.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/sql_0.png" />
+</p>
+
+<p>Login and you will be admin.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/sql_1.png" />
+</p>
+
+<p>The flag is : flag{Sql1nj3ct10n}</p>
+
+<h2 id="sql-breaker-2">SQL Breaker 2</h2>
+
+<blockquote>
+  <p>https://challenges.neverlanctf.com:1165/</p>
+</blockquote>
+
+<p>This time if you test the exact same input as before, you will log in but as a user without privileges.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/sql_2.png" />
+</p>
+
+<p>If you notice, “only `admin` users” can view the flag. Backticks have a special meaning in MySQL. They are called quoted identifiers and they tell the parser to handle the text between them as literal string. <a href="https://dba.stackexchange.com/questions/23129/benefits-of-using-backtick-in-mysql-queries">https://dba.stackexchange.com/questions/23129/benefits-of-using-backtick-in-mysql-queries</a>.</p>
+
+<p>So lets try to login using the new <code class="highlighter-rouge">admin</code> keyword.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/sql_3.png" />
+</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/sql_4.png" />
+</p>
+
+<p>The flag is: flag{esc4p3y0ur1nputs}</p>
+
+<h2 id="browser-bias">Browser Bias</h2>
+
+<blockquote>
+  <p>https://challenges.neverlanctf.com:1130</p>
+</blockquote>
+
+<p>When you enter the site you will see the following message: “Sorry, this site is only optimized for browsers that run on commodo 64”. In order to see the “optimized” page you must trick the server into thinking that you are actually using a commodo64 machine. To do so, you have to change the user agent.</p>
+
+<p>From Google Chrome’s developer tools select “Network Conditions” and change the user agent to Contiki/1.0 (Commodore 64; http://dunkels.com/adam/contiki/) . Source: <a href="https://gist.github.com/dstufft/2502524">https://gist.github.com/dstufft/2502524</a>.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/browserbias0.png" />
+  <img src="/images/CTF/neverlan_ctf_2020/browserbias1.png" />
+</p>
+
+<p align="center">
+ 
+</p>
+
+<p>Once you’ve changed it simply reload the page. The server will give you the flag.</p>
+
+<p>The flag is: flag{8b1t_w3b}</p>
+
+<h1 id="crypto">Crypto</h1>
+<h2 id="pigsfly">Pigsfly</h2>
+
+<p>The challenge includes a .png image. When you download the file and open it, you’ll see the following image.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/pigsfly_0.png" />
+</p>
+
+<p>That looks like pigpen cipher</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/pigsfly_1.png" />
+</p>
+
+<p>More info about pogpen cipher: <a href="https://en.wikipedia.org/wiki/Pigpen_cipher">https://en.wikipedia.org/wiki/Pigpen_cipher</a>.</p>
+
+<p>The flag is: flag{d0wn_and_d1r7y}</p>
+
+<h2 id="base-not-64">Base not 64</h2>
+
+<p>The original text provided by the challenge was</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ctp62tvvehm6jwvfdtjq6vvedhwk6ch144rj2z8====
+</code></pre></div></div>
+
+<p>The admins later updated the challenge with a new text. The curious think about this is that at the time they changed the text because it was not working, there were people that solved it. Strange.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/basenot64_0.png" />
+</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/basenot64_1.png" />
+</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/basenot64_2.png" />
+</p>
+
+<p>New text:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ORUGS43PNZSXG33ONR4TGMRBEEYSC===
+</code></pre></div></div>
+
+<p>As the title says, it’s not b64. It’s actually b32.</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/basenot64_3.png" />
+</p>
+
+<p>The flag is: flag{thisonesonly32!!1!}</p>
+
+<h2 id="dont-take-all-knight">Dont Take All Knight</h2>
+
+<p>The challenge includes the following image:</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/templarcipher_0.png" />
+</p>
+
+<p>As the title says, this one is about Knight hence the Templar Cipher</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/templarcipher_1.png" />
+</p>
+
+<p>You can use dcode.fr to decode it <a href="https://www.dcode.fr/templars-cipher">https://www.dcode.fr/templars-cipher</a></p>
+
+<p>The image translates into: <code class="highlighter-rouge">FLAGISEVENKNIGHTSNEEDCRYPTO</code></p>
+
+<p>The flag is: EVENKNIGHTSNEEDCRYPTO</p>
+
+<h2 id="the-invisibles">The invisibles</h2>
+
+<p>The challenge included the following image:</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/invisibles_0.png" />
+</p>
+
+<p>The title of the challenge is once again a hint. This time the substitution cipher is “Arthur and the Invisibles”.You can use this page to decode it <a href="https://www.dcode.fr/arthur-invisibles-cipher">https://www.dcode.fr/arthur-invisibles-cipher</a></p>
+
+<p>The image translates to: <code class="highlighter-rouge">FLAGISSYOUCANSEETHEM</code>.</p>
+
+<p>The flag is: YOUCANSEETHEM</p>
+
+<h2 id="baby-rsa">Baby RSA</h2>
+
+<blockquote>
+  <p>We’ve intercepted this RSA encrypted message 2193 1745 2164 970 1466 2495 1438 1412 1745 1745 2302 1163 2181 1613 1438 884 2495 2302 2164 2181 884 2302 1703 1924 2302 1801 1412 2495 53 1337 2217 we know it was encrypted with the following public key e: 569 n: 2533</p>
+</blockquote>
+
+<p>The first thing to do is get a private key to decrypt it. That means, factoring the prime n. In order to do so, we can use the almighty <a href="https://github.com/Ganapati/RsaCtfTool">RsaCtfTool</a>. First of all, let’s create a valid public key from the given parameters.</p>
+
+<p><code class="highlighter-rouge">./RsaCtfTool/RsaCtfTool.py --createpub -n 2533 -e 569 &gt; publickey</code></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/babyrsa_0.png" />
+</p>
+
+<p>Now, let’s try to crack it and obtain a valid private key. In order to do so, you can use the following command.</p>
+
+<p><code class="highlighter-rouge">./RsaCtfTool/RsaCtfTool.py --publickey publickey --private &gt; private_key</code></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/babyrsa_1.png" />
+</p>
+
+<p>As you can see the prime was already factored and published on <a href="http://factordb.com/">factor.db</a>.</p>
+
+<p>Now let’s dump information about the private key using the command:</p>
+
+<p><code class="highlighter-rouge">./RsaCtfTool/RsaCtfTool.py --dumpkey --key private_key</code></p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/babyrsa_2.png" />
+</p>
+
+<p>Now that we have the parameters d and n, we can decrypt each individual character of the original input. In order to do so, a simple python script will be enough.</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">a</span> <span class="o">=</span> <span class="p">[</span><span class="mi">2193</span><span class="p">,</span><span class="mi">1745</span><span class="p">,</span><span class="mi">2164</span><span class="p">,</span><span class="mi">970</span><span class="p">,</span><span class="mi">1466</span><span class="p">,</span><span class="mi">2495</span><span class="p">,</span><span class="mi">1438</span><span class="p">,</span><span class="mi">1412</span><span class="p">,</span><span class="mi">1745</span><span class="p">,</span><span class="mi">1745</span><span class="p">,</span><span class="mi">2302</span><span class="p">,</span><span class="mi">1163</span><span class="p">,</span><span class="mi">2181</span><span class="p">,</span><span class="mi">1613</span><span class="p">,</span><span class="mi">1438</span><span class="p">,</span><span class="mi">884</span><span class="p">,</span><span class="mi">2495</span><span class="p">,</span><span class="mi">2302</span><span class="p">,</span><span class="mi">2164</span><span class="p">,</span><span class="mi">2181</span><span class="p">,</span><span class="mi">884</span><span class="p">,</span><span class="mi">2302</span><span class="p">,</span><span class="mi">1703</span><span class="p">,</span><span class="mi">1924</span><span class="p">,</span><span class="mi">2302</span><span class="p">,</span><span class="mi">1801</span><span class="p">,</span><span class="mi">1412</span><span class="p">,</span><span class="mi">2495</span><span class="p">,</span><span class="mi">53</span><span class="p">,</span><span class="mi">1337</span><span class="p">,</span><span class="mi">2217</span><span class="p">]</span>
+<span class="n">b</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">d</span> <span class="o">=</span> <span class="mi">1673</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">2533</span>
+
+<span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="n">a</span><span class="p">:</span>
+    <span class="n">b</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">chr</span><span class="p">(</span><span class="nb">pow</span><span class="p">(</span><span class="n">number</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">n</span><span class="p">)))</span>
+
+<span class="k">print</span><span class="p">(</span><span class="s">''</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/babyrsa_3.png" />
+</p>
+
+<p>The flag is: flag{sm4ll_pr1m3s_ar3_t0_e4sy}</p>
+
+<h2 id="my-own-encoding">My own encoding</h2>
+
+<blockquote>
+  <p>Here’s an encoding challenge. This doesnt really test your technical skills, but focuses on your critical thinking.
+I wrote my own encoding scheme. Can you decode it?”</p>
+</blockquote>
+
+<p>The challenge provides the following image:</p>
+
+<p align="center">
+  <img src="/images/CTF/neverlan_ctf_2020/myownencoding_0.png" />
+</p>
+
+<p>After some research we found out it is actually a modification of the <a href="http://bestcodes.weebly.com/bifid-cipher.html">Bifid Cipher</a>. If you read about it you’ll notice there is always at least one cell that represents more than one letter. In order to solve this challenge, think that the english alphabet has 26 chars and the grids are 5x5=25 cells. So there must be some overlapping.</p>
+
+<p>You must place the letters of the alphabet within the cells on a letter-per-cell basis and wherever there is a black cell you must place the current letter and the next one. Applying this method and taking into account only black cells, you have:</p>
+
+<p><code class="highlighter-rouge">m/n h/i b/c d/e i/j n/o a/b x/y n/o t/u g/h ?? b/c j/k d/e q/r</code> where question mark represents the grid that has no black cell.</p>
+
+<p>Looking closely at the cells that represent two letters, you can realize that taking always the right-position letter gives you the following message: nicejobyouh???cker. By context we can replace question marks with “a”.</p>
+
+<p>The flag is: nicejobyouhacker</p>
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/ctfwriteups/NeverLAN%20CTF%202020/index.html";
+      this.page.identifier = "/ctfwriteups/NeverLAN%20CTF%202020/index.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

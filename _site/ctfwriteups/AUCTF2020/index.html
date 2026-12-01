@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/CTF/AUCTF2020/logo.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>AUCTF 2020 | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="AUCTF 2020" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="AUCTF 2020 (Auburn CTF) challenge writeups." />
+<meta property="og:description" content="AUCTF 2020 (Auburn CTF) challenge writeups." />
+<link rel="canonical" href="http://localhost:4000/ctfwriteups/AUCTF2020/" />
+<meta property="og:url" content="http://localhost:4000/ctfwriteups/AUCTF2020/" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/CTF/AUCTF2020/logo.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2020-04-07T00:00:00+02:00" />
+<script type="application/ld+json">
+{"description":"AUCTF 2020 (Auburn CTF) challenge writeups.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/ctfwriteups/AUCTF2020/","image":"http://localhost:4000/images/CTF/AUCTF2020/logo.png","headline":"AUCTF 2020","dateModified":"2020-04-07T00:00:00+02:00","datePublished":"2020-04-07T00:00:00+02:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/ctfwriteups/AUCTF2020/"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">AUCTF 2020</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 07 Apr 2020. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/writeup"><nobr>writeup</nobr></a>
+                
+                  
+                  <a href="/tags/auctf"><nobr>auctf</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p align="center">
+  <img src="/images/CTF/AUCTF2020/logo.png" width="300" />
+</p>
+
+<p>Main CTF page: <a href="https://ctf.auburn.edu/team">https://ctf.auburn.edu/team</a><br />
+CTFTime even page: <a href="https://ctftime.org/event/1020">https://ctftime.org/event/1020</a><br />
+Auburn University Ethical Hacking Club’s Site: <a href="https://ehc.auburn.edu/">https://ehc.auburn.edu/</a></p>
+
+<p>AUCTF 2020 was, in my opinion, one of the best online CTFs so far in 2020. Administrator were very active on their discord server and always answering our questions. There were some technical problems with the infrastructure but they took care of it immediately. So huge props to them :) AUCTF is organized by the <a href="https://twitter.com/AU_EHC">AU Ethical Hacking Club</a>.</p>
+
+<p>The challenged were pretty nice and carefully crafted, we really enjoyed them. As always, learning by doing is the main objective and it was totally achieved with AUCTF since we learned quite a few things.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/scoreboard.png" width="500" />
+</p>
+
+<p>This time I participated along with <a href="https://twitter.com/ManuSanchez54">Kashmir54</a> and <a href="https://twitter.com/daniel_uroz">urzu</a> and we ended up in 160th position. I’d like to thank both of them :)</p>
+
+<p>The CTF had several categories. In this page you will find the following writeups:</p>
+<ul>
+  <li>Pwn / Binary Exploitation:
+    <ul>
+      <li>Easy as Pie! and Thanksgiving Dinner!</li>
+    </ul>
+  </li>
+  <li>Reverse Engineering:
+    <ul>
+      <li>Cracker Barrel, Mr. Game and Watch, Sora, Plain Jane and Don’t Break Me!</li>
+    </ul>
+  </li>
+  <li>Trivia:
+    <ul>
+      <li>The answer to all questions.</li>
+    </ul>
+  </li>
+</ul>
+
+<h1 id="pwn">PWN</h1>
+<h2 id="easy-as-pie">Easy as Pie!</h2>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn00.png" />
+</p>
+
+<p>In this challenge the user connected to a bash emulator that had several commands like cat, write, etc… In order to inspect sensitive files like flag.txt or .acl.txt, there were other access control files. Turns out the user had write permission over them. So it was just a matter of adding the read permission to the access control files. The flag was in the .acl.txt file and <code class="highlighter-rouge">write .acl.txt:user:600 acl.txt</code> gave the read permission.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn01.png" />
+</p>
+
+<p>The flag is: auctf{h4_y0u_g0t_tr0ll3d_welC0m#_t0_pWN_l@nd}</p>
+
+<h1 id="thanksgiving-dinner">Thanksgiving Dinner!</h1>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn10.png" />
+</p>
+
+<p>This time we’re given a binary. I used <a href="https://cutter.re/">Cutter</a> to reverse and debug it. Looking at the protections of the binary we can see it has NX bit (no shellcode in the stack) and PIE/PIC. Since server has ASLR disabled, we don’t have to worry about ASLR.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn15.png" />
+</p>
+
+<p>Inspecting the main function, we can see there is a call to <code class="highlighter-rouge">vulnerable</code>. <em>(You can also notice the function in the functions tab)</em></p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn11.png" />
+</p>
+
+<p>Inspecting the <code class="highlighter-rouge">vulnerable</code> functions we can see it performs a fgets on the buffer <code class="highlighter-rouge">s</code>, and it reads 0x24 (36) bytes. It then performs several checks over the contents of that same buffer.</p>
+
+<p>Please take into account that not all the checks are the same. Whenever a jump from the checks is taken, <code class="highlighter-rouge">print_flag</code> is skipped so we must not take the checks. That is (ordered by check order, not by position in the buffer): writing the value 0x1337, writing a value strictly lesser than 0xffffffec (it’s the representation of the signed -20 value), writing a value different to 0x14, writing the value 0x667463 and writing the value 0x2a.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn13.png" />
+</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn12.png" />
+</p>
+
+<p>The buffer into the stuck must look like the image below in order to pass all the checks: <em>Please bear in mind how 0xffffffeb is the representation of -21, which is strictly lesser than  0xffffffec (-21)</em></p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn14.png" />
+</p>
+
+<p>Creating the script is fairly simple with <a href="https://github.com/Gallopsled/pwntools">pwntools</a>.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#RazviOverflow</span>
+<span class="kn">from</span> <span class="nn">pwn</span> <span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">binary</span> <span class="o">=</span> <span class="n">remote</span><span class="p">(</span><span class="s">"challenges.auctf.com"</span><span class="p">,</span> <span class="mi">30011</span><span class="p">)</span>
+<span class="c">#binary = process("./turkey")</span>
+
+<span class="n">padding</span> <span class="o">=</span> <span class="s">"A"</span> <span class="o">*</span> <span class="mi">16</span>
+<span class="n">firstcheck</span> <span class="o">=</span> <span class="n">p32</span><span class="p">(</span><span class="mh">0x2a</span><span class="p">)</span>
+<span class="n">secondcheck</span> <span class="o">=</span> <span class="n">p32</span><span class="p">(</span><span class="mh">0x15</span><span class="p">)</span>
+<span class="n">thirdcheck</span> <span class="o">=</span> <span class="n">p32</span><span class="p">(</span><span class="mh">0x667463</span><span class="p">)</span>
+<span class="n">forthcheck</span> <span class="o">=</span> <span class="n">p32</span><span class="p">(</span><span class="mh">0xffffffeb</span><span class="p">)</span>
+<span class="n">fifthcheck</span> <span class="o">=</span> <span class="n">p32</span><span class="p">(</span><span class="mh">0x1337</span><span class="p">)</span>
+
+
+<span class="k">print</span> <span class="n">binary</span><span class="o">.</span><span class="n">recvuntil</span><span class="p">(</span><span class="s">"Sorry that's all I got!"</span><span class="p">)</span>
+<span class="n">binary</span><span class="o">.</span><span class="n">sendline</span><span class="p">(</span><span class="n">padding</span><span class="o">+</span><span class="n">firstcheck</span><span class="o">+</span><span class="n">secondcheck</span><span class="o">+</span><span class="n">thirdcheck</span><span class="o">+</span><span class="n">forthcheck</span><span class="o">+</span><span class="n">fifthcheck</span><span class="p">)</span>
+<span class="k">print</span> <span class="n">binary</span><span class="o">.</span><span class="n">recvall</span><span class="p">()</span>
+
+</code></pre></div></div>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/pwn16.png" />
+</p>
+
+<p>The flag is: The flag is: auctf{I_s@id_1_w@s_fu11!}</p>
+
+<h1 id="reversing">Reversing</h1>
+
+<h2 id="cracker-barrel">Cracker Barrel</h2>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing00.png" />
+</p>
+
+<p>We’re given a binary to reverse and see how to obtain the flag. I will go straight to the inner workings of the binary since checking protections is irrelevant here, but remember it is always a MUST.</p>
+
+<p>Inspecting the <code class="highlighter-rouge">main</code> function we detect a call to <code class="highlighter-rouge">check</code> function. If check returns 0 the flag <code class="highlighter-rouge">print_flag</code> will be called. That’s what we want :)</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing02.png" />
+</p>
+
+<p>Here is the Ghidra-decompiled version:</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing03.png" />
+</p>
+
+<p>Within <code class="highlighter-rouge">check</code> there are three nested if’s statements that check the result of check_1, check_2 and check_3. We can see all calls are performed with the user’s input as parameter and in order to get the flag every check must return whatever value rather than 0.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing04.png" />
+</p>
+
+<p>Taking a look into <code class="highlighter-rouge">check_1</code>, we can easily identify that <em>starwars</em> is the input that makes the function return != 0.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing05.png" />
+</p>
+
+<p>Now, <code class="highlighter-rouge">check_2</code> is a bit tricky. Since the while loop is performed base upon the length of the user’s input, what happens if that very same length is 0? Remember <a href="http://man7.org/linux/man-pages/man3/strlen.3.html">strlen()</a> count up to, but excluding, the \0 null byte. If strlen returns 0, the while loop is irrelevant and the strcmp call will return 0 hence <code class="highlighter-rouge">check_2</code> will return <strong>True</strong>. In C all values except 0 are considered as True. (0 is False) And thats exactly what we want, a value != 0.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing06.png" />
+</p>
+
+<p>For <code class="highlighter-rouge">check_3</code> we can apply the exact strategy since all the checks are as well performed based on the length of the user’s input. Again, what happens if that length is 0?</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing07.png" />
+</p>
+
+<p>You can see that the execution locally works with the input sequence <code class="highlighter-rouge">starwars(enter),(enter),(enter)</code>.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing09.png" />
+</p>
+
+<p>Now it’s a matter of running it remotely. You can also try the expected input, or part of it, and it will work as well.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing01.png" />
+</p>
+
+<p>The flag is: auctf{w3lc0m3_to_R3_1021}</p>
+
+<h2 id="mr-game-and-watch">Mr. Game and Watch</h2>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing10.png" />
+</p>
+
+<p>This time we’re provided with a java .class file. I used <a href="https://java-decompiler.github.io/">JD-GUI</a> to decompile it. After decompiling it, understanding the binary’s behavior is quite simple. There is a crackme() call and based on its return value (it must  be True) there is a call to print_flag().</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing11.png" />
+</p>
+
+<p>As you can see, crackme() calls crack_1, crack_2 and crack_3 passing as parameter the user’s input. All functions must return True so crackme() returns True as well. Additionally, the program has the following global variables:</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing111.png" />
+</p>
+
+<p>Let’s check out the crack_* functions. <code class="highlighter-rouge">crack_1</code> simply computes the MD5 of the user given input and compares it with secret_1.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing12.png" />
+</p>
+
+<p>In order to pass the first check we must crack the secret_1 hash (we know it’s MD5) and provide that as input. Before trying to bruteforce it, we can check whether it has been previously cracked. In order to do so, I’ll be using <a href="https://crackstation.net/">Crackstation</a>.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing13.png" />
+</p>
+
+<p>Turns out it has indeed been cracked before. The first input must be <code class="highlighter-rouge">masterchief</code>.</p>
+
+<p><code class="highlighter-rouge">crack_2</code> performs the SHA1 of the input and compares it to the result of the decrypt() call. Let’s find out what decrypt() actually does.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing14.png" />
+</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing15.png" />
+</p>
+
+<p>It doesn’t seem to make any sense. It could be a decompilation error. I tried decompiling the file with <a href="http://www.javadecompilers.com/">java decompilers</a>.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing112.png" />
+</p>
+
+<p>That definitely looks better. We now know that decrpyt is xoring every entry of secret_2 with key_2. I made use of a simple python script to get the hash.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing113.png" />
+</p>
+
+<p>We can, once again, use crackstation to see whether the hash has been already cracked.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing16.png" />
+</p>
+
+<p>And yes, it has. The second input must be <code class="highlighter-rouge">princesspeach</code>.</p>
+
+<p>Last but not least, <code class="highlighter-rouge">crack_3</code></p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing17.png" />
+</p>
+
+<p>We can see it computes the SHA-256 of the user provided input, encrypts it using encrypt() and then compares the whole array with <code class="highlighter-rouge">secret_3</code>.</p>
+
+<p>Now, the encrypt function is the following one:</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing18.png" />
+</p>
+
+<p>It xors every character of the first parameter with the second parameter and stores them in an array of ints. That is, it xors the SHA-256 of the given input with <code class="highlighter-rouge">key_3</code> and compares the result iwth <code class="highlighter-rouge">secret_3</code>. In other words, we know <code class="highlighter-rouge">secret_3</code> is the result we’re looking for. So we can xor every number with <code class="highlighter-rouge">key_3</code> and see what is the resulting hash. That resulting hash is the SHA-256 we’re looking for.</p>
+
+<p>We can do so with a simple python script.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing115.png" />
+</p>
+
+<p>Notice how, even though we are xoring pure integers, I converted them to char in order to get the corresponding hash. Once again, we want to find out if the hash has been already cracked.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing19.png" />
+</p>
+
+<p>And yes, it has been cracked. The third input must be <code class="highlighter-rouge">solidsnake</code></p>
+
+<p>Now it’s time to execute the binary (remotely) and see if the inputs are correct.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing110.png" />
+</p>
+
+<p>The flag is: auctf{If_u_h8<em>JAVA_and</em>@SM_try_c_sharp_2922}</p>
+
+<h2 id="sora">Sora</h2>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing20.png" />
+</p>
+
+<p>This time we’re given an ELF64. When we disassemble it and take a look at the main function, we can see there is a call to <code class="highlighter-rouge">encrypt</code>. In order to print the flag we want <code class="highlighter-rouge">encrypt</code> to return 0.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing22.png" />
+</p>
+
+<p>Lets find out what is <code class="highlighter-rouge">encrypt</code>. <em>I’m showing the decompiled version for simplicity</em> It performs several operations with a string called _secret. That _secret variable/constant is now oh high interest to us. We can place a breakpoint there and debug the program. Cutter allows us to place a breakpoint in the decompiled version and it will be also placed in the corresponding disassembly code. When it reaches that breakpoint we can inspect the value of rdi <em>(remember x64 calling convention, first parameter goes into the rdi register (in Linux))</em>.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing23.png" />
+</p>
+
+<p>We inspect the contents of rdi register, i.e, we “debug register” <code class="highlighter-rouge">dr rdi</code> and “print string” <code class="highlighter-rouge">ps</code> at that specific address and we can see the string being passed as argument to strlen is <code class="highlighter-rouge">aQLpavpKQcCVpfcg</code>. Now it is just a matter of replicating the <code class="highlighter-rouge">encrypt</code> algorithm and see its output.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing24.png" />
+</p>
+
+<p>Please notice there are many solutions to this challenge since the modulo operation is not completely reversible. That is, the %0x3d the binary performs could be the result of many possibilities. For example, 0 mod 61 = 61 mod 61 = 122 mod 61, etc… We don’t really know what the original character was. That’s why I used string.printable, to take into account every printable char. Notice, however, that at the first letter I found to be the result, I break the loop. It doesn’t mean there isn’t any other letter to also be the result. The script that I used is:</p>
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#RazviOverflow</span>
+<span class="kn">from</span> <span class="nn">pwn</span> <span class="kn">import</span> <span class="o">*</span>
+<span class="kn">import</span> <span class="nn">string</span>
+
+<span class="n">secret</span> <span class="o">=</span> <span class="s">"aQLpavpKQcCVpfcg"</span>
+
+<span class="n">secret_decrypted</span> <span class="o">=</span> <span class="nb">list</span><span class="p">()</span>
+
+<span class="k">for</span> <span class="n">letter</span> <span class="ow">in</span> <span class="n">secret</span><span class="p">:</span>
+  <span class="k">for</span> <span class="n">char</span> <span class="ow">in</span> <span class="n">string</span><span class="o">.</span><span class="n">printable</span><span class="p">:</span>
+    <span class="k">if</span> <span class="p">((</span><span class="nb">ord</span><span class="p">(</span><span class="n">char</span><span class="p">)</span> <span class="o">*</span> <span class="mi">8</span> <span class="o">+</span> <span class="mh">0x13</span><span class="p">)</span> <span class="o">%</span> <span class="mh">0x3d</span> <span class="o">+</span> <span class="mh">0x41</span><span class="p">)</span> <span class="ow">is</span> <span class="nb">ord</span><span class="p">(</span><span class="n">letter</span><span class="p">):</span>
+      <span class="n">secret_decrypted</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">char</span><span class="p">)</span>
+      <span class="k">break</span>
+
+
+<span class="n">secret_decrypted</span> <span class="o">=</span><span class="s">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">secret_decrypted</span><span class="p">)</span>
+  
+<span class="c">#binary = process("./sora")</span>
+<span class="n">binary</span> <span class="o">=</span> <span class="n">remote</span><span class="p">(</span><span class="s">"challenges.auctf.com"</span><span class="p">,</span> <span class="mi">30004</span><span class="p">)</span>
+<span class="k">print</span> <span class="n">binary</span><span class="o">.</span><span class="n">recvuntil</span><span class="p">(</span><span class="s">"!"</span><span class="p">)</span>
+<span class="n">binary</span><span class="o">.</span><span class="n">sendline</span><span class="p">(</span><span class="n">secret_decrypted</span><span class="p">)</span>
+<span class="k">print</span> <span class="n">binary</span><span class="o">.</span><span class="n">recvall</span><span class="p">()</span>
+</code></pre></div></div>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing21.png" />
+</p>
+
+<p>The flag is: auctf{that_w@s_2_ezy_29302}</p>
+
+<h2 id="plain-jane">Plain Jane</h2>
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing30.png" />
+</p>
+
+<p>This time we’re given a <code class="highlighter-rouge">.s</code> file. That is, an assembly file. <a href="https://stackoverflow.com/questions/10285410/what-are-s-files">More info here</a></p>
+
+<p>In order to run it I used <a href="https://www.onlinegdb.com/">Online GDB</a>. We must place a breakpoint right before main function finishes and inspect what the value of <code class="highlighter-rouge">eax</code> is. Remember in 32 bit return value is stored, by default, in <code class="highlighter-rouge">eax</code>.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing31.png" />
+</p>
+
+<p>The flag is: 0x6fcf</p>
+
+<h2 id="dont-break-me">Don’t Break Me!</h2>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing40.png" />
+</p>
+
+<p>This time we’re once again given an ELF binary. Inspecting its disassembled code we can easily identify a call to a function named <code class="highlighter-rouge">debugger_check</code>.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing45.png" />
+</p>
+
+<p>This function checks whether the binary is being debugged. We must NOP it in order to be able to debug the binary but first we must check where is this function called. To do so, we must inspect its cross-references.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing46.png" />
+</p>
+
+<p>Now we can NOP all the calls made to <code class="highlighter-rouge">debugger_check</code>. NOPping a funcion with Cutter is fairly simple: right click on the instruction -&gt; Edit -&gt; NOP Instruction.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing47.png" />
+</p>
+
+<p>After NOPping all the calls, the cross-references window should look like this:</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing41.png" />
+</p>
+
+<p>Now, looking at the main algorithm we can notice that <code class="highlighter-rouge">print_flag</code> is called based on the result of the strcmp call. The string compare function is comparing <code class="highlighter-rouge">s2</code> and <code class="highlighter-rouge">s1</code>. <code class="highlighter-rouge">s2</code> is the result of calling <code class="highlighter-rouge">encrypt</code> over <code class="highlighter-rouge">s</code> (the user input) and <code class="highlighter-rouge">s1</code> is the result of calling <code class="highlighter-rouge">get_string</code>, i.e, <code class="highlighter-rouge">s1</code> is the expected result.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing48.png" />
+</p>
+
+<p>So the approach we can follow here is placing a breakpoint before and after the <code class="highlighter-rouge">strcmp</code> call and see what strings are being compared.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing411.png" />
+</p>
+
+<p>We can see the expected result of the encrypt call over the input is SASRRWSXBIEBCMPX. Now, in order to reverse it and get what input we must provide, we can simply patch the binary to call <code class="highlighter-rouge">decrypt</code> rather tan <code class="highlighter-rouge">encrypt</code> over our provided input and provide SASRRWSXBIEBCMPX as input. Then, while debugging, we can get the output of decrypt.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing410.png" />
+</p>
+
+<p>After doing so, we can see the input that encrypts to SASRRWSXBIEBCMPX is <code class="highlighter-rouge">IKILLWITHMYHEART</code>.</p>
+
+<p align="center">
+  <img src="/images/CTF/AUCTF2020/reversing49.png" />
+</p>
+
+<p>The flag is: auctf{static_or_dyn@mIc?_12923}</p>
+
+<h1 id="trivia">Trivia</h1>
+<h2 id="password-1">Password 1</h2>
+<p>50
+A more secure way to hashing a password involves appending this to the password before the hashing is done.
+NOTE: The flag is NOT in the standard auctf{} format
+Author: FireKing</p>
+<h3 id="response-salt">Response: Salt</h3>
+
+<h2 id="password-2">Password 2</h2>
+<p>50
+What company fell victim to the largest known breach in history? What year was the full extent of the breach discovered?
+NOTE: The flag is NOT in the standard auctf{} format
+flag format - company:year
+Author: FireKing</p>
+<h3 id="response-yahoo2017">Response: yahoo!:2017</h3>
+
+<h2 id="osint-1">OSINT 1</h2>
+<p>50
+What President is responsible for the agency that OSINT originated from? (First and Last name)
+NOTE: The flag is NOT in the standard auctf{} format
+Author: FireKing</p>
+<h3 id="response-franklin-roosevelt">Response: Franklin Roosevelt</h3>
+
+<h2 id="networking-1">Networking 1</h2>
+<p>50
+What is Layer 7 of the OSI Model?
+NOTE: The flag is NOT in the standard auctf{} format
+Author: Kensocolo</p>
+<h3 id="response-application">Response: application</h3>
+
+<h2 id="networking-2">Networking 2</h2>
+<p>50
+What protocol dynamically allocates IP Addresses?
+NOTE: The flag is NOT in the standard auctf{} format
+Author: Kensocolo</p>
+<h3 id="response-dhcp">Response: dhcp</h3>
+
+<h2 id="networking-3">Networking 3</h2>
+<p>50
+What type of packet does ping use?
+NOTE: The flag is NOT in the standard auctf{} format
+Author: kensocolo</p>
+<h3 id="response-icmp">Response: icmp</h3>
+
+<h2 id="networking-4">Networking 4</h2>
+<p>50
+What is the range of usable IP addresses with the following: 110.24.52.32/19
+NOTE: The flag is NOT in the standard auctf{} format. Enter as first IP - last IP. For example, 192.168.3.1 - 192.168.3.255
+Author: Kensocolo</p>
+<h3 id="response-11024321---1102463254">Response: 110.24.32.1 - 110.24.63.254</h3>
+
+<h2 id="pwn-1">Pwn</h2>
+<p>50
+What is a countermeasure used to prevent return oriented programming?
+NOTE: The flag is NOT in the standard auctf{} format
+Author: nadrojisk</p>
+<h2 id="response-aslr">Response: ASLR</h2>
+
+<h2 id="pwn-2">Pwn 2</h2>
+<p>50
+What are the pieces of a rop chain called?
+Author: nadrojsk</p>
+<h3 id="response-gadget">Response: Gadget</h3>
+
+<h2 id="reversing-2">Reversing 2</h2>
+<p>50
+What is the deliberate act of trying to make code unreadable by a human in order to prevent tampering and to help ensure security?
+NOTE: The flag is NOT in the standard auctf{} format
+Author: FireKing</p>
+<h3 id="response-obfuscation">Response: obfuscation</h3>
+
+<h2 id="web-1">Web 1</h2>
+<p>50
+These properties are important to guarantee valid transactions within a database?
+NOTE: The flag is NOT in the standard auctf{} format
+flag format - list all properties in comma separated list 1, 2, 3,…
+Author: FireKing</p>
+<h3 id="response-atomicity-consistency-isolation-durability">Response: atomicity, consistency, isolation, durability</h3>
+<p><em>acid properties</em></p>
+
+<h2 id="web-2">Web 2</h2>
+<p>50
+This web attack takes advantage of web applications that can perform actions input by trusted users without requiring any form of authorization from the user allowing an attacker to perform actions through another user.
+NOTE: The flag is NOT in the standard auctf{} format
+Author: FireKing</p>
+<h3 id="respones-cross-site-request-forgery">Respones: Cross-site request forgery</h3>
+
+<h2 id="reversing-1">Reversing 1</h2>
+<p>281
+What person is credited with creating the first assembler and what device was it used in?
+NOTE: The flag is NOT in the standard auctf{} format
+flag format - person:device
+Author: FireKing</p>
+<h3 id="response-david-wheeleredsac">Response: David Wheeler:EDSAC</h3>
+<p><em>More info here: <a href="http://wiki.sjs.org/wiki/index.php/History_of_Computers_-_Assembly_Language">http://wiki.sjs.org/wiki/index.php/History_of_Computers_-_Assembly_Language</a></em></p>
+
+<h2 id="osint-2">OSINT 2</h2>
+<p>734
+Although most federal agencies are involved in OSINT collection there is one federal agency that is the focal point for the exploitation of open source material. They primarily provide information to important government figures. Also what year was it founded?
+NOTE: The flag is NOT in the standard auctf{} format
+flag format - agency:year
+Author: FireKing</p>
+<h3 id="response-director-of-national-intelligence-open-source-center2005">Response: Director of National Intelligence Open Source Center:2005</h3>
+
+<h2 id="forensics-1">Forensics 1</h2>
+<p>753
+What organization developed the archival algorithm used to package Debian’s initrd image?
+NOTE: The flag is NOT in the standard auctf{} format
+Author: FireKing, Vincent</p>
+<h3 id="response-att-bell-laboratories">Response: AT&amp;T Bell Laboratories</h3>
+
+<h2 id="forensics-2">Forensics 2</h2>
+<p>866
+It used to be that you could decrypt a https traffic stream with just the server’s private key. What technology removed that capability?
+NOTE: The flag is NOT in the standard auctf{} format
+Author: FireKing, Vincent</p>
+<h3 id="response-diffie-hellman-key-exchange">Response: Diffie-Hellman Key Exchange</h3>
+<p><em>More info here: <a href="https://security.stackexchange.com/questions/71309/it-is-possible-to-decrypt-https-with-the-private-public-pair-if-it-uses-dhe">https://security.stackexchange.com/questions/71309/it-is-possible-to-decrypt-https-with-the-private-public-pair-if-it-uses-dhe</a></em></p>
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/ctfwriteups/AUCTF2020/index.html";
+      this.page.identifier = "/ctfwriteups/AUCTF2020/index.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

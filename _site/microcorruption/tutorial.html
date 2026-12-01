@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/microcorruption-base-image.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>Microcorruption - Tutorial | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="Microcorruption - Tutorial" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Microcorruption tutorial level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<meta property="og:description" content="Microcorruption tutorial level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<link rel="canonical" href="http://localhost:4000/microcorruption/tutorial.html" />
+<meta property="og:url" content="http://localhost:4000/microcorruption/tutorial.html" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/microcorruption-base-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2018-09-09T00:00:00+02:00" />
+<script type="application/ld+json">
+{"description":"Microcorruption tutorial level explained in detail. We will see how to solve the level and understand the underlying concepts.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/microcorruption/tutorial.html","image":"http://localhost:4000/images/microcorruption-base-image.png","headline":"Microcorruption - Tutorial","dateModified":"2018-09-09T00:00:00+02:00","datePublished":"2018-09-09T00:00:00+02:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/microcorruption/tutorial.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">Microcorruption - Tutorial</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 09 Sep 2018. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/microcorruption"><nobr>microcorruption</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/assembly"><nobr>assembly</nobr></a>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/walkthrough"><nobr>walkthrough</nobr></a>
+                
+                  
+                  <a href="/tags/debug"><nobr>debug</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <h2 id="introduction">Introduction</h2>
+<p><img src="/images/microcorruption-tutorial.png" alt="microcorruption" /></p>
+
+<p>Since <a href="https://microcorruption.com">microcorruption</a> is an embedded debugger, the tutorial level is probably one of the most important because it introduces all the commands that will later be needed as well as the general structure of the debugger itself. You can always input <code class="highlighter-rouge">help</code> in order to see debugger usage. Here is what <code class="highlighter-rouge">help</code> prints out:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Valid commands:
+  Help - show this message
+  Solve - solve the level on the real lock
+  Reset - reset the state of the debugger
+  (C)ontinue - run until next breakpoint
+  (S)tep [count] - step [count] instructions
+  step Over / (N)ext - step until out or pc is next instruction
+  step Out / (F)inish - step until the function returns
+  (B)reak [expr] - set a breakpoint at address
+  (U)nbreak [expr] - remove a breakpoint
+  (R)ead [expr] [c] - read [c] bytes starting at [expr]
+  track [reg] - track the given register in memory
+  untrack [reg] - removes the tracking of the given register
+  (L)et [reg]/[addr] = [expr] - write to register or memory
+  Breakpoints - show a list of breakpoints
+  Insncount - count number of CPU cycles executed
+  Manual - show the manual for this page
+
+Scripting commands:
+  #define name [commands] - alias "name" to run [commands].
+  command;command - run first command, then second comamnd.
+
+List of types:
+  [reg] := 'r' followed by a number 0-15
+  [addr] := base-16 integer or label name (e.g., 'main')
+  [expr] := [reg] or [addr] or
+            [expr]+[expr] or [expr]-[expr]
+</code></pre></div></div>
+<p>Please bear in mind that you will probably also need to check the <a href="https://microcorruption.com/manual.pdf">Lockitall LockIT Pro User Guide</a> also known as <u>the manual</u>, as well as the <a href="https://microcorruption.com/assembler">Assemlber or Disassembler</a>.</p>
+
+<p>With all that in mind, let’s go on and solve the very first level.</p>
+<h2 id="solving-tutorial-level">Solving tutorial level</h2>
+
+<p>Starting with the level itself, you will notice from now on that reading and understanding assembly in a fluent fashion is very important. It is just a matter of practice. Here, in Microcorruption, we are working with a <a href="https://en.wikipedia.org/wiki/16-bit#16-bit_architecture">16-bit architecture</a> and we will see its distinctive features, peculiarities.</p>
+
+<p>When you start reading the instructions, the code that will be executed, you may fight yourself somehow lost if you are not used to assembly language. Do not worry, I will guide you throughout all these posts.</p>
+
+<p>The first concept to elucidate is the MSP430 instruction set structure. They follow the pattern <strong><red>operation</red> <yellow>source</yellow>, <purple>destination</purple></strong>. For example, <code class="highlighter-rouge">mov #0x5, r15</code> is moving the hexadecimal number 0x5 into register <code class="highlighter-rouge">r15</code>. This differs from Intel’s operation destination, source.</p>
+
+<p>As always, there is a <blue>main</blue> function that marks our starting point. <em>Well, in fact there are other functions executed before main as __init_stack, __low_level_init and __do_copy_data but that’s none of our concern as of right now.</em></p>
+
+<p>Our main looks like this:</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4438 &lt;main&gt;
+4438:  3150 9cff      add	#0xff9c, sp
+443c:  3f40 a844      mov	#0x44a8 "Enter the password to continue", r15
+4440:  b012 5845      call	#0x4558 &lt;puts&gt;
+4444:  0f41           mov	sp, r15
+4446:  b012 7a44      call	#0x447a &lt;get_password&gt;
+444a:  0f41           mov	sp, r15
+444c:  b012 8444      call	#0x4484 &lt;check_password&gt;
+4450:  0f93           tst	r15
+4452:  0520           jnz	#0x445e &lt;main+0x26&gt;
+4454:  3f40 c744      mov	#0x44c7 "Invalid password; try again.", r15
+4458:  b012 5845      call	#0x4558 &lt;puts&gt;
+445c:  063c           jmp	#0x446a &lt;main+0x32&gt;
+445e:  3f40 e444      mov	#0x44e4 "Access Granted!", r15
+4462:  b012 5845      call	#0x4558 &lt;puts&gt;
+4466:  b012 9c44      call	#0x449c &lt;unlock_door&gt;
+446a:  0f43           clr	r15
+446c:  3150 6400      add	#0x64, sp
+</code></pre></div></div>
+<p>As you can see, instruction at address <code class="highlighter-rouge">0x4446</code> calls <code class="highlighter-rouge">get_password</code> and instruction at <code class="highlighter-rouge">0x444c</code> calls <code class="highlighter-rouge">check_password</code>. Right above each of them, there is <code class="highlighter-rouge">mov sp, r15</code> basically telling us <code class="highlighter-rouge">get_password</code> is storing it at <code class="highlighter-rouge">r15</code> and <code class="highlighter-rouge">check_password</code> is checking it from <code class="highlighter-rouge">r15</code>.</p>
+
+<p><code class="highlighter-rouge">sp</code> stands for <gold>Stack Pointer</gold>. Depending on the architecture it’s implementation may differ but in MSP430’s case it’s the register whose value is always the address of the element on current stack frame top. Again, depending on the architecture, it is called <code class="highlighter-rouge">sp</code>, <code class="highlighter-rouge">esp</code> for <gold>Extended Stack Pointer</gold>, <code class="highlighter-rouge">rip</code> on 64-bit machines, etc… Read more about MSP430 stack pointer <a href="http://www.ti.com/sc/data/msp/databook/chp9.pdf">here</a> <em>(chapter 9.1.2.1)</em> and about general stack pointer <a href="https://en.wikipedia.org/wiki/Stack_register">here</a>. Read more about MSP430 registers <a href="http://mspgcc.sourceforge.net/manual/x82.html">here</a> and about CPU registers (x86 architecture) <a href="https://en.wikibooks.org/wiki/X86_Assembly/X86_Architecture">here</a>.</p>
+
+<p>Right at the instruction at <code class="highlighter-rouge">0x4450</code>, there is <code class="highlighter-rouge">tst r15</code>. <code class="highlighter-rouge">tst</code> stands for <em>test</em> and it is used to widely used to check some value against 0 and as a more efficient alternative to <code class="highlighter-rouge">cmp #0, argument</code>. It operates bitwise AND with the argument(s) and set the registers, also called flags, accordingly without saving the result. In the case of MSP430 microcontroller, <code class="highlighter-rouge">tst r15</code> is basically <strong>r15 AND r15</strong>. Read more about <code class="highlighter-rouge">tst</code> <a href="https://stackoverflow.com/a/44749414">here</a>.</p>
+
+<p>The following instruction is <code class="highlighter-rouge">jnz #0x445e &lt;main+0x26&gt;</code> at <code class="highlighter-rouge">0x4520</code>. <code class="highlighter-rouge">jnz</code> stands for <em>jump if not zero</em>. In this context, not zero refers to the result of the last computed operation. In order to check if it is zero or not, the instruction inspects the flag that was previously modified by <code class="highlighter-rouge">tst</code>, the Zero Flag (ZF). In human language the instruction means <strong><em>if Zero Flag is 0, jump to address <code class="highlighter-rouge">0x445e</code>, otherwise continue</em></strong>. Please note that ZF is set to 1 only when the result is 0. Read more about conditional jumps and zero flag <a href="https://stackoverflow.com/a/14267642">here</a>.</p>
+
+<p>At address <code class="highlighter-rouge">0x445e</code>, previous jump’s destination, we find that the string “Access Granted!” is being moved into register <code class="highlighter-rouge">r15</code>, a call to <code class="highlighter-rouge">puts</code> is being made in order to print it and, finally, a call to <code class="highlighter-rouge">unlock_door</code> that, obviously, unlocks the door and completes the level.</p>
+
+<p>So, the conclusion so far is that in order to solve this level <code class="highlighter-rouge">r15</code> must be different to zero after <code class="highlighter-rouge">check_password</code> call. Let’s inspect <code class="highlighter-rouge">check_password</code>.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4484 &lt;check_password&gt;
+4484:  6e4f           mov.b	@r15, r14
+4486:  1f53           inc	r15
+4488:  1c53           inc	r12
+448a:  0e93           tst	r14
+448c:  fb23           jnz	#0x4484 &lt;check_password+0x0&gt;
+448e:  3c90 0900      cmp	#0x9, r12
+4492:  0224           jeq	#0x4498 &lt;check_password+0x14&gt;
+4494:  0f43           clr	r15
+4496:  3041           ret
+4498:  1f43           mov	#0x1, r15
+449a:  3041           ret
+</code></pre></div></div>
+
+<p>At address <code class="highlighter-rouge">0x4484</code> we have <code class="highlighter-rouge">mov.b	@r15, r14</code>. Let’s split it and see what’s happening. First of all, it is moving one byte. Please notice the instruction suffix <code class="highlighter-rouge">mov</code><strong><red>.b</red></strong>. Read more about MSP430 instruction suffixes <a href="https://www.ti.com/sc/docs/products/micro/msp430/userguid/as_5.pdf">here</a>. The <yellow>source</yellow> is <code class="highlighter-rouge">r15</code> but since there is an <blue>at sign '@'</blue> in front of the register, it doesn’t mean <em>the content of</em> <code class="highlighter-rouge">r15</code>. It actually means to take <code class="highlighter-rouge">r15</code>’s content, treat it as a memory address and retrieve what is at that specific address. The <purple>destination</purple> is <code class="highlighter-rouge">r14</code>. So, in human language it means <strong><em>take the byte at address stored in <code class="highlighter-rouge">r15</code> and save it in <code class="highlighter-rouge">r14</code></em></strong>.</p>
+
+<p>At addresses <code class="highlighter-rouge">0x4486</code>and <code class="highlighter-rouge">0x4488</code> some increments are taking place. <code class="highlighter-rouge">inc</code> takes one single argument and increments it by one saving the result in that very same argument. That is, <code class="highlighter-rouge">inc r15</code> equals to <code class="highlighter-rouge">r15 += 1</code>.</p>
+
+<p>Instruction <code class="highlighter-rouge">0x448a</code> is checking if <code class="highlighter-rouge">r14</code> is zero. <em>Remember <code class="highlighter-rouge">r14</code> is the byte at addres stored in <code class="highlighter-rouge">r15</code></em>. If it is not zero, it jumps back to <code class="highlighter-rouge">0x4484</code>. This is called a loop. <code class="highlighter-rouge">r15</code> keeps incrementing by one and reading char by char our input until it finds a null byte (a byte whose value is zero). At address <code class="highlighter-rouge">0x448e</code> we find a comparison between hexadecimal 9 and content of <code class="highlighter-rouge">r12</code>. What <code class="highlighter-rouge">cmp</code> instruction essentially does is <purple>destination</purple> - <yellow>source</yellow>. In this particular case it means <code class="highlighter-rouge">r12 - 0x9</code>. The result is not stored and operands are not affected, only flags are set accordingly. Read how <code class="highlighter-rouge">cmp</code> works internally <a href="http://www.ti.com/lit/ug/slau144j/slau144j.pdf">here</a> <em>(Page 71)</em>.</p>
+
+<p>Afterwards, at address <code class="highlighter-rouge">0x4492</code> we see a <em>jump if equal</em> <code class="highlighter-rouge">jeq</code> instruction. <code class="highlighter-rouge">jeq</code> checks the ZF (Zero Flag) and if it is set, that is, if it is 1, it jumps to <code class="highlighter-rouge">0x4498</code>. Remember last <code class="highlighter-rouge">cmp</code> instruction because it is the one who sets ZF. At <code class="highlighter-rouge">0x4498</code>, jump’s destination, we have <code class="highlighter-rouge">mov #0x1, r15</code>, which is moving hexadecimal 1 into <code class="highlighter-rouge">r15</code>, and afterwards <code class="highlighter-rouge">ret</code>. If <code class="highlighter-rouge">r12</code> is not equal to 0x9, it clears r15. <code class="highlighter-rouge">clr r15</code> is equivalent to <code class="highlighter-rouge">mov #0x0, r15</code>.</p>
+
+<h3 id="solution">Solution</h3>
+
+<p>After analyzing the code, let us recapitulate and see what the solution shall be. The function that unlocks the door is <code class="highlighter-rouge">unlock_door</code>. It gets called from main at address <code class="highlighter-rouge">0x4466</code>. In order to reach that piece of code, <code class="highlighter-rouge">r15</code> at <code class="highlighter-rouge">0x4450</code> must <strong>not</strong> be zero. The content of <code class="highlighter-rouge">r15</code> is set at inside <code class="highlighter-rouge">check_password</code> that is called at <code class="highlighter-rouge">0x444c</code>. <code class="highlighter-rouge">check_password</code> reads byte per byte <em>(that is, incrementing by one the content of <code class="highlighter-rouge">r15</code> with each loop iteration)</em> starting at <code class="highlighter-rouge">@r15</code>(address where our input is stored) until it finds a null byte. Null byte is <code class="highlighter-rouge">\0</code> and it is used to represent end of character sequence. It is usually called null trailing byte. Read more about null-terminated strings <a href="https://en.wikipedia.org/wiki/Null-terminated_string">here</a>. If the number of bytes read is 0x9, <code class="highlighter-rouge">check_password</code> places 0x1 into <code class="highlighter-rouge">r15</code>, otherwise it places 0x0.</p>
+
+<p>The <yellow>solution</yellow> of the level consists of providing as input whatever 8 characters, or bytes if you input it as hexadecimal. For example, “AAAABBBB” or “password”.</p>
+
+<p align="center">
+<img src="/images/microcorruption-tutorial-solved.png" />
+</p>
+
+<h3 id="recap">Recap</h3>
+
+<p>In this level we’ve learnt some of the basic commands of Microcorruption’s embedded debugger, some peculiarities about MSP430’s instruction set and the null terminated byte string.</p>
+
+<h2 id="more-levels">More levels</h2>
+<ul>
+  <li>Click <a href="/microcorruption/new-orleans">here</a> to see next level (New Orleans).</li>
+  <li>Click <a href="/microcorruption">here</a> to see levels index.</li>
+</ul>
+
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/microcorruption/tutorial.html";
+      this.page.identifier = "/microcorruption/tutorial.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

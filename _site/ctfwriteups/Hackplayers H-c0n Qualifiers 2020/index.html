@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/CTF/h-c0n/2020/hc0n2019logo.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>Hackplayers h-c0n CTF Qualifiers 2020 | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="Hackplayers h-c0n CTF Qualifiers 2020" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="H-c0n Hackplayers Conference is a nice security conference held in Spain. Here are our writeups for the solved challenges." />
+<meta property="og:description" content="H-c0n Hackplayers Conference is a nice security conference held in Spain. Here are our writeups for the solved challenges." />
+<link rel="canonical" href="http://localhost:4000/ctfwriteups/Hackplayers%20H-c0n%20Qualifiers%202020/" />
+<meta property="og:url" content="http://localhost:4000/ctfwriteups/Hackplayers%20H-c0n%20Qualifiers%202020/" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/CTF/h-c0n/2020/hc0n2019logo.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2020-01-19T00:00:00+01:00" />
+<script type="application/ld+json">
+{"description":"H-c0n Hackplayers Conference is a nice security conference held in Spain. Here are our writeups for the solved challenges.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/ctfwriteups/Hackplayers%20H-c0n%20Qualifiers%202020/","image":"http://localhost:4000/images/CTF/h-c0n/2020/hc0n2019logo.png","headline":"Hackplayers h-c0n CTF Qualifiers 2020","dateModified":"2020-01-19T00:00:00+01:00","datePublished":"2020-01-19T00:00:00+01:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/ctfwriteups/Hackplayers%20H-c0n%20Qualifiers%202020/"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">Hackplayers h-c0n CTF Qualifiers 2020</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 19 Jan 2020. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/writeup"><nobr>writeup</nobr></a>
+                
+                  
+                  <a href="/tags/h-c0n"><nobr>h-c0n</nobr></a>
+                
+                  
+                  <a href="/tags/hackplayers"><nobr>hackplayers</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p align="center">
+  <img src="/images/CTF/h-c0n/2020/hc0n2019logo.png" width="400" />
+</p>
+
+<p>Main event page: <a href="https://www.h-c0n.com/p/home.html">https://www.h-c0n.com/p/home.html</a><br />
+Main CTF page: <a href="https://www.h-c0n.com/p/ctf.html">https://www.h-c0n.com/p/ctf.html</a></p>
+
+<p>H-c0n Hackplayers Conference is a nice security conference held in Spain and this time some friends and I participated in their online CTF Qualifier (January 2020). I participated in a three-members team alongside Alhuerthor and <a href="https://twitter.com/DavidHunter98">@DavidHunter98</a>. There were a total of 268 players, 149 registered teams and 73 teams that solved at least one challenge. We ended up in 11th position and learned a lot. I’m eager for the next live CTF we can get into and we are slowly building the addiction to them :)<br />
+Congratulations to the top 6 teams that managed to qualify for the finals. Good luck!</p>
+
+<p align="center">
+  <img src="/images/CTF/h-c0n/2020/scoreboard.png" width="700" />
+</p>
+
+<p>The CTF had several challenges in various categories such as reversing, binary exploiting, steganography, cryptography, radio, boot2root and forensics. The challs we managed to solve are:</p>
+
+<ul>
+  <li>Weird Sanity Check (Welcome challenge)</li>
+  <li>Kojo No Mai (Crypto)</li>
+  <li>Baby Malicious (Forensic)</li>
+  <li>Ok, I got this (Radio)</li>
+  <li>Samurai (Stego)</li>
+  <li>User flag and Machine flag (Boot2Root)</li>
+  <li>Modulated secret (Radio)</li>
+</ul>
+
+<h2 id="weird-sanity-check-welcome">Weird Sanity Check (Welcome)</h2>
+<blockquote>
+  <p>Welcome to h-c0n qualifier CTF 2020!<br />
+Each flag will follow the format “H-c0n{“ + MD5 + “}”.<br />
+Here is your weird welcome flag:</p>
+</blockquote>
+
+<p>This challenge was all about inspecting the source code of its description window. Hidden as a comment there was a very large and strange text.</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>FMVSWKZLFMVSWKZLLM7CWPRLFMVT4KZLFMVSWKZLHYVSWKZLFMVSWKZLFM6DYPB4FVOT4PR6FMVS4PBLFMVSWKZLFMVSWKZLFMVSWKZOHY7C2LR4HQVSWKZOHY7CWKZLFMVSWKZLFMVSWLRLFMVSWKZLFMVSWKZLFMVS4PB4FMVSWKZLFMVSWLRNFUWS2LJOFUXC2LRLFMVSWKZLFMXD4KZLFMVSWKZLFMVSWKZLFMVSWKZLFMVSWKZLFMVSWLRLFMXDYLJNFUWS2LRLFY7C4PBNFUWS4KZLFMVSWKZLFYWS2LJNFUXCWLR6FY6C2LJOFMVSWKZOFMXCWLRNFUWS2LJNFUXD4KZLFMXC2LR4FMVSWLR6FUWS2LRLFMXCWLR4FMVSWKZLFYWS2LJNFUWS2LJOFMVSWKZLFMVS4PROFY6C2LJNFUXD4PRLFMXA====
+</code></pre></div></div>
+<p>It definitely looks like base64 but it is not. It’s actually base32. To decode it we can use whatever online tool like <a href="https://www.dcode.fr/base-32-encoding">this one</a>.<br />
+The decoded result is a combination of <code class="highlighter-rouge">+</code>, <code class="highlighter-rouge">.</code>, <code class="highlighter-rouge">[</code>, <code class="highlighter-rouge">]</code>, <code class="highlighter-rouge">-</code>. <code class="highlighter-rouge">&gt;</code> and <code class="highlighter-rouge">&lt;</code>.</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>++++++++++[&gt;+&gt;+++&gt;+++++++&gt;++++++++++&lt;&lt;&lt;&lt;-]&gt;&gt;&gt;++.&lt;+++++++++++++++.&gt;&gt;-.&lt;&lt;+++.&gt;&gt;+++++++++++.+++++++++++++.&lt;&lt;++++++++.-----.-.-.+++++++.&gt;+++++++++++++++++++++++++.++.&lt;-----.+.&gt;.&lt;---.+++++++.-----.+.&gt;.&lt;--.++++.+.+.-------.&gt;+++.-.&lt;+++.&gt;---.++.+.&lt;+++++.--------.+++++++.&gt;..&lt;----.&gt;&gt;++.���s
+</code></pre></div></div>
+
+<p>This code is easily recognizable, it is <a href="https://en.wikipedia.org/wiki/Brainfuck">Brainfuck</a>. There are a lot of online brainfuck interpreters like <a href="https://copy.sh/brainfuck/">this one</a>.</p>
+
+<p>Executing the brainfuck code prints the flag:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>H-c0n{83218ac34c1834c26781fe4bde918ee4}
+</code></pre></div></div>
+
+<h2 id="kojo-no-mai-crypto">Kojo No Mai (Crypto)</h2>
+<blockquote>
+  <p>Prunus Incisa “Kojo No Mai” is the Japanese name for a dwarf or bonsai cherry. Although small things can be precious it is not a good idea to use them in cryptography … cause usually with a small key it is easier to break the encryption, right?</p>
+</blockquote>
+
+<p>In this challenge we had to download a file whose content was:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>-----BEGIN PUBLIC KEY-----
+MCwwDQYJKoZIhvcNAQEBBQADGwAwGAIRAOSpZLB7VXE7iZA72YTS85UCAwEAAQ==
+-----END PUBLIC KEY-----
+
+XnZvSmNqZqz+N5LL+ec6XA==
+k4TD9AHouSlxdn97PXfmOg==
+FhHp7W1orCt78mlz5PNGBQ==
+a5FPpzeDX29qOriH2kS64A==
+XCWOYhWFC6v3wa3qM58v5g==
+qlLYhsaMWbOvCXddqsQ/pA==
+i1jClSfyTf8XLiT57Su6IQ==
+DZbTy4vMKW0WqjrD7CspMg==
+</code></pre></div></div>
+
+<p>As we can see there is a public key and what looks like several b64 encoded ciphertexts. We know they are different messages because each b64 encrypted message ends with <code class="highlighter-rouge">==</code>. If we try to decode one of them the result is incomprehensible since the message is encrypted.</p>
+
+<p>Information about the public key can be retrieved using <code class="highlighter-rouge">openssl</code>:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openssl -rsa -pubin -in kojonomai.txt -text -noout
+</code></pre></div></div>
+<p><img src="/images/CTF/h-c0n/2020/openssl_rsa_1.png" alt="" /></p>
+
+<p>We next placed the public key in its own file and tried to break it with the almighty <a href="https://github.com/Ganapati/RsaCtfTool">RsaCtfTool</a>. Launching the tool does indeed break/factor the public key and we can obtain a corresponding private key. Turns out the modulus was already factored and it’s posted at <a href="http://factordb.com/">factordb</a>.</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>RsaCtfTool.py --publickey publick_key.key --verbose --private
+</code></pre></div></div>
+<p><img src="/images/CTF/h-c0n/2020/rsactf_1.png" alt="" /></p>
+
+<p>We export the private key to a file so we can use it to obtain the plaintexts. In order to decipher the ciphertexts you can use either <code class="highlighter-rouge">openssl rsautl</code> or <code class="highlighter-rouge">RsaCtfTool</code>. We used <code class="highlighter-rouge">openssl rsault</code> wit the following command:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openssl rsautl -decrypt -in cipher -out plaintext -inkey private_key
+</code></pre></div></div>
+<p>Please note that <em>cipher</em> in the previous command is a file containing a single ciphertext from the original provided file. The command outputs an RSA operation error because the <em><red>data is greater than the mod len</red></em>.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/rsactf_2.png" alt="" /></p>
+
+<p>This happens because the message is too long and in order to suppress this error we must provide the input as bytes and not as base64. You can read more about this error and find the solution <a href="https://stackoverflow.com/questions/23205592/openssl-data-greater-than-mod-len">here</a>.<br />
+In order to do so we have to simply base64 decode the ciphertext. We can use the Kali preinstalled <code class="highlighter-rouge">base64</code> tool.
+<code class="highlighter-rouge">cat cipher | base64 -d &gt; rawcipher</code>
+Now, when trying again to decrypt it using the private RSA key:</p>
+
+<p><img src="/images/CTF/h-c0n/2020/rsactf_3.png" alt="" /></p>
+
+<p>We get the first characters of the flag. This means the flag was split across the ciphertext we were originally given. So we base64 decode every single ciphertext and then decrypt them with the private RSA key, one by one. When reading all the resulting files we get the flag:</p>
+
+<p><img src="/images/CTF/h-c0n/2020/rsactf_4.png" alt="" /></p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>H-c0n{1aa36c2eb49a2f427e57c715bda839e6}
+</code></pre></div></div>
+
+<h2 id="baby-malicious-forensic">Baby Malicious (Forensic)</h2>
+<blockquote>
+  <p>You are in a forensic department, there is an aggressive malware campaign and your colleagues in the Incident Management department have sent you the following obfuscated macro to analyze.</p>
+</blockquote>
+
+<p>In this challenge the downloaded file is an obfuscated <a href="https://en.wikipedia.org/wiki/Visual_Basic_for_Applications">VBA</a> (Visual Basic for Applications). There are different tools that can analyze VBA files but we root for <a href="https://github.com/decalage2/ViperMonkey">ViperMonkey</a>. <em>(oletools are also very effective)</em></p>
+
+<p>ViperMonkey prints out the following analysis results:</p>
+
+<p><img src="/images/CTF/h-c0n/2020/baby_malicious_1.png" alt="" /></p>
+
+<p>So the script is opening a Shell and downloading something from https://bit.ly/2NgCC0O. It’s also important to keep in mind the author’s debug print: <code class="highlighter-rouge">BPStegano with SALCHICHON</code>.</p>
+
+<p>The link downloads an image called <em>whereisyourgod.png</em>:<br />
+<img src="/images/CTF/h-c0n/2020/whereisyourgod.png" alt="" /></p>
+
+<p>Using <code class="highlighter-rouge">binwalk</code> to find possible hidden files within it had no positive results. The next thing we did was use the author’s hint about <a href="https://github.com/TapanSoni/BPStegano">BPStegano</a>.</p>
+
+<p>Once BPStegano is installed we execute it and try to extract the secret from the image using <code class="highlighter-rouge">SALCHICHON</code> as password.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/baby_malicious_2.png" alt="" />
+<img src="/images/CTF/h-c0n/2020/baby_malicious_3.png" alt="" /></p>
+
+<p>The tool successfully extracts the hidden message. The flag is:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>H-c0n{5619b327cc5ecce85a7fc99a14a6c5c5}
+</code></pre></div></div>
+
+<h2 id="ok-i-got-this-radio">Ok, I got this (Radio)</h2>
+<blockquote>
+  <p>We have seen a boy with an antenna next to the garage door. In one of his hands it seemed to have a yardstick one. Can you help us find out what the boy was trying to send?</p>
+</blockquote>
+
+<p>Props to <a href="https://twitter.com/ManuSanchez54">Kashmir54</a> for giving us a helping hand with this one!</p>
+
+<p>In this challenge we were given a .wav file. The first thing we did (s<em>after analyzing the .wav file with tools like <code class="highlighter-rouge">file</code>, <code class="highlighter-rouge">binwalk</code>, etc…</em>) was opening it with <a href="https://www.audacityteam.org/">Audacity</a> and try to play it. 
+<em><red>Playing the sound resulted in an insta RIP for our ears, even though we were prepared for it and lowered system's volume.</red></em></p>
+
+<p>Timeline of Audacity:<br />
+<img src="/images/CTF/h-c0n/2020/radio1_1.png" alt="" /></p>
+
+<p>Reproducing the file results in an unintelligible high-pitched noise. Nevertheless, zooming in the sound graph is pretty elucidating/enlightening.</p>
+
+<p>Zoomed-in timeline of Audacity:<br />
+<img src="/images/CTF/h-c0n/2020/radio1_2.png" alt="" /></p>
+
+<p>We can clearly see the high and low notes. So we thought this could be a representation of zeros <code class="highlighter-rouge">0</code> and ones <code class="highlighter-rouge">1</code> i.e. crafting the resultant file on a bit basis.</p>
+
+<p>In order to analyze the .wav and extract all the bits we used Python and two modules: <a href="https://pypi.org/project/wavefile/">wavefile</a> and <a href="https://pypi.org/project/BitVector/">BitVector</a>. <a href="https://stackoverflow.com/questions/2060628/reading-wav-files-in-python">Here</a> you can find some examples of wavefile usage and how to obtain sound parameters like frequencies, number of frames, etc…</p>
+
+<p>We measured the minimum length of the higher notes and it turns out to be <yellow>739</yellow> frames. So we assumed each bit is 739 frames long. We tried then writing to a file a 1 bit whenever there is a high freq note and a 0 bit whenever there is a low freq one. <em>(The frequencies are high: 0.984375 and low: -0.0078125)</em>. The resultant file was useless. We then tried to invert the bits, a 0 for the high freq and a 1 for the low freq. The resultant file was rubbish. Next we took into account the length of the high freq sounds <em>(note how the lower ones are always the same length)</em>. We then tried the same thing but now counting the actual frames and applying modulus 739 <code class="highlighter-rouge">% 739</code> so whenever the high freq note is longer than 739 it should write 2 or more bits. We tried with 1 as high and 0 as low and vice versa, both resultant files were useless.</p>
+
+<p>Then we want back to researching and found a <a href="https://leonjza.github.io/blog/2016/10/02/reverse-engineering-static-key-remotes-with-gnuradio-and-rfcat/">post</a> that explains how to reverse engineer some SDR (Software Defined Radio) captures and, luckily enough, the author <a href="https://twitter.com/leonjza">Leonjza</a> used a Yardstick One transceiver to capture the data just like the description of this challenge.</p>
+
+<p>Reading the writeup we understood that only high freq notes must be taken into account and their representation, as stated by the post, is the following one:</p>
+
+<p><img src="/images/CTF/h-c0n/2020/radio1_3.png" alt="" /></p>
+
+<p>We then measured again high values and understood that the <strong>short high freq notes are 739 frames long</strong> and the <strong>long high freq are three times as long, 2217 frames</strong>. With this information in mind, we implemented an algorithm that counts the number of consecutive high freq (0.984375) frames/bits and writes to a file a 0 bit whenever there are 2217 consecutive frames (long) and a 1 bit whenever there are 739 consecutive frames (short), according to the image and the post. The resultant file was, once again, useless. We then <strong><gold>inverted the bits</gold></strong>, a 0 bit for the short high freqs and a 1 bit for the long high freqs. The resultant file was, surprisingly, useful!</p>
+
+<p>In the following image you can see the bits output after analyzing the recording.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/radio1_4.png" alt="" /></p>
+
+<p>We wrote it to a file called <code class="highlighter-rouge">bogus_file</code> with Python’s <code class="highlighter-rouge">BitVector</code> and printed the contents of the file:</p>
+
+<p><img src="/images/CTF/h-c0n/2020/radio1_5.png" alt="" />
+<img src="/images/CTF/h-c0n/2020/radio1_6.png" alt="" /></p>
+
+<p>The flag is:<br />
+<code class="highlighter-rouge">H-c0n{2326cf36b8473d611d449f117d09399f}</code></p>
+
+<p>This is the Python script we used to analyze the .wav file and get the flag.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/usr/bin/python3</span>
+<span class="c">#RazviOverflow</span>
+
+<span class="kn">import</span> <span class="nn">wavefile</span>
+<span class="kn">import</span> <span class="nn">sys</span>
+<span class="kn">import</span> <span class="nn">BitVector</span>
+
+<span class="k">def</span> <span class="nf">wav_to_binary</span><span class="p">(</span><span class="n">filename</span> <span class="o">=</span> <span class="s">'file1.wav'</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">wavefile</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
+    <span class="k">print</span><span class="p">(</span><span class="s">"PRINTED: "</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="s">"LENGTH: "</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span> <span class="s">"FIRST:"</span><span class="p">,</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="s">"SECOND:"</span><span class="p">,</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">bits_list</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])):</span>
+    	<span class="k">if</span><span class="p">(</span><span class="n">index</span> <span class="o">==</span> <span class="nb">len</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span><span class="o">-</span><span class="mi">1</span><span class="p">):</span>
+    		<span class="k">break</span>
+
+    	<span class="c"># Higher than zero means a high freq frame </span>
+    	<span class="c"># (lower freq frames are negative, barely but sill)</span>
+    	<span class="k">if</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span> 
+    		<span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+	    	<span class="k">if</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="n">index</span><span class="p">]</span> <span class="o">!=</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="n">index</span><span class="o">+</span><span class="mi">1</span><span class="p">]):</span>
+	    		<span class="k">if</span><span class="p">(</span><span class="n">count</span> <span class="o">&gt;</span> <span class="mi">739</span><span class="p">):</span> <span class="c"># LONG = 1</span>
+	    			<span class="n">bits_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s">"1"</span><span class="p">)</span>
+	    		<span class="k">else</span><span class="p">:</span> <span class="c"># SHORT = 0</span>
+	    			<span class="n">bits_list</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s">"0"</span><span class="p">)</span>
+	    		<span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">print</span><span class="p">(</span><span class="s">"String length:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">string</span><span class="p">),</span><span class="s">"</span><span class="se">\n</span><span class="s">Contents:"</span><span class="p">,</span> <span class="n">string</span><span class="p">)</span>
+    <span class="n">bv</span> <span class="o">=</span> <span class="n">BitVector</span><span class="o">.</span><span class="n">BitVector</span><span class="p">(</span><span class="n">bitstring</span> <span class="o">=</span> <span class="n">string</span><span class="p">)</span>
+    <span class="n">FILEOUT</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s">"bogus_file"</span><span class="p">,</span> <span class="s">"wb"</span><span class="p">)</span>
+    <span class="n">bv</span><span class="o">.</span><span class="n">write_to_file</span><span class="p">(</span><span class="n">FILEOUT</span><span class="p">)</span>
+    <span class="n">FILEOUT</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+    <span class="k">return</span> <span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+
+<span class="n">signal</span> <span class="o">=</span> <span class="n">wav_to_binary</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+<span class="k">print</span><span class="p">(</span><span class="s">"read "</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">signal</span><span class="p">))</span><span class="o">+</span><span class="s">" frames"</span><span class="p">)</span>
+<span class="k">print</span><span class="p">(</span><span class="s">"in the range "</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">signal</span><span class="p">))</span><span class="o">+</span><span class="s">" to "</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">signal</span><span class="p">)))</span>
+</code></pre></div></div>
+
+<h3 id="please-keep-in-mind">Please keep in mind:</h3>
+
+<p>At the time we found Leonjza’s post that helped us solve the challenge there was a important typo. The bit values he posted are inverted, that is, <strong>SHORT is 0</strong> and <strong>LONG is 1</strong>.</p>
+
+<p>After solving the challenge with our own script, we found that Leonjza developed a tool for this task and he mentioned it at the end of his post. The tool is called <a href="https://github.com/leonjza/ooktools">oktools</a> and can automatically analyze the .wav file and give the same output that we managed to get, but it does automatically and fully transparent to the user. We did it the hard way but we learned quite a few things!</p>
+
+<p><img src="/images/CTF/h-c0n/2020/radio1_7.png" alt="" /></p>
+
+<h2 id="samurai-stego">Samurai (Stego)</h2>
+<blockquote>
+  <p>“The general who is skilled in defense hides in the most secret recesses of the earth”
+Sun Tzu’s Art of War</p>
+</blockquote>
+
+<p>In this callenge we’re given a image called <code class="highlighter-rouge">samurai.png</code>:<br />
+<img src="/images/CTF/h-c0n/2020/samurai_1.png" alt="" /></p>
+
+<p>After analyzing the .png file with <code class="highlighter-rouge">binwalk</code> or <code class="highlighter-rouge">foremost</code> we found that it has a .zip file hidden within it. After extracting the zip file <em>(called 27552.zip)</em> and decompressing it, there was a .wav file called wind.wav. We opened the file but this time with <a href="https://www.sonicvisualiser.org/">Sonic Visualizer</a>. When playing the .wav file it looks just like repetitive noise but lightly different toward the middle. That’s how it looks in Sonic Visualizer:</p>
+
+<p><img src="/images/CTF/h-c0n/2020/samurai_2.png" alt="" /></p>
+
+<p>Inspecting the frequency spectrogram (Pane -&gt; Add peak frequency spectrogram) gives us the h-c0n logo and the word <code class="highlighter-rouge">SHINOBI</code>.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/samurai_3.png" alt="" /></p>
+
+<p>You can also inspect the spectrogram with Audacity but the results are not as clear as with Sonic Visualizer.</p>
+
+<p>After obtaining the word SHINOBI we tried several things in order to continue toward the flag. Using <code class="highlighter-rouge">exiftool</code> we are able to read the metadata of a given file. There’s the output of samurai.png:</p>
+
+<p><img src="/images/CTF/h-c0n/2020/samurai_4.png" alt="" /></p>
+
+<p>Nothing strange except the author’s name. At first we thought it was a troll random string but googling it turns out it’s an actual person and has his/her own git repo! In the repo there are several tools and one of them is called <a href="https://github.com/dhsdshdhk/stegpy">stegpy</a> and is used to encode or retrieve information from images and audio files through steganography.</p>
+
+<p>We installed it and using <code class="highlighter-rouge">SHINOBI</code> as password we managed to get the flag:</p>
+
+<p><img src="/images/CTF/h-c0n/2020/samurai_5.png" alt="" /></p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>H-c0n{3899dcbab79f92af727c2190bbd8abc5}
+</code></pre></div></div>
+
+<h2 id="user-flag-and-machine-flag-boot2root">User Flag and Machine Flag (Boot2Root)</h2>
+
+<p>Unfortunately I cannot give full details about this challene (getting the user flag and root flag) because the computers to compromise were shut down once the qualifier ended. Anyways, I’ll write down details about what we did.</p>
+
+<p>We were a link to a page with <a href="https://www.cmsmadesimple.org/">CMSMS</a> ver 2.2.5 installed. After researching a bit we found out that CMSMS prior to version 2.2.10 has a SQL Injection vulnerability that allows to obtain admin credentials. We used <a href="https://packetstormsecurity.com/files/152356/CMS-Made-Simple-SQL-Injection.html">this script</a> from Packet Storm Security in order to obtain the credentials. The script can get the hash of the password but if you want to actually crack it you must provide a wordlist. We used the famous and all powerful <a href="https://www.kaggle.com/wjburns/common-password-list-rockyoutxt">Rockyou</a>. After executing the script and providing rockyou as wordlist we are given the admin credentials.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_1.png" alt="" /></p>
+
+<p>We can nos access the content manager CMSMS with user: <code class="highlighter-rouge">admin</code> and password: <code class="highlighter-rouge">lalala</code>. Once inside the content manager there are a lot of options and actions the admin can do. After playing around a bit we found out the one that we are looking for is the content manager.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_2.png" alt="" /></p>
+
+<p>In the content file manager the admin can inspect, edit, upload, copy, rename, etc… files uploaded to the server.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_3.png" alt="" /></p>
+
+<p>After several tests we found that renaming existing files is not possible but it is possible to copy alrady existing files and give the copy a specific name. Furthermore, inspecting the alrady existing files we noticed that <code class="highlighter-rouge">cmsmsrce.txt</code> <em>(that could stand for CMSMS Remote Code Execution)</em> contains a PHP script that simply reads the <code class="highlighter-rouge">cmd</code> parameter of the URL.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_4.png" alt="" /></p>
+
+<p>We decided then to copy the file using the content file manager and rename the copy as <code class="highlighter-rouge">script.php</code>. We can now use this URL to execute remote bash commmands on the server that’s hosting CMSMS in the form os <code class="highlighter-rouge">url.com/script.php?cmd=bash_command</code>. Using this ineffective form of bash terminal, we were able to discover the directories and its contents.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_5.png" alt="" /></p>
+
+<p>The directory <code class="highlighter-rouge">/home/prequal/backups</code> caught our attention since it contained a public and a private RSA keys. We copied the keys to /var/html/www so we could see them in CMSMS content file manager. We then copied the contents of the private key file to our local systems and tried to ssh to the remote computer with it. We assume the user shares the name with the directory: <code class="highlighter-rouge">prequal</code></p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_6.png" alt="" /></p>
+
+<p>Unfortunately to establish the connection a passphrase or password is required. In order to crack it we used John The Ripper. First we convert the RSA private key to a format understandable by John. In order to do so, <code class="highlighter-rouge">ssh2john.py</code> must be used.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>python /usr/share/john/ssh2john.py id_rsa &gt; id_rsa_hash
+</code></pre></div></div>
+
+<p>Then we bruteforced the passphrase with the same <code class="highlighter-rouge">rockyou</code> dictionary used before.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>john --wordlist="/usr/share/wordlists/rockyou.txt" id_rsa_hash
+</code></pre></div></div>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_7.png" alt="" /></p>
+
+<p>The password is <code class="highlighter-rouge">12345678</code>. We can successfully connect to the server.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_8.png" alt="" /></p>
+
+<p>The user flag is:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>H-c0n{3ab7568bdae26ac11f6b9e14cad546f9}
+</code></pre></div></div>
+
+<p>Now, in order to obtain root flag we looked the entire system (wherever the user prequal had permission) for files with read or write privileges for the user prequal. We used tools like <code class="highlighter-rouge">linenum</code>, <code class="highlighter-rouge">linuxprivchecker</code> or <code class="highlighter-rouge">linux smart enumeration</code> but got no interesting info. However, we discovered that the directory <code class="highlighter-rouge">/var/backups</code> contained a shadow.bak.1 file that had indeed read permissions for the user prequal.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_9.png" alt="" />
+<img src="/images/CTF/h-c0n/2020/boot2root_10.png" alt="" /></p>
+
+<p>That’s very useful information and a hash of the root user password that we can try to crack, once again bruteforcing. In order to crack the root hash from the shadow backup we used <a href="https://hashcat.net/hashcat/">Hashcat</a>. After trying rockyou dictionary (quite a few minutes) we had no candidate for the password. We tried another very well known dictionary, <code class="highlighter-rouge">credentials</code> from <a href="https://github.com/danielmiessler/SecLists/tree/master/Passwords/Common-Credentials">Sec Lists</a> <em>(the top 1 million credentials)</em></p>
+
+<p>Using Hashcat we were able to crack the password in 26 minutes (using a kali VM). You can find a tutorial on how to crack hashes with Hashcat <a href="https://samsclass.info/123/proj10/p12-hashcat.htm">here</a> and <a href="https://null-byte.wonderhowto.com/how-to/crack-shadow-hashes-after-getting-root-linux-system-0186386/">here</a>.</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>hashcat -m 1800 -a 0 -o cracked hash ~/Downloads/10-million-password-list-top-1000000.txt -O --force
+</code></pre></div></div>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_11.png" alt="" /></p>
+
+<p>The password for the user root is <code class="highlighter-rouge">lp0520</code>. We can now <code class="highlighter-rouge">substitute user (su)</code> root and try the password out.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/boot2root_12.png" alt="" /></p>
+
+<p>It works. We can then inspect the /root directory and read the flag. The root flag is:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>H-c0n{5a9136f587379fbf8bb8eab0d89080e0}
+</code></pre></div></div>
+
+<h2 id="modulated-secret-radio">Modulated secret (Radio)</h2>
+<blockquote>
+  <p>A radio amateur has approached us, very worried, saying that he has been able to capture a broadcast in which a secret was being shared. He had to leave because he had a jumping competition, so he sent us the capture of the broadcast. Can you help us recover the secret?<br />
+DOWNLOAD: https://drive.google.com/open?id=1evWfrTqZ4U1rY47dLcwz9kRnhybq1o6A<br />
+NOTE: This challenge has a case insensitive flag.</p>
+</blockquote>
+
+<p>In this challenge we are given a huge file called <code class="highlighter-rouge">damn</code> that looks like some kind of raw data since it has no metadata. Tools like <code class="highlighter-rouge">file</code>, <code class="highlighter-rouge">binwalk</code> or <code class="highlighter-rouge">exiftool</code> gave no useful output.</p>
+
+<p>We tried opening it with Sonic Visualizer and we couldn’t import the file. We tried Audacity and, even though it opens the file, looking at the time graph or the spectogram was useless. Finally, we tried to read it with <a href="http://gqrx.dk/">gqrx-sdr</a>. Gqrx’s GUI is not very intuitive (in my opinion) but we could open the file.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/radio2_1.png" alt="" /></p>
+
+<p>After opening the file, we played around with the parameters and modulated the frequency (AM) until something understandable was playing.</p>
+
+<p><img src="/images/CTF/h-c0n/2020/radio2_2.png" alt="" /></p>
+
+<p>The flag was voice-dictated and it was split among 3 different frequencies. Hearing each chunk of the flag with the proper frequency allowed us to compose the flag.</p>
+
+<p>The flag is:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>h-c0n{4ed54c18599748c654f614806a645832}
+</code></pre></div></div>
+
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/ctfwriteups/Hackplayers%20H-c0n%20Qualifiers%202020/index.html";
+      this.page.identifier = "/ctfwriteups/Hackplayers%20H-c0n%20Qualifiers%202020/index.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

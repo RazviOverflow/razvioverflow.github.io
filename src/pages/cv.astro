@@ -1,0 +1,248 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import {
+  SITE,
+  SOCIAL_LINKS,
+  EXPERIENCE,
+  EDUCATION,
+  SKILLS,
+  ACADEMIC_SERVICE,
+} from '../data/profile';
+
+const toc = [
+  { id: 'profile', label: 'Profile' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Technical Skills' },
+  { id: 'service', label: 'Academic Service' },
+];
+---
+
+<BaseLayout
+  title="CV & About"
+  description={`Curriculum Vitae of ${SITE.fullName} (${SITE.handle}): Malware Analyst at Group-IB, Ph.D. in Cybersecurity, Reverse Engineering and Behavioral Detection Researcher.`}
+  wide={true}
+>
+  <div class="grid gap-10 lg:grid-cols-[minmax(0,1fr)_210px]">
+    <!-- Main Column -->
+    <div class="min-w-0">
+      <!-- Header + Dual PDF Downloads -->
+      <section class="pb-8 border-b border-[var(--border)]">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)]">Curriculum Vitae</p>
+            <h1 class="mt-1 text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+              {SITE.fullName}
+            </h1>
+            <p class="mt-2 text-base text-[var(--text-muted)]">
+              {SITE.role} · {SITE.location}
+            </p>
+          </div>
+
+          <!-- Audience-labeled PDF downloads -->
+          <div class="flex flex-wrap gap-3">
+            <a
+              href="/cv/Razvan_Raducu_Resume_1page.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--accent)] text-white dark:text-slate-950 hover:bg-[var(--accent-hover)] transition-colors"
+            >
+              <Icons name="download" class="w-4 h-4" />
+              <span>Resume (1-Page PDF)</span>
+            </a>
+            <a
+              href="/cv/Razvan_Raducu_CV_2page.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            >
+              <Icons name="download" class="w-4 h-4" />
+              <span>Full CV (2-Page PDF)</span>
+            </a>
+          </div>
+        </div>
+
+        <p class="mt-4 text-xs text-[var(--text-subtle)]">
+          Need a quick industry overview? Grab the <strong>1-page Resume</strong>. Looking for full publications, open-source artifacts, and research history? Grab the <strong>2-page Full CV</strong>.
+        </p>
+
+        <div class="mt-5 flex flex-wrap gap-2">
+          {SOCIAL_LINKS.map((link) => (
+            <a
+              href={link.url}
+              target={link.url.startsWith('http') ? '_blank' : undefined}
+              rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-[var(--surface)] text-[var(--text-muted)] border border-[var(--border)] hover:text-[var(--accent)] hover:border-[var(--accent)]/50 transition-colors"
+            >
+              <Icons name={link.icon} class="w-3.5 h-3.5" />
+              <span>{link.label}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Profile -->
+      <section id="profile" class="py-8 border-b border-[var(--border)] scroll-mt-20">
+        <h2 class="text-xl font-bold text-[var(--text)] mb-3">Profile</h2>
+        <p class="text-[var(--text-muted)] leading-relaxed">{SITE.bioFull}</p>
+      </section>
+
+      <!-- Experience Timeline -->
+      <section id="experience" class="py-8 border-b border-[var(--border)] scroll-mt-20">
+        <h2 class="text-xl font-bold text-[var(--text)] mb-6">Professional & Research Experience</h2>
+        <div class="space-y-6">
+          {EXPERIENCE.map((exp) => (
+            <div class="card p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+                <div>
+                  <h3 class="text-lg font-semibold text-[var(--text)] flex flex-wrap items-center gap-2">
+                    <span>{exp.role}</span>
+                    {exp.current && (
+                      <span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-[var(--emerald-soft)] text-[var(--emerald)]">
+                        Current
+                      </span>
+                    )}
+                  </h3>
+                  <p class="mt-1 flex flex-wrap items-center gap-2 text-sm">
+                    <span class="px-2 py-0.5 rounded-md font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30">
+                      {exp.company}
+                    </span>
+                    <span class="text-[var(--text-subtle)] text-xs font-mono">{exp.location}</span>
+                  </p>
+                </div>
+                <span class="text-xs font-mono text-[var(--text-subtle)] shrink-0">{exp.period}</span>
+              </div>
+
+              <ul class="mt-4 space-y-2 text-sm text-[var(--text-muted)] leading-relaxed list-disc pl-5">
+                {exp.bullets.map((b) => (
+                  <li>{b}</li>
+                ))}
+              </ul>
+
+              {exp.links && exp.links.length > 0 && (
+                <div class="mt-4 pt-3 border-t border-[var(--border)] flex flex-wrap gap-2">
+                  {exp.links.map((l) => (
+                    <a
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text)] hover:text-[var(--accent)] border border-[var(--border)] transition-colors"
+                    >
+                      <span>{l.label}</span>
+                      <Icons name="external" class="w-3 h-3" />
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section id="education" class="py-8 border-b border-[var(--border)] scroll-mt-20">
+        <h2 class="text-xl font-bold text-[var(--text)] mb-5">Education</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {EDUCATION.map((edu) => (
+            <div class="card p-5 flex flex-col justify-between gap-3">
+              <div>
+                <span class="text-xs font-mono text-[var(--accent)]">{edu.year}</span>
+                <h3 class="mt-1 text-base font-semibold text-[var(--text)]">{edu.degree}</h3>
+                <p class="text-sm text-[var(--text-muted)] mt-0.5">{edu.institution}</p>
+                <p class="text-xs text-[var(--text-subtle)]">{edu.location}</p>
+              </div>
+              {(edu.detail || (edu.links && edu.links.length > 0)) && (
+                <div class="pt-2.5 border-t border-[var(--border)] space-y-2">
+                  {edu.detail && (
+                    <p class="text-xs text-[var(--text-muted)] leading-relaxed">{edu.detail}</p>
+                  )}
+                  {edu.links && edu.links.length > 0 && (
+                    <div class="flex flex-wrap gap-1.5">
+                      {edu.links.map((l) => (
+                        <a
+                          href={l.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-mono bg-[var(--surface-subtle)] text-[var(--accent)] border border-[var(--border)] hover:border-[var(--accent)] transition-colors"
+                        >
+                          <span>{l.label}</span>
+                          <Icons name="external" class="w-3 h-3" />
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section id="skills" class="py-8 border-b border-[var(--border)] scroll-mt-20">
+        <h2 class="text-xl font-bold text-[var(--text)] mb-5">Technical Skills</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {SKILLS.map((group) => (
+            <div class="card p-5">
+              <h3 class="text-sm font-mono uppercase tracking-wider text-[var(--accent)] mb-3">
+                {group.category}
+              </h3>
+              <div class="flex flex-wrap gap-1.5">
+                {group.items.map((skill) => (
+                  <span class="px-2.5 py-1 rounded-md text-xs bg-[var(--surface-subtle)] text-[var(--text)] border border-[var(--border)]">
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Academic Service & Community -->
+      <section id="service" class="py-8 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <h2 class="text-xl font-bold text-[var(--text)]">Academic Service & Community</h2>
+          <div class="flex gap-4 text-sm">
+            <a href="/research" class="text-[var(--accent)] hover:underline">Full Publications →</a>
+            <a href="/trophy-room" class="text-[var(--accent)] hover:underline">Trophy Room →</a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {ACADEMIC_SERVICE.map((item) => (
+            <div class="card p-4 flex items-start justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-semibold text-[var(--text)]">{item.role}</h3>
+                <p class="text-xs text-[var(--text-muted)] mt-1">{item.venue}</p>
+              </div>
+              <span class="text-xs font-mono text-[var(--text-subtle)] shrink-0">{item.period}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- Sticky Lateral Index -->
+    <aside class="hidden lg:block">
+      <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2">
+        <p class="text-xs font-mono uppercase tracking-wider text-[var(--accent)] mb-3">
+          On this page
+        </p>
+        <ul class="space-y-2 text-xs border-l border-[var(--border)] pl-3">
+          {toc.map((item) => (
+            <li>
+              <a
+                href={`#${item.id}`}
+                class="block py-0.5 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  </div>
+</BaseLayout>

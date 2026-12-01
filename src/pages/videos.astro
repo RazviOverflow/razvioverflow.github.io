@@ -1,0 +1,327 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import { HOW2STACK_MODULES } from '../data/how2stack';
+
+const allLessons = HOW2STACK_MODULES.flatMap((mod) =>
+  mod.videos.map((v) => ({
+    title: v.label ? `${mod.title}: ${v.label}` : mod.title,
+    series: mod.track === 'foundations' ? 'How2Stack · Foundations' : 'How2Stack · Exploitation',
+    videoId: v.id,
+    href: `/how2stack#${mod.id}`,
+    desc: mod.summary,
+  }))
+);
+
+const totalHow2StackVideos = allLessons.length;
+const initialLessons = allLessons.slice(0, 4);
+
+const huntressChapters = [
+  { time: '00:37', name: 'Verify You Are Human', topic: 'ClickFix PowerShell to XOR shellcode' },
+  { time: '06:00', name: 'Spaghetti', topic: 'Obfuscated PowerShell to REMCOS PE' },
+  { time: '11:36', name: 'For Greatness', topic: 'Obfuscated PHP C2 and zlib payloads' },
+  { time: '15:58', name: 'Sandy', topic: 'Packed PE + AutoIt overlay to PowerShell' },
+  { time: '19:30', name: 'NetSupport', topic: 'PowerShell dropper and sandbox trace' },
+  { time: '22:16', name: 'Lizard', topic: 'Fileless irm/iex multi-stage PowerShell' },
+  { time: '28:25', name: 'My Hawaii Vacation', topic: 'InfoStealer PE + SID-keyed 7z archive' },
+  { time: '37:16', name: 'Telestealer', topic: 'JS to AES PowerShell to .NET dnSpy reversing' },
+];
+---
+
+<BaseLayout
+  title="Videos & Community Tutorials"
+  description="Malware analysis walkthroughs, binary exploitation video courses (How2Stack), and TryHackMe PWN101 tutorials created by Razvan Raducu (RazviOverflow) on YouTube."
+>
+  <!-- Header -->
+  <section class="pb-8 border-b border-[var(--border)]">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-[var(--emerald-soft)] text-[var(--emerald)] border border-[var(--emerald)]/30 mb-3">
+          <Icons name="youtube" class="w-3.5 h-3.5" />
+          <span>YouTube · @RazviOverflow</span>
+        </div>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)]">
+          Videos & Community Tutorials
+        </h1>
+        <p class="mt-3 text-base text-[var(--text-muted)] max-w-2xl leading-relaxed">
+          Hands-on malware analysis walkthroughs, reverse engineering breakdowns, and structured binary exploitation
+          video courses shared freely with the infosec community.
+        </p>
+      </div>
+
+      <a
+        href="https://www.youtube.com/@RazviOverflow"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-[var(--accent)] text-white dark:text-slate-950 hover:bg-[var(--accent-hover)] transition-colors shrink-0 self-start sm:self-end"
+      >
+        <Icons name="youtube" class="w-4 h-4" />
+        <span>Open YouTube Channel</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Spotlight Video: Huntress CTF 2025 Malware Analysis -->
+  <section id="huntress-2025" class="py-10 border-b border-[var(--border)] scroll-mt-20">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-2">
+        <span class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/30">
+          Featured Malware Analysis
+        </span>
+        <span class="text-xs font-mono text-[var(--emerald)]">Huntress CTF 2025 · Top 1.25%</span>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/ctfwriteups/huntress-ctf-2025"
+          class="text-xs font-mono text-[var(--accent)] hover:underline"
+        >
+          Full Written Notes →
+        </a>
+        <a
+          href="https://github.com/RazviOverflow/ctfs/tree/main/2025/HuntressCTF_2025"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-mono text-[var(--text-muted)] hover:text-[var(--accent)] inline-flex items-center gap-1"
+        >
+          <span>GitHub</span>
+          <Icons name="external" class="w-3 h-3" />
+        </a>
+      </div>
+    </div>
+
+    <div class="card p-5 sm:p-6">
+      <h2 class="text-xl sm:text-2xl font-bold text-[var(--text)]">
+        Solving All Malware Challenges (Huntress CTF 2025)
+      </h2>
+      <p class="mt-2 text-sm text-[var(--text-muted)] leading-relaxed">
+        End-to-end walkthrough of all 8 malware challenges using ANY.RUN, CyberChef, TIO.run, and hands-on reversing.
+        Covers ClickFix PowerShell traps, packed REMCOS and AutoIt payloads, obfuscated PHP C2 panels, and a .NET Telestealer dropper.
+      </p>
+
+      <div class="video-container mt-5">
+        <iframe
+          src="https://www.youtube.com/embed/xYrpUQj44FU"
+          title="Solving Malware Challenges | Huntress CTF 2025"
+          loading="lazy"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        />
+      </div>
+
+      <!-- Challenge Timestamps Grid -->
+      <div class="mt-5">
+        <p class="text-xs font-mono uppercase tracking-wider text-[var(--text-subtle)] mb-3">
+          8 Malware Challenges Covered
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          {huntressChapters.map((ch) => (
+            <div class="p-3 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)]">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-[var(--text)] truncate">{ch.name}</span>
+                <span class="text-[11px] font-mono text-[var(--accent)] shrink-0">{ch.time}</span>
+              </div>
+              <p class="text-[11px] text-[var(--text-muted)] mt-1 leading-snug">{ch.topic}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Series & Structured Courses -->
+  <section class="py-10 border-b border-[var(--border)]">
+    <h2 class="text-xl font-bold text-[var(--text)] mb-5">Video Courses & Series</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <!-- How2Stack -->
+      <div class="card card-hover p-5 flex flex-col justify-between gap-4 border-l-4 border-l-[var(--accent)]">
+        <div>
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--accent-soft)] text-[var(--accent)]">
+            {HOW2STACK_MODULES.length} Modules · {totalHow2StackVideos} Videos
+          </span>
+          <h3 class="mt-3 text-lg font-bold text-[var(--text)]">How2Stack</h3>
+          <p class="mt-1.5 text-sm text-[var(--text-muted)] leading-relaxed">
+            Flagship binary exploitation curriculum covering Endianness, BOF, ret2win, Shellcode, Format Strings,
+            PIE/Canary bypasses, GOT/PLT, ROP, ret2libc, and malicious mprotect calls.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-[var(--border)]">
+          <a
+            href="/how2stack"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--accent)] text-white dark:text-slate-950 hover:bg-[var(--accent-hover)] transition-colors"
+          >
+            <span>Open Full Course</span>
+            <Icons name="arrow-right" class="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="https://github.com/RazviOverflow/how2stack"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text)] border border-[var(--border)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>GitHub</span>
+            <Icons name="external" class="w-3 h-3" />
+          </a>
+        </div>
+      </div>
+
+      <!-- TryHackMe PWN101 -->
+      <div class="card card-hover p-5 flex flex-col justify-between gap-4 border-l-4 border-l-[var(--emerald)]">
+        <div>
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--emerald-soft)] text-[var(--emerald)]">
+            11 Videos · Full Playlist
+          </span>
+          <h3 class="mt-3 text-lg font-bold text-[var(--text)]">TryHackMe: PWN101</h3>
+          <p class="mt-1.5 text-sm text-[var(--text-muted)] leading-relaxed">
+            Step-by-step video solutions and deep stack/register explanations for every challenge in TryHackMe's PWN101
+            binary exploitation room (Intro + pwn101 through pwn110).
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-[var(--border)]">
+          <a
+            href="/tryhackme/pwn101"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--surface-subtle)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>Watch Series</span>
+            <Icons name="arrow-right" class="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="https://www.youtube.com/playlist?list=PLchBW5mYosh_F38onTyuhMTt2WGfY-yr7"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text)] border border-[var(--border)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>Playlist</span>
+            <Icons name="external" class="w-3 h-3" />
+          </a>
+        </div>
+      </div>
+
+      <!-- Dear QA & Individual Walkthroughs -->
+      <div class="card card-hover p-5 flex flex-col justify-between gap-4">
+        <div>
+          <span class="px-2.5 py-0.5 rounded text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text-muted)] border border-[var(--border)]">
+            Standalone Walkthroughs
+          </span>
+          <h3 class="mt-3 text-lg font-bold text-[var(--text)]">TryHackMe Dear QA & More</h3>
+          <p class="mt-1.5 text-sm text-[var(--text-muted)] leading-relaxed">
+            Focused standalone binary exploitation walkthroughs revisiting stack buffer overflows, execution flow
+            hijacking, and practical GDB debugging.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-[var(--border)]">
+          <a
+            href="/tryhackme/dearqa"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--surface-subtle)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>Dear QA Video</span>
+            <Icons name="arrow-right" class="w-3.5 h-3.5" />
+          </a>
+          <a
+            href="/247ctf/hidden-flag-function"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text)] border border-[var(--border)] hover:text-[var(--accent)] transition-colors"
+          >
+            <span>247CTF</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Random Discovery Grid from All 16 How2Stack Lessons -->
+  <section class="pt-10">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-5">
+      <div>
+        <h2 class="text-xl font-bold text-[var(--text)]">Explore Binary Exploitation Lessons</h2>
+        <p class="text-sm text-[var(--text-muted)] mt-1">
+          Randomly picked from all {totalHow2StackVideos} How2Stack video lessons. Click shuffle to discover more.
+        </p>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <button
+          id="shuffle-lessons-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+        >
+          <span>Shuffle</span>
+        </button>
+        <a href="/how2stack" class="text-sm font-medium text-[var(--accent)] hover:underline">
+          All {totalHow2StackVideos} lessons →
+        </a>
+      </div>
+    </div>
+
+    <div id="random-lessons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {initialLessons.map((lesson) => (
+        <a href={lesson.href} class="card card-hover overflow-hidden group flex flex-col">
+          <div class="relative aspect-video bg-black overflow-hidden">
+            <img
+              src={`https://i.ytimg.com/vi/${lesson.videoId}/hqdefault.jpg`}
+              alt={lesson.title}
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors flex items-center justify-center">
+              <span class="w-10 h-10 rounded-full bg-[var(--accent)] text-white dark:text-slate-950 flex items-center justify-center shadow-lg">
+                <Icons name="play" class="w-4 h-4 ml-0.5" />
+              </span>
+            </div>
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col">
+            <span class="text-[10px] font-mono uppercase text-[var(--emerald)]">{lesson.series}</span>
+            <h3 class="mt-1 text-sm font-semibold text-[var(--text)] leading-snug">{lesson.title}</h3>
+            <p class="mt-1 text-xs text-[var(--text-muted)] leading-relaxed">{lesson.desc}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <script define:vars={{ allLessons }}>
+    function pickRandom(list, count) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function renderLessons() {
+      const grid = document.getElementById('random-lessons-grid');
+      if (!grid) return;
+      const picked = pickRandom(allLessons, 4);
+      grid.innerHTML = picked
+        .map(
+          (lesson) => `
+        <a href="${lesson.href}" class="card card-hover overflow-hidden group flex flex-col">
+          <div class="relative aspect-video bg-black overflow-hidden">
+            <img
+              src="https://i.ytimg.com/vi/${lesson.videoId}/hqdefault.jpg"
+              alt="${escapeHtml(lesson.title)}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition-colors flex items-center justify-center">
+              <span class="w-10 h-10 rounded-full bg-[var(--accent)] text-white dark:text-slate-950 flex items-center justify-center shadow-lg">
+                <svg class="w-4 h-4 ml-0.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
+              </span>
+            </div>
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col">
+            <span class="text-[10px] font-mono uppercase text-[var(--emerald)]">${escapeHtml(lesson.series)}</span>
+            <h3 class="mt-1 text-sm font-semibold text-[var(--text)] leading-snug">${escapeHtml(lesson.title)}</h3>
+            <p class="mt-1 text-xs text-[var(--text-muted)] leading-relaxed">${escapeHtml(lesson.desc)}</p>
+          </div>
+        </a>`
+        )
+        .join('');
+    }
+
+    renderLessons();
+    document.getElementById('shuffle-lessons-btn')?.addEventListener('click', renderLessons);
+  </script>
+</BaseLayout>

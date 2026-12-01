@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/microcorruption-levels-image.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>Microcorruption - Cusco | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="Microcorruption - Cusco" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Microcorruption Cusco level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<meta property="og:description" content="Microcorruption Cusco level explained in detail. We will see how to solve the level and understand the underlying concepts." />
+<link rel="canonical" href="http://localhost:4000/microcorruption/cusco.html" />
+<meta property="og:url" content="http://localhost:4000/microcorruption/cusco.html" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/microcorruption-levels-image.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2018-09-25T00:00:00+02:00" />
+<script type="application/ld+json">
+{"description":"Microcorruption Cusco level explained in detail. We will see how to solve the level and understand the underlying concepts.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/microcorruption/cusco.html","image":"http://localhost:4000/images/microcorruption-levels-image.png","headline":"Microcorruption - Cusco","dateModified":"2018-09-25T00:00:00+02:00","datePublished":"2018-09-25T00:00:00+02:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/microcorruption/cusco.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">Microcorruption - Cusco</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 25 Sep 2018. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/microcorruption"><nobr>microcorruption</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/assembly"><nobr>assembly</nobr></a>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/cusco"><nobr>cusco</nobr></a>
+                
+                  
+                  <a href="/tags/walkthrough"><nobr>walkthrough</nobr></a>
+                
+                  
+                  <a href="/tags/debug"><nobr>debug</nobr></a>
+                
+                  
+                  <a href="/tags/buffer overflow"><nobr>buffer overflow</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p>In this level we’ll discover and apply one of the most common, famous and basic memory corruption techniques. Keep reading to find it out :)</p>
+
+<p>When you enter the level, the manual that pops up states the following:</p>
+<blockquote>
+  <p>We have fixed issues with passwords which may be too long.</p>
+</blockquote>
+
+<blockquote>
+  <p>This is Software Revision 02. We have improved the security of the
+    lock by  removing a conditional  flag that could  accidentally get
+    set by passwords that were too long.</p>
+</blockquote>
+
+<p>As always, we start inspecting the code from the <code class="highlighter-rouge">main</code> function. Just like the previous level, <a href="/microcorruption/hanoi">Hanoi</a>, it simply calls <code class="highlighter-rouge">login</code>.</p>
+
+<p>If we take a closer look to <code class="highlighter-rouge">login</code>’s code, we can see there’s nothing special about it.</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4500 &lt;login&gt;
+4500:  3150 f0ff      add	#0xfff0, sp
+4504:  3f40 7c44      mov	#0x447c "Enter the password to continue.", r15
+4508:  b012 a645      call	#0x45a6 &lt;puts&gt;
+450c:  3f40 9c44      mov	#0x449c "Remember: passwords are between 8 and 16 characters.", r15
+4510:  b012 a645      call	#0x45a6 &lt;puts&gt;
+4514:  3e40 3000      mov	#0x30, r14
+4518:  0f41           mov	sp, r15
+451a:  b012 9645      call	#0x4596 &lt;getsn&gt;
+451e:  0f41           mov	sp, r15
+4520:  b012 5244      call	#0x4452 &lt;test_password_valid&gt;
+4524:  0f93           tst	r15
+4526:  0524           jz	#0x4532 &lt;login+0x32&gt;
+4528:  b012 4644      call	#0x4446 &lt;unlock_door&gt;
+452c:  3f40 d144      mov	#0x44d1 "Access granted.", r15
+4530:  023c           jmp	#0x4536 &lt;login+0x36&gt;
+4532:  3f40 e144      mov	#0x44e1 "That password is not correct.", r15
+4536:  b012 a645      call	#0x45a6 &lt;puts&gt;
+453a:  3150 1000      add	#0x10, sp
+453e:  3041           ret
+</code></pre></div></div>
+<p>There is a call to <code class="highlighter-rouge">getsn</code>. We can see, once again, the number of bytes to read is 0x30 (48 decimal), our input will be stored starting at <code class="highlighter-rouge">sp</code> <em>(remember in the previous level we had <code class="highlighter-rouge">mov #0x2400, r15</code> instead <code class="highlighter-rouge">mov sp, r15</code>)</em>, a call to <code class="highlighter-rouge">test_password_valid</code> and afterwards some testing on <code class="highlighter-rouge">r15</code>. Depending on <code class="highlighter-rouge">r15</code>’s value the door will or will not be unlocked. So far it looks exactly like the previous level <strong><em><yellow>except for the memory address where our input will be stored</yellow></em></strong>. We must now inspect <code class="highlighter-rouge">rest_password_valid</code>’s code.</p>
+
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>4452 &lt;test_password_valid&gt;
+4452:  0412           push	r4
+4454:  0441           mov	sp, r4
+4456:  2453           incd	r4
+4458:  2183           decd	sp
+445a:  c443 fcff      mov.b	#0x0, -0x4(r4)
+445e:  3e40 fcff      mov	#0xfffc, r14
+4462:  0e54           add	r4, r14
+4464:  0e12           push	r14
+4466:  0f12           push	r15
+4468:  3012 7d00      push	#0x7d
+446c:  b012 4245      call	#0x4542 &lt;INT&gt;
+4470:  5f44 fcff      mov.b	-0x4(r4), r15
+4474:  8f11           sxt	r15
+4476:  3152           add	#0x8, sp
+4478:  3441           pop	r4
+447a:  3041           ret
+</code></pre></div></div>
+<p>After some operations, a call to <code class="highlighter-rouge">INT</code> is made at instruction <code class="highlighter-rouge">0x446c</code>. It takes <code class="highlighter-rouge">0x7d</code> as a parameter, just like the previous level.</p>
+
+<p>So far it seems there’s no way for us to know the correct password. Let’s, then, execute the program and see what happens.</p>
+
+<p>As soon as we execute it, we can see there are some instructions printed out:</p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco0.png" />
+</p>
+
+<p><strong>Wait a second</strong>, how come password must be between 8 and 16 characters when we’ve inspected the code and already stated that they can be up to 48 chars? Well, once again, the moral is to <strong><red>never trust what printed instructions say but the code</red></strong>.</p>
+
+<p>Let’s then stress the program, let’s see what happens if we input more than 16 chars. I will input exactly 48 x A.</p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco1.png" />
+</p>
+
+<p>The password is obviously not correct.</p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco2.png" />
+</p>
+
+<p>But we got some precious information. We can see the message <strong><em>insn address unaligned</em></strong> in the debugger console. If we take a look at Live Memory Dump:</p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco3.png" />
+</p>
+
+<p>We’ll notice the <code class="highlighter-rouge">sp</code> register is pointing at some memory whose content is what we just provided as input. If we take a look again at the code, we’ll se the following:</p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco4.png" />
+</p>
+
+<p>Instructions starting at address <code class="highlighter-rouge">0x4400</code> have been overwritten. If we look again at Live Memory Dump we can indeed see how that memory address is now fullfilled with our input.</p>
+
+<p>Well, what happened? <strong><purple>We have just overwritten</purple></strong> <code class="highlighter-rouge">pc</code> <em>(Program Counter)</em> also known as <code class="highlighter-rouge">ip</code> <em><yellow>(Instruction Pointer)</yellow></em>. That’s happening because the buffer where our input lives is too close to where other instructions live in memory and we can overwrite them. That means we can write more character than the intended buffer size. That’s commonly known as <strong><yellow>Buffer Overflow</yellow></strong>. We will know see why and how Buffer Overflow actually happens and how to exploit it.</p>
+
+<p>I will first briefly explain it and then reference some good reads for you to go deeply into this matter.</p>
+
+<p>Buffer Overflow happens, basically, because <strong>stack grows towards lower addresses of memory</strong> and <strong>memory writes are done towards higher addresses of memory</strong>. Everytime an element is inserted into the stack, it is inserted towards lower addresses of memory. That’s why we say the stack grows towards lower addresses of memory, towards the heap. You can read more about the stack <a href="https://en.wikipedia.org/wiki/Stack_(abstract_data_type)">here</a>.</p>
+
+<p>Everytime a function is called, the <em><yellow>Instruction Pointer</yellow></em> jumps somewhere else in memory. It must, then, know somehow where to come back. That’s called the <em><a href="https://en.wikipedia.org/wiki/Function_prologue">Function prologue</a></em>. In the function prologue, the address of the next instruction before the jump is saved. This is, the address of the instruction where the <em><yellow>Instruction Pointer</yellow></em> must come back, among other things. That address is usually called <em>RETADDR</em>, <em>return address</em> or <em>@ret</em>. Imagine now that in the function that has just been called there is a buffer, since the stack grows towards lower memory addresses, the buffer will be “below” the return address. Now imagine we have no bounds checking for that bufffer, that is, we can write without limits into it. If the buffer is intented to be 16 bytes long but we have no limits in our write, we can perfectly write 200 bytes overwritter whatever is 200 bytes “above” the starting address of our buffer.</p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco-bof0.png" />
+</p>
+
+<p>Now, when the funcition finished, the <em><yellow>Instruction Pointer</yellow></em> must recover it’s value, the return address. If that value has been overwritten, the program might crash but, what happens if that address is actually a valid address? What happens if we overwrite the return address with the address of some instruction of our choice, for example one that <em>unlocks the door</em>? That is exactly what we’re going to do.</p>
+
+<p><strong>Please</strong>, if you have never faced buffer overflow nor worked with them, read the following articles. There are tons of articles and entries about this very topic, I will mention some. There are even thousands of research papers you can find using the search engine of you choice, like Google Scholar.</p>
+
+<ul>
+  <li><a href="https://dhavalkapil.com/blogs/Buffer-Overflow-Exploit/">Buffer Overflow Explit</a></li>
+  <li><a href="https://www.hackingtutorials.org/exploit-tutorials/buffer-overflow-explained-basics/">Security flaws: The buffer overflow</a></li>
+  <li><a href="https://www.hackingtutorials.org/exploit-tutorials/buffer-overflow-explained-basics/">Buffer overflow: The Basics</a></li>
+  <li><a href="https://security.stackexchange.com/questions/135786/if-the-stack-grows-downwards-how-can-a-buffer-overflow-overwrite-content-above">If the stack grows downwards, how can a buffer overflow overwrite content above the variable?</a></li>
+</ul>
+
+<h3 id="solution">Solution</h3>
+
+<p>Now that we know what a buffer overflow is and how to exploit it, we will overwrite Instruction Point to take advantage of this vulnerability.</p>
+
+<p>The return address we want to overwrite is the return address of <code class="highlighter-rouge">login</code>. In order to do that, we will set a breakpoint right at instruction address <code class="highlighter-rouge">0x453e</code> in order to see where the <em><gold>Stack Pointer</gold></em> <code class="highlighter-rouge">sp</code> is at that very moment.</p>
+
+<p>Why is <code class="highlighter-rouge">login</code> the function whose retaddr must be overwritten? Simple. Remember memory writes are made towards higher addresses of memory and the stack grows towards lower addresses. WE cannot overwrite a function that has been declared after the declaration of our buffer. <code class="highlighter-rouge">main</code> is the function that calls <code class="highlighter-rouge">login</code> and at some point the <em><blue>Instruction Pointer</blue></em> must return to <code class="highlighter-rouge">main</code>. Inside <code class="highlighter-rouge">login</code> our buffer is declared and, after that declaration, the rest of the calls. Since writing into the buffer will grow toward higher memory addresses, the only retaddr we can overwritte is the <code class="highlighter-rouge">login</code> one.</p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco-solving0.png" />
+</p>
+
+<p>First of all we must know how many <strong>padding bytes</strong> we need before actually writting into memory the address we want to jump to. As we can see, at the moment of <code class="highlighter-rouge">ret</code>, <code class="highlighter-rouge">sp</code> points to <code class="highlighter-rouge">0x43fe</code>.</p>
+
+<p>Since our buffer starts at address <code class="highlighter-rouge">0x43ee</code>, it is as simply as counting the bytes. <code class="highlighter-rouge">0x43fe</code> - <code class="highlighter-rouge">0x43ee</code> = <code class="highlighter-rouge">0x10</code> (16 decimal). We must insert 16 padding bytes.</p>
+
+<p>Now we must figure out what address we want to jump to. If we take a close look, in <code class="highlighter-rouge">main</code> there is the function that unlocks the door and solves the level, <code class="highlighter-rouge">unlock_door</code>. Its address is <code class="highlighter-rouge">0x4528</code> and that’s where we want to jump to.</p>
+
+<p><strong><red>Do not forget about endianness</red></strong>. Since MSP430 is little-endian and has a 16bits architecture, we must reverse the bytes two by two when writing into memory. This means <code class="highlighter-rouge">0x4528</code> will become <code class="highlighter-rouge">0x2845</code> in order for the little-endian machine to actually read it as we want.</p>
+
+<p>So, the solving input will be <em>(hex encoded)</em>: <strong><yellow>414141414141414141414141414141412845</yellow></strong></p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco-solving1.png" />
+</p>
+
+<p align="center">
+<img src="/images/microcorruption-cusco-solving2.png" />
+</p>
+
+<h3 id="recap">Recap</h3>
+
+<p>We’ve seen, once again, how important is to not trust what printed instructions say and only believe in code. We’ve seen what buffer overflow is and how we can use this vulnerability to overwrite Instruction Pointer and hijack the program’s execution flow.</p>
+
+<h2 id="more-levels">More levels</h2>
+<ul>
+  <li>Click <a href="/microcorruption/reykjavik">here</a> to see next level (Reykjavik).</li>
+  <li>Click <a href="/microcorruption/hanoi">here</a> to see previous level (Hanoi).</li>
+  <li>Click <a href="/microcorruption">here</a> to see levels index.</li>
+</ul>
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/microcorruption/cusco.html";
+      this.page.identifier = "/microcorruption/cusco.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

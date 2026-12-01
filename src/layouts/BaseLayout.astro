@@ -1,0 +1,549 @@
+---
+import '../styles/global.css';
+import Icons from '../components/Icons.astro';
+import { SITE, SOCIAL_LINKS } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  type?: 'website' | 'article';
+  publishedDate?: Date;
+  canonicalPath?: string;
+  wide?: boolean;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image = '/images/og-card.png',
+  noindex = false,
+  type = 'website',
+  publishedDate,
+  canonicalPath,
+  wide = false,
+} = Astro.props;
+
+const fullTitle = title
+  ? `${title} · ${SITE.shortTitle}`
+  : `Razvan Raducu (${SITE.nickname} / ${SITE.shortTitle}) · Malware Analyst & Ph.D.`;
+const canonicalUrl = new URL(canonicalPath ?? Astro.url.pathname, SITE.url).href;
+const ogImage = image.startsWith('http') ? image : new URL(image, SITE.url).href;
+const isDefaultOgCard = image === '/images/og-card.png';
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'CV', href: '/cv' },
+  { label: 'Research', href: '/research' },
+  { label: 'Videos', href: '/videos' },
+  { label: 'Writeups', href: '/writeups' },
+  { label: 'Trophy Room', href: '/trophy-room' },
+];
+
+const isActive = (href: string) => {
+  if (href === '/') return currentPath === '/';
+  if (href === '/videos') {
+    return currentPath.startsWith('/videos') || currentPath.startsWith('/how2stack');
+  }
+  if (href === '/writeups') {
+    return (
+      currentPath.startsWith('/writeups') ||
+      currentPath.startsWith('/tryhackme') ||
+      currentPath.startsWith('/247ctf') ||
+      currentPath.startsWith('/microcorruption') ||
+      currentPath.startsWith('/ctfwriteups') ||
+      currentPath.startsWith('/starthacking') ||
+      currentPath.startsWith('/tags')
+    );
+  }
+  return currentPath.startsWith(href);
+};
+
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: SITE.fullName,
+  alternateName: [SITE.nickname, SITE.handle, 'Razvan Raducu'],
+  url: SITE.url,
+  image: new URL(SITE.avatar, SITE.url).href,
+  jobTitle: 'Malware Analyst',
+  worksFor: {
+    '@type': 'Organization',
+    name: 'Group-IB',
+  },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Universidad de Zaragoza' },
+    { '@type': 'CollegeOrUniversity', name: 'Universidad de León' },
+  ],
+  knowsAbout: [
+    'Malware Analysis',
+    'Reverse Engineering',
+    'Binary Exploitation',
+    'Windows Internals',
+    'Behavioral Malware Detection',
+    'CAPEv2 Sandbox',
+    'YARA',
+    'Cybersecurity',
+  ],
+  sameAs: SOCIAL_LINKS.filter((s) => s.url.startsWith('http')).map((s) => s.url),
+};
+
+const websiteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.shortTitle,
+  alternateName: [SITE.fullName, SITE.nickname],
+  url: SITE.url,
+  description: SITE.description,
+  author: { '@type': 'Person', name: SITE.fullName },
+};
+
+const articleJsonLd =
+  type === 'article'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'TechArticle',
+        headline: title ?? SITE.title,
+        description,
+        url: canonicalUrl,
+        image: ogImage,
+        ...(publishedDate ? { datePublished: publishedDate.toISOString() } : {}),
+        author: {
+          '@type': 'Person',
+          name: SITE.fullName,
+          alternateName: [SITE.nickname, SITE.handle],
+          url: SITE.url,
+        },
+        publisher: {
+          '@type': 'Person',
+          name: SITE.fullName,
+        },
+      }
+    : null;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.shortTitle} RSS Feed`} href="/rss.xml" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE.fullName} />
+    <meta name="keywords" content="Razvi, RazviOverflow, Razvan Raducu, Razvan Raducu Teodorescu, Malware Analyst, Group-IB, PhD Cybersecurity, Reverse Engineering, Binary Exploitation, How2Stack, MalGraphIQ, MALVADA, WinMET, CTF Writeups" />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.shortTitle} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    {isDefaultOgCard && (
+      <>
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:type" content="image/png" />
+      </>
+    )}
+    {publishedDate && <meta property="article:published_time" content={publishedDate.toISOString()} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Razvieu" />
+    <meta name="twitter:creator" content="@Razvieu" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (SEO for Razvi / RazviOverflow / Razvan Raducu) -->
+    <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(websiteJsonLd)} />
+    {articleJsonLd && <script type="application/ld+json" set:html={JSON.stringify(articleJsonLd)} />}
+
+    <!-- Zero-flash theme initialization (defaults to Royal Synthwave dark) -->
+    <script is:inline>
+      (function () {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-[var(--bg)] text-[var(--text)]">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--bg)]/85 backdrop-blur-md">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a
+          href="/"
+          aria-label="RazviOverflow Home"
+          class="flex items-center gap-2 hover:opacity-90 transition-opacity shrink-0"
+        >
+          <img
+            src="/images/logo-dark.webp"
+            alt="RazviOverflow"
+            height="36"
+            class="hidden dark:block h-9 w-auto"
+          />
+          <img
+            src="/images/logo-light.webp"
+            alt="RazviOverflow"
+            height="36"
+            class="block dark:hidden h-9 w-auto"
+          />
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          {navLinks.map((item) => (
+            <a
+              href={item.href}
+              class:list={[
+                'px-3 py-1.5 rounded-lg text-sm transition-colors border',
+                isActive(item.href)
+                  ? 'bg-[var(--accent-soft)] text-[var(--accent)] border-[var(--accent)]/45 font-semibold'
+                  : 'border-transparent font-medium text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-subtle)]/60',
+              ]}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Actions: Search, Theme Toggle, Mobile Menu -->
+        <div class="flex items-center gap-1.5">
+          <button
+            id="search-open-btn"
+            type="button"
+            aria-label="Search site"
+            class="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium text-[var(--text-muted)] bg-[var(--surface)] border border-[var(--border)] hover:border-[var(--border-strong)] hover:text-[var(--text)] transition-colors cursor-pointer"
+          >
+            <Icons name="search" class="w-3.5 h-3.5" />
+            <span class="hidden sm:inline">Search</span>
+            <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] rounded bg-[var(--surface-subtle)] border border-[var(--border)] text-[var(--text-subtle)]">
+              Ctrl K
+            </kbd>
+          </button>
+
+          <button
+            id="theme-toggle-btn"
+            type="button"
+            aria-label="Toggle dark or light mode"
+            class="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
+          >
+            <span class="hidden dark:inline"><Icons name="sun" class="w-4 h-4" /></span>
+            <span class="inline dark:hidden"><Icons name="moon" class="w-4 h-4" /></span>
+          </button>
+
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            class="md:hidden p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-subtle)] transition-colors cursor-pointer"
+          >
+            <Icons name="menu" class="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Navigation -->
+      <nav
+        id="mobile-nav"
+        class="hidden md:hidden border-t border-[var(--border)] bg-[var(--surface)] px-4 py-3 space-y-1"
+        aria-label="Mobile navigation"
+      >
+        {navLinks.map((item) => (
+          <a
+            href={item.href}
+            class:list={[
+              'block px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+              isActive(item.href)
+                ? 'bg-[var(--accent-soft)] text-[var(--accent)]'
+                : 'text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--surface-subtle)]',
+            ]}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class:list={['flex-1 mx-auto w-full px-4 sm:px-6 py-10 sm:py-12', wide ? 'max-w-6xl' : 'max-w-5xl']}>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[var(--border)] bg-[var(--surface)]/50 mt-12">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="text-center sm:text-left">
+          <p class="text-sm font-medium text-[var(--text)]">
+            {SITE.fullName} <span class="text-[var(--text-subtle)] font-mono">({SITE.shortTitle})</span>
+          </p>
+          <p class="text-xs text-[var(--text-subtle)] mt-0.5 font-mono">
+            {SITE.tagline} · Built with Astro
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          {SOCIAL_LINKS.map((link) => (
+            <a
+              href={link.url}
+              target={link.url.startsWith('http') ? '_blank' : undefined}
+              rel={link.url.startsWith('http') ? 'noopener noreferrer' : undefined}
+              aria-label={link.label}
+              title={link.label}
+              class="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--surface-subtle)] transition-colors"
+            >
+              <Icons name={link.icon} class="w-4 h-4" />
+            </a>
+          ))}
+          <a
+            href="/rss.xml"
+            aria-label="RSS Feed"
+            title="RSS Feed"
+            class="p-2 rounded-lg text-[var(--text-muted)] hover:text-[var(--accent)] hover:bg-[var(--surface-subtle)] transition-colors"
+          >
+            <Icons name="rss" class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Search Modal -->
+    <div
+      id="search-modal"
+      class="fixed inset-0 z-50 hidden items-start justify-center pt-[10vh] px-4 bg-black/60 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Search site"
+    >
+      <div class="w-full max-w-xl rounded-xl bg-[var(--surface)] border border-[var(--border)] shadow-2xl overflow-hidden">
+        <div class="flex items-center gap-3 px-4 py-3 border-b border-[var(--border)]">
+          <Icons name="search" class="w-4 h-4 text-[var(--text-subtle)] shrink-0" />
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search writeups, How2Stack, papers, tools, trophies..."
+            class="w-full bg-transparent text-sm text-[var(--text)] placeholder-[var(--text-subtle)] focus:outline-none"
+            autocomplete="off"
+          />
+          <button
+            id="search-close-btn"
+            type="button"
+            class="px-2 py-0.5 text-xs font-mono rounded bg-[var(--surface-subtle)] border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
+          >
+            ESC
+          </button>
+        </div>
+        <div id="search-results" class="max-h-[55vh] overflow-y-auto divide-y divide-[var(--border)]">
+          <p class="p-6 text-center text-xs text-[var(--text-subtle)]">
+            Start typing to search across all writeups, videos, publications, and trophies.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global Lightbox Modal (for Trophy Room & Writeup screenshots) -->
+    <div
+      id="lightbox-modal"
+      class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-black/85 backdrop-blur-sm cursor-zoom-out"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image preview"
+    >
+      <button
+        id="lightbox-close"
+        type="button"
+        aria-label="Close image preview"
+        class="absolute top-4 right-4 p-2 rounded-full bg-white/10 text-white hover:bg-white/20 transition-colors cursor-pointer"
+      >
+        <Icons name="close" class="w-5 h-5" />
+      </button>
+      <figure class="max-w-5xl max-h-[88vh] flex flex-col items-center gap-3 cursor-default" id="lightbox-figure">
+        <img
+          id="lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[80vh] max-w-full rounded-lg shadow-2xl object-contain border border-white/10"
+        />
+        <figcaption id="lightbox-caption" class="text-sm text-slate-200 text-center max-w-2xl"></figcaption>
+      </figure>
+    </div>
+
+    <!-- Client interactivity: Theme toggle, Mobile menu, Search, Lightbox, Code Copy -->
+    <script is:inline>
+      // Theme toggle
+      document.getElementById('theme-toggle-btn')?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      });
+
+      // Mobile nav
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileBtn?.addEventListener('click', () => {
+        const hidden = mobileNav?.classList.toggle('hidden');
+        mobileBtn.setAttribute('aria-expanded', hidden ? 'false' : 'true');
+      });
+
+      // Search modal
+      const searchModal = document.getElementById('search-modal');
+      const searchInput = document.getElementById('search-input');
+      const searchResults = document.getElementById('search-results');
+      let searchIndex = null;
+
+      async function loadSearchIndex() {
+        if (searchIndex) return searchIndex;
+        try {
+          const res = await fetch('/search-index.json');
+          searchIndex = await res.json();
+        } catch {
+          searchIndex = [];
+        }
+        return searchIndex;
+      }
+
+      function openSearch() {
+        searchModal?.classList.remove('hidden');
+        searchModal?.classList.add('flex');
+        searchInput?.focus();
+        loadSearchIndex();
+      }
+
+      function closeSearch() {
+        searchModal?.classList.add('hidden');
+        searchModal?.classList.remove('flex');
+      }
+
+      document.getElementById('search-open-btn')?.addEventListener('click', openSearch);
+      document.getElementById('search-close-btn')?.addEventListener('click', closeSearch);
+      searchModal?.addEventListener('click', (e) => {
+        if (e.target === searchModal) closeSearch();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openSearch();
+        } else if (e.key === 'Escape') {
+          closeSearch();
+          closeLightbox();
+        }
+      });
+
+      searchInput?.addEventListener('input', async (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        const items = await loadSearchIndex();
+        if (!q) {
+          searchResults.innerHTML =
+            '<p class="p-6 text-center text-xs text-[var(--text-subtle)]">Start typing to search across all writeups, videos, publications, and trophies.</p>';
+          return;
+        }
+        const terms = q.split(/\s+/);
+        const matches = items
+          .filter((item) => {
+            const hay = `${item.title} ${item.category} ${item.description} ${(item.tags || []).join(' ')}`.toLowerCase();
+            return terms.every((t) => hay.includes(t));
+          })
+          .slice(0, 14);
+
+        if (!matches.length) {
+          searchResults.innerHTML = `<p class="p-6 text-center text-sm text-[var(--text-muted)]">No matches found for "${q.replace(/</g, '&lt;')}".</p>`;
+          return;
+        }
+
+        searchResults.innerHTML = matches
+          .map(
+            (m) => `
+          <a href="${m.url}" ${m.external ? 'target="_blank" rel="noopener noreferrer"' : ''} class="block px-4 py-3 hover:bg-[var(--surface-subtle)] transition-colors">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-medium text-[var(--text)]">${m.title}</span>
+              <span class="shrink-0 text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--accent-soft)] text-[var(--accent)]">${m.category}</span>
+            </div>
+            ${m.description ? `<p class="text-xs text-[var(--text-muted)] mt-1 line-clamp-1">${m.description}</p>` : ''}
+          </a>`
+          )
+          .join('');
+      });
+
+      // Global Lightbox
+      const lbModal = document.getElementById('lightbox-modal');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-caption');
+
+      window.openLightbox = function (src, caption) {
+        if (!lbModal || !lbImg || !lbCap) return;
+        lbImg.src = src;
+        lbImg.alt = caption || '';
+        lbCap.textContent = caption || '';
+        lbModal.classList.remove('hidden');
+        lbModal.classList.add('flex');
+      };
+
+      function closeLightbox() {
+        lbModal?.classList.add('hidden');
+        lbModal?.classList.remove('flex');
+      }
+
+      document.getElementById('lightbox-close')?.addEventListener('click', closeLightbox);
+      lbModal?.addEventListener('click', (e) => {
+        if (e.target === lbModal) closeLightbox();
+      });
+
+      // Auto-attach Lightbox to prose writeup images + Copy buttons to code blocks
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.prose-writeup img').forEach((img) => {
+          img.addEventListener('click', () => {
+            window.openLightbox(img.src, img.alt || '');
+          });
+        });
+
+        document.querySelectorAll('.prose-writeup pre').forEach((pre) => {
+          if (pre.parentElement?.classList.contains('code-block-wrapper')) return;
+          const wrapper = document.createElement('div');
+          wrapper.className = 'code-block-wrapper';
+          pre.parentNode?.insertBefore(wrapper, pre);
+          wrapper.appendChild(pre);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'code-copy-btn';
+          btn.textContent = 'Copy';
+          btn.addEventListener('click', async () => {
+            const code = pre.querySelector('code')?.textContent ?? pre.textContent ?? '';
+            try {
+              await navigator.clipboard.writeText(code);
+              btn.textContent = 'Copied!';
+              setTimeout(() => (btn.textContent = 'Copy'), 1500);
+            } catch {
+              btn.textContent = 'Error';
+            }
+          });
+          wrapper.appendChild(btn);
+        });
+      });
+    </script>
+  </body>
+</html>

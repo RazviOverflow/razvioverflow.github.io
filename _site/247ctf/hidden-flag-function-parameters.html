@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en-US">
+  <head>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-125438475-1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'UA-125438475-1');
+    </script>
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/css/style.css?v=bcbe59b97443d4208e1bb616f78a25aac6de24cf">
+
+    
+      <meta property="og:image:secure_url" content="http://localhost:4000/images/247ctf/pwnable/hidden_flag_function_parameters/stack_behavior_while_hijacking_exploiting.png" />
+    
+
+<!-- Begin Jekyll SEO tag v2.5.0 -->
+<title>247CTF - Hidden Flag Function Parameters | RazviOverflow</title>
+<meta name="generator" content="Jekyll v3.7.3" />
+<meta property="og:title" content="247CTF - Hidden Flag Function Parameters" />
+<meta name="author" content="Razvi" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="247CTF Hidden Flag Function Parameters (PWN) challenge explained in detail. We will see how to solve the challenge and understand the underlying concepts." />
+<meta property="og:description" content="247CTF Hidden Flag Function Parameters (PWN) challenge explained in detail. We will see how to solve the challenge and understand the underlying concepts." />
+<link rel="canonical" href="http://localhost:4000/247ctf/hidden-flag-function-parameters.html" />
+<meta property="og:url" content="http://localhost:4000/247ctf/hidden-flag-function-parameters.html" />
+<meta property="og:site_name" content="RazviOverflow" />
+<meta property="og:image" content="http://localhost:4000/images/247ctf/pwnable/hidden_flag_function_parameters/stack_behavior_while_hijacking_exploiting.png" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-03-04T00:00:00+01:00" />
+<script type="application/ld+json">
+{"description":"247CTF Hidden Flag Function Parameters (PWN) challenge explained in detail. We will see how to solve the challenge and understand the underlying concepts.","author":{"@type":"Person","name":"Razvi"},"@type":"BlogPosting","url":"http://localhost:4000/247ctf/hidden-flag-function-parameters.html","image":"http://localhost:4000/images/247ctf/pwnable/hidden_flag_function_parameters/stack_behavior_while_hijacking_exploiting.png","headline":"247CTF - Hidden Flag Function Parameters","dateModified":"2021-03-04T00:00:00+01:00","datePublished":"2021-03-04T00:00:00+01:00","mainEntityOfPage":{"@type":"WebPage","@id":"http://localhost:4000/247ctf/hidden-flag-function-parameters.html"},"@context":"http://schema.org"}</script>
+<!-- End Jekyll SEO tag -->
+
+
+  </head>
+
+  <body>
+
+    <header style="padding-top: 10px; padding-bottom: 10px; margin-bottom: 10px;">
+      <div class="container">
+        <h1>RazviOverflow</h1>
+        <h2 style="color: #666;">Exploit code, not people.</h2>
+
+        <section id="downloads">
+          
+          <a href="/" class="btn btn-root-page"><span class="icon"></span>Root page</a>
+          <a href="https://twitter.com/razvieu?lang=en" class="btn btn-twitter"><span class="icon"></span>Twitter</a>
+          <a href="http://github.com/RazviOverflow/razvioverflow.github.io" class="btn btn-github"><span class="icon"></span>View on GitHub</a>
+        </section>
+      </div>
+    </header>
+
+    <div class="container">
+
+      
+
+      <section id="title" style="margin-bottom: 0px;">
+        <h1 style="font-size: 30px; margin-bottom: 0px;">247CTF - Hidden Flag Function Parameters</h1>
+        
+          <date style="font-size: 13px; color: #666;">Posted on 04 Mar 2021. 
+              <!-- 
+              
+              
+                Last modified on .
+               -->
+          </date>
+        
+      </section>
+
+      
+      <section id="tags">
+          <span>
+                
+                  
+                  <a href="/tags/247ctf"><nobr>247ctf</nobr></a>
+                
+                  
+                  <a href="/tags/assembly"><nobr>assembly</nobr></a>
+                
+                  
+                  <a href="/tags/ctf"><nobr>ctf</nobr></a>
+                
+                  
+                  <a href="/tags/tutorial"><nobr>tutorial</nobr></a>
+                
+                  
+                  <a href="/tags/walkthrough"><nobr>walkthrough</nobr></a>
+                
+                  
+                  <a href="/tags/debug"><nobr>debug</nobr></a>
+                
+                  
+                  <a href="/tags/reverse engineering"><nobr>reverse engineering</nobr></a>
+                
+                  
+                  <a href="/tags/exploiting"><nobr>exploiting</nobr></a>
+                
+                  
+                  <a href="/tags/pwn"><nobr>pwn</nobr></a>
+                
+                  
+                  <a href="/tags/binary exploitation"><nobr>binary exploitation</nobr></a>
+                
+                  
+                  <a href="/tags/hidden flag function parameters"><nobr>hidden flag function parameters</nobr></a>
+                
+                  
+                  <a href="/tags/buffer overflow"><nobr>buffer overflow</nobr></a>
+                
+          </span>
+      </section>
+      
+      <section align="justify" id="main_content">
+        <p><img src="/images/247ctf/pwnable/hidden_flag_function_parameters/description.png" alt="247ctf0" /></p>
+
+<p>This binary exploitation challenge is, by the time I’m writing this tutorial, rated as <em>EASY</em> with a difficulty score of 2.25 out of 5.0. The description states the following:</p>
+
+<blockquote>
+  <p>Can you control this applications flow to gain access to the hidden flag function with the correct parameters?</p>
+</blockquote>
+
+<p>There is a binary to download and exploit. Upon downloading it, I used <a href="https://en.wikipedia.org/wiki/File_(command)">file</a> command to identify, at least based on its header bytes, what kind of binary it is. You could, of course, use any other tool you find appropriate.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/file_command_and_first_execution.png" />
+</p>
+
+<p>As you can see in the image above, the binary is a <red>32-bit</red> <a href="https://en.wikipedia.org/wiki/Executable_and_Linkable_Format">ELF</a> executable and it’s not stripped. That’s nice since debugging and reversing it will be easier. Automatically we must set our minds to think in 32-bit architecture. Additionally, I executed the binary and checked whether the binary is vulnerable to buffer overflows. And <yellow>it is</yellow>. Notice how there is a <strong>segmentation fault</strong> when the input is long enough. That is, with the adequate input we can overwrite the <strong><gold>EIP</gold></strong> register thus hijacking the binary’s execution flow. <em>(We will later see what the input is)</em></p>
+
+<p>The next step is to find out what protections has been the binary compiled with. In the following image I’m using <a href="https://cutter.re/">Cutter</a>.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/protections.png" />
+</p>
+
+<p>The binary has no <a href="https://en.wikipedia.org/wiki/Stack_buffer_overflow#Stack_canaries">stack canaries</a> and it’s not <a href="https://en.wikipedia.org/wiki/Position-independent_code">PIC</a>. That is, we can overwrite the stack without worrying about canaries and the addresses of <a href="https://en.wikipedia.org/wiki/Code_segment">.text</a> section (and other sections as well) will not change between executions. However, the binary was compiled with <a href="https://en.wikipedia.org/wiki/NX_bit">NX</a> bit, i.e. we cannot execute code from the stack (like inputting a shellcode and jumping to it).</p>
+
+<p>Let us reverse the binary and discover its inner workings :). This time I’ll be using <a href="https://www.hex-rays.com/products/ida/support/download_freeware/">IDA</a>.</p>
+
+<p>Inspecting the declared functions, there are two of them that quickly stand out. These two functions are <code class="highlighter-rouge">flag</code> and <code class="highlighter-rouge">chall</code>.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/functions.png" />
+</p>
+
+<p>Before inspecting them, let us take a look at <code class="highlighter-rouge">main</code>. It prints the strings and then calls <code class="highlighter-rouge">chall</code>. Pretty simple, nothing relevant here.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/main.png" />
+</p>
+
+<p>Now, when taking a look at <code class="highlighter-rouge">chall</code> we can easily spot the vulnerability. The function performs a <code class="highlighter-rouge">scanf</code> read at address <yellow>ebp-0x88</yellow>. Scanf is a well-known <a href="https://www.google.com/search?q=scanf+vulnerability&amp;oq=scanf+vulnerability&amp;aqs=chrome..69i57.2484j0j1&amp;sourceid=chrome&amp;ie=UTF-8">vulnerable</a> function since it performs no bounds checking. That is, we can input vast amounts of bytes.</p>
+
+<p>The attack is now clear, we can overwrite <code class="highlighter-rouge">chall</code>’s return address thus <strong><red>hijacking the execution flow</red></strong>.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/chall_function.png" />
+</p>
+
+<p>Now the question is: where do we want to redirect the execution flow? The answer is: to <code class="highlighter-rouge">flag</code> function. Inspecting <code class="highlighter-rouge">flag</code> one can see there are several consecutive conditional jumps. If the correct conditions are met, there is a final block that actually opens a file called <em><red>flag.txt</red></em> and prints its content. If successfully exploited on the remote server, that should print the flag.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/flag_function.png" />
+</p>
+
+<p>In order to reach (execute) the code block that prints the flag, we must meet the following requirements from <code class="highlighter-rouge">flag</code>’s perspective:</p>
+<div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ebp + 0x8 = 0x1337
+ebp + 0xc = 0x247
+ebp + 0x10 = 0x12345678
+</code></pre></div></div>
+
+<p>In other words, when we manage to hijack the execution flow and reach <code class="highlighter-rouge">flag</code> function, its parameters/arguments must be the aforementioned ones. Please bear in mind we are exploiting a binary compiled for a <yellow>32-bit architecture</yellow>, hence the use of the stack to pass parameters to functions. Remember the <a href="https://en.wikipedia.org/wiki/X86_calling_conventions#List_of_x86_calling_conventions">calling convention</a> is different for 32-bit and 64-bit. In 32-bit, arguments are always referenced (addressed) as relative addresses to <code class="highlighter-rouge">ebp</code> register, since <code class="highlighter-rouge">ebp</code> is the <a href="https://stackoverflow.com/questions/21718397/what-are-the-esp-and-the-ebp-registers">base pointer</a> (also known as frame pointer) of that particular stack frame.</p>
+
+<p>In other words, from <code class="highlighter-rouge">flag</code>’s point of view, it expects the stack to be aligned like the following image where:</p>
+<ul>
+  <li>1st argument corresponds to 0x1337</li>
+  <li>2nd argument to 0x247</li>
+  <li>3rd argument to 0x12345678</li>
+</ul>
+
+<p>Notice how the return address of the function is stored at ebp+0x4 and right above it, at ebp+0x8, lives the very first parameter.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/arguments_position.png" />
+</p>
+
+<p>So, the exploit consists in overwriting the return address of <code class="highlighter-rouge">chall</code> function with the address of <code class="highlighter-rouge">flag</code> and continue writing data in the stack in such a way that the parameters of <code class="highlighter-rouge">flag</code> are set according to the previous image.</p>
+
+<p><strong><yellow>However</yellow></strong>, this one is a bit tricky and we must manually configure the stack. Bear in mind that in a <green>legit</green> execution, before <em>calling</em> a function, there is a <code class="highlighter-rouge">call</code> instruction. <a href="https://stackoverflow.com/questions/7060970/substitutes-for-x86-assembly-call-instruction">CALL</a> instruction modifies the stack pointer (<code class="highlighter-rouge">ESP</code> register) given it pushes the address to return to. Since we’re hacking our way to call <code class="highlighter-rouge">flag</code>, there will be no <code class="highlighter-rouge">call</code> instruction. Additionally, functions are preceded by the <a href="https://stackoverflow.com/a/14765429">prologue</a> and succeeded by the <a href="https://stackoverflow.com/a/14765429">epilogue</a>. The prologues and epilogues will still happen, but the absence of <code class="highlighter-rouge">call</code> slightly modifies the stack template/setting we must achieve.</p>
+
+<p>Before reasoning about the exploit and the payload, <strong><yellow>there is one more thing to note</yellow></strong>. The register <code class="highlighter-rouge">ebx</code> is crucial. It is used throughout the whole program to reference parameters that are constant (hardcoded) and passed to other functions like <code class="highlighter-rouge">fopen</code>.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/use_of_ebx.png" />
+</p>
+
+<p>Notice how, in the image above, <code class="highlighter-rouge">ebp</code> is assigned from the stack right before <code class="highlighter-rouge">chall</code> function finises (instruction at address <code class="highlighter-rouge">084862D</code>). Since <code class="highlighter-rouge">chall</code> is the function whose stack frame we will overflow, it is important to keep the correct value at <code class="highlighter-rouge">ebp-0x04</code> because it is later used in <code class="highlighter-rouge">flag</code> (right column of the image below) to reference all the parameters needed to open <red>flag.txt</red> (amongst many others).</p>
+
+<p>Now, what is that value? It is fairly simple to find it out with IDA by resolving the offsets used in <code class="highlighter-rouge">lea</code> instructions (e.g., address <code class="highlighter-rouge">080485A9</code>). However, you can also debug it using your debugger of preference. You can do so by debugging a legit execution. Place a breakpoint after <code class="highlighter-rouge">chall</code>’s prologue and take a look at the contents of the stack. Right below <code class="highlighter-rouge">ebp</code> you will see the expected value of <code class="highlighter-rouge">ebx</code>. The value in question is <code class="highlighter-rouge">08048708</code>, which corresponds to the beginning of the <a href="https://en.wikipedia.org/wiki/Data_segment">.rodata</a> (read-only data) section.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/rodata_section.png" />
+</p>
+
+<p>Now, with this in mind we know so far that our exploit should meet, at least, the following requirements:</p>
+<ol>
+  <li>Writing bytes (scanf’s buffer) starts at address <code class="highlighter-rouge">ebp-0x88</code>.</li>
+  <li>At <code class="highlighter-rouge">ebp-0x4</code> we must preserve the expected <code class="highlighter-rouge">ebx</code> value: <code class="highlighter-rouge">0x08048708</code>.</li>
+  <li>The return address of <code class="highlighter-rouge">chall</code> must be overwritten with the return address of <code class="highlighter-rouge">flag</code>: <code class="highlighter-rouge">0x08048576</code>.</li>
+  <li>When executing <code class="highlighter-rouge">flag</code>, the following must be true: <code class="highlighter-rouge">ebp+0x08 = 0x1337</code>, <code class="highlighter-rouge">ebp+0xc = 0x247</code> and <code class="highlighter-rouge">ebp+0x10 = 0x12345678</code>.</li>
+</ol>
+
+<p>With all this information in mind, the scheme of our exploit is the one I drew in the next image.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/stack_behavior_while_hijacking_exploiting.png" />
+</p>
+
+<p>Notice I depicted the state of the stack and the registers when <code class="highlighter-rouge">chall</code> is about to finish (execute <code class="highlighter-rouge">ret</code>) and right after <code class="highlighter-rouge">flag</code> epilogue. If there is something you don’t understand (like how the registers work or why do they move) do not hesitate to reach me out!</p>
+
+<p>The logic behind the previous scheme is: in the left side of the image you can see the stack’s composition when <code class="highlighter-rouge">chall</code> is about to finish (calling <code class="highlighter-rouge">ret</code>). In order to reach <code class="highlighter-rouge">flag</code> we must overwrite <code class="highlighter-rouge">chall</code>’s return address. We must write 0x84 padding bytes to reach <code class="highlighter-rouge">ebp-0x4</code>, write <code class="highlighter-rouge">ebx</code>’s expected value (remember we are working with 32-bit little endian), another 0x4 bytes of padding to reach the return address and, finally, the address of <code class="highlighter-rouge">flag</code>. We must continue writing data into memory so we accordingly set the parameters of <code class="highlighter-rouge">flag</code>. And here is where is most useful the drawing of the stack from <code class="highlighter-rouge">flag</code>’s perspective (right side of the image).</p>
+
+<p>Please be aware of the cell separation that exists between <code class="highlighter-rouge">ebp</code> and <code class="highlighter-rouge">flag</code>’s first argument (even though this memory cell corresponds to what would have been <code class="highlighter-rouge">flag</code>’s return address, we couldn’t care less about it at this point). This is how <code class="highlighter-rouge">flag</code> expects the stack to be set-up and we must comply with it. This cell separation must be considered when overflowing <code class="highlighter-rouge">chall</code>’s buffer.</p>
+
+<p>After all this reasoning, the script that I used and successfully exploits the binary is the following one. <strong>BEAR IN MIND</strong> you can test your exploit locally by creating a spurious <em>flag.txt</em>.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># RazviOverflow</span>
+<span class="c"># Python3</span>
+
+<span class="kn">from</span> <span class="nn">pwn</span> <span class="kn">import</span> <span class="o">*</span>
+
+<span class="n">flag_address</span> <span class="o">=</span> <span class="mh">0x08048576</span>
+<span class="n">ebx_original_value</span> <span class="o">=</span> <span class="mh">0x0804a000</span>
+<span class="n">arg1</span> <span class="o">=</span> <span class="mh">0x1337</span>
+<span class="n">arg2</span> <span class="o">=</span> <span class="mh">0x247</span>
+<span class="n">arg3</span> <span class="o">=</span> <span class="mh">0x12345678</span>
+<span class="n">payload</span> <span class="o">=</span> <span class="n">b</span><span class="s">"A"</span><span class="o">*</span><span class="mh">0x84</span> <span class="o">+</span> <span class="n">p32</span><span class="p">(</span><span class="n">ebx_original_value</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="s">"B"</span><span class="o">*</span><span class="mh">0x4</span> <span class="o">+</span> <span class="n">p32</span><span class="p">(</span><span class="n">flag_address</span><span class="p">)</span> <span class="o">+</span> <span class="n">b</span><span class="s">"C"</span><span class="o">*</span><span class="mh">0x4</span> <span class="o">+</span> <span class="n">p32</span><span class="p">(</span><span class="n">arg1</span><span class="p">)</span> <span class="o">+</span> <span class="n">p32</span><span class="p">(</span><span class="n">arg2</span><span class="p">)</span> <span class="o">+</span> <span class="n">p32</span><span class="p">(</span><span class="n">arg3</span><span class="p">)</span>
+
+<span class="n">binary</span> <span class="o">=</span> <span class="n">process</span><span class="p">(</span><span class="s">"./hidden_flag_function_with_args"</span><span class="p">)</span>
+<span class="c">#binary = remote("XXX", 00000)</span>
+<span class="k">print</span><span class="p">(</span><span class="n">binary</span><span class="o">.</span><span class="n">recv</span><span class="p">())</span>
+<span class="n">binary</span><span class="o">.</span><span class="n">sendline</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+<span class="n">binary</span><span class="o">.</span><span class="n">interactive</span><span class="p">()</span>
+</code></pre></div></div>
+
+<p>Executing the exploit successfully leaks the flag. <em>The execution ends with errors, but we do not care about a clean execution. We have the flag :)</em></p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/exploited_locally.png" />
+</p>
+
+<p>Now, executing it remotely should leak the actual flag to validate the challenge.</p>
+
+<p align="center">
+	<img src="/images/247ctf/pwnable/hidden_flag_function_parameters/exploited_remotely.png" />
+</p>
+
+<p>I hope you enjoyed my write-up. I’d be delighted to know whether it helped you progress and learn new things. Do not hesitate to reach me out via <a href="https://twitter.com/Razvieu">Twitter</a>. I’m always eager to learn new things and help others out :)</p>
+
+<h2 id="more-challenges">More challenges</h2>
+<ul>
+  <li>Click <a href="/247ctf">here</a> to see 247CTF index.</li>
+</ul>
+
+
+        
+          <div id="disqus_thread"></div>
+  <script type="text/javascript">
+    var disqus_config = function () {
+      // Here is an example,
+      // this.page.url = "https://poanchen.github.io/blog/2017/07/27/how-to-add-disqus-to-your-jekyll-site";
+      this.page.url = "http://localhost:4000/247ctf/hidden-flag-function-parameters.html";
+      this.page.identifier = "/247ctf/hidden-flag-function-parameters.html";
+    };
+
+
+    (function() { // DON'T EDIT BELOW THIS LINE
+      var d = document, s = d.createElement('script');
+        s.src = 'https://razvioverflow.disqus.com/embed.js';
+      s.setAttribute('data-timestamp', +new Date());
+      (d.head || d.body).appendChild(s);
+    })();
+  </script>
+  <noscript>
+    Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a>
+  </noscript>
+        
+      </section>
+    </div>
+  </body>
+</html>

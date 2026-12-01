@@ -1,0 +1,164 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import type { MarkdownHeading } from 'astro';
+
+interface NavLink {
+  title: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description?: string;
+  date?: Date;
+  image?: string;
+  tags?: string[];
+  seriesLabel: string;
+  seriesHref: string;
+  readingTime?: number;
+  headings?: MarkdownHeading[];
+  prev?: NavLink;
+  next?: NavLink;
+  canonicalPath?: string;
+}
+
+const {
+  title,
+  description,
+  date,
+  image,
+  tags = [],
+  seriesLabel,
+  seriesHref,
+  readingTime,
+  headings = [],
+  prev,
+  next,
+  canonicalPath,
+} = Astro.props;
+
+const tocHeadings = headings.filter((h) => h.depth >= 1 && h.depth <= 3 && !h.text.startsWith('RazviOverflow'));
+const formattedDate = date
+  ? date.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+  : null;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={image}
+  type="article"
+  publishedDate={date}
+  canonicalPath={canonicalPath}
+  wide={tocHeadings.length > 2}
+>
+  <div class:list={['grid gap-10', tocHeadings.length > 2 ? 'lg:grid-cols-[minmax(0,1fr)_240px]' : 'max-w-4xl mx-auto']}>
+    <!-- Main Article -->
+    <article class="min-w-0">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs font-mono text-[var(--text-subtle)] mb-4" aria-label="Breadcrumb">
+        <a href="/writeups" class="hover:text-[var(--accent)] transition-colors">Writeups</a>
+        <span>/</span>
+        <a href={seriesHref} class="hover:text-[var(--accent)] transition-colors">{seriesLabel}</a>
+      </nav>
+
+      <!-- Header -->
+      <header class="pb-6 mb-8 border-b border-[var(--border)]">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text)] leading-tight">
+          {title}
+        </h1>
+        {description && (
+          <p class="mt-3 text-base text-[var(--text-muted)] leading-relaxed">
+            {description}
+          </p>
+        )}
+
+        <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-mono text-[var(--text-subtle)]">
+          {formattedDate && <span>Published {formattedDate}</span>}
+          {readingTime && <span>· {readingTime} min read</span>}
+          <span>· Series: <a href={seriesHref} class="text-[var(--accent)] hover:underline">{seriesLabel}</a></span>
+        </div>
+
+        {tags.length > 0 && (
+          <div class="mt-4 flex flex-wrap gap-1.5">
+            {tags.map((tag) => (
+              <a
+                href={`/tags/${encodeURIComponent(tag)}`}
+                class="px-2.5 py-0.5 rounded-md text-xs font-mono bg-[var(--surface-subtle)] text-[var(--text-muted)] border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+              >
+                #{tag}
+              </a>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <!-- Mobile Collapsible TOC -->
+      {tocHeadings.length > 2 && (
+        <details class="lg:hidden mb-8 rounded-xl bg-[var(--surface)] border border-[var(--border)] p-4">
+          <summary class="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] cursor-pointer select-none">
+            Table of Contents ({tocHeadings.length})
+          </summary>
+          <ul class="mt-3 space-y-1.5 text-sm">
+            {tocHeadings.map((h) => (
+              <li class:list={[h.depth === 2 ? 'pl-2' : h.depth === 3 ? 'pl-5' : '']}>
+                <a
+                  href={`#${h.slug}`}
+                  class="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors block py-0.5"
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <!-- Rendered Markdown Content -->
+      <div class="prose prose-writeup dark:prose-invert">
+        <slot />
+      </div>
+
+      <!-- Prev / Next Navigation -->
+      {(prev || next) && (
+        <nav class="mt-12 pt-6 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-4" aria-label="Series navigation">
+          {prev ? (
+            <a href={prev.href} class="card card-hover p-4 block">
+              <span class="text-xs font-mono text-[var(--text-subtle)]">← Previous</span>
+              <p class="mt-1 text-sm font-semibold text-[var(--text)]">{prev.title}</p>
+            </a>
+          ) : <div />}
+          {next ? (
+            <a href={next.href} class="card card-hover p-4 block sm:text-right">
+              <span class="text-xs font-mono text-[var(--text-subtle)]">Next →</span>
+              <p class="mt-1 text-sm font-semibold text-[var(--text)]">{next.title}</p>
+            </a>
+          ) : <div />}
+        </nav>
+      )}
+    </article>
+
+    <!-- Desktop Sticky Table of Contents (Chirpy / Erudite style) -->
+    {tocHeadings.length > 2 && (
+      <aside class="hidden lg:block">
+        <div class="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2">
+          <p class="text-xs font-mono uppercase tracking-wider text-[var(--text-subtle)] mb-3">
+            On this page
+          </p>
+          <ul class="space-y-1.5 text-xs border-l border-[var(--border)] pl-3">
+            {tocHeadings.map((h) => (
+              <li class:list={[h.depth === 3 ? 'pl-3' : '']}>
+                <a
+                  href={`#${h.slug}`}
+                  class="toc-link block py-0.5 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors leading-snug"
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    )}
+  </div>
+</BaseLayout>
